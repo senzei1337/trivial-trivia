@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>True or False Duel</title>
+<style>
+:root{--bg:#f4f1ea;--fg:#1d1b2e;--tile:#fff;--line:#bdb8cc;--key:#dcd8e6;--yes:#24804e;--no:#c0394f;--p1:#d1495b;--p2:#1f7a99}
+@media (prefers-color-scheme:dark){:root{--bg:#17151f;--fg:#f1eef8;--tile:#211e2d;--line:#4a455c;--key:#3a3649;--p1:#ff7385;--p2:#52b8d8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:clamp(16px,1.9vh,24px) system-ui,sans-serif;text-align:center;touch-action:manipulation;overflow-wrap:anywhere}
+main{max-width:760px;margin:auto;padding:10px max(12px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+h1{font-size:1.5rem;margin:6px 0}[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;border:0;border-radius:10px;min-height:48px}button{background:var(--key);cursor:pointer;font-weight:700;padding:8px 14px;margin:4px}button:disabled{cursor:default;opacity:.45}
+input{background:var(--tile);border:2px solid var(--line);padding:8px;width:100%;max-width:360px;margin:5px 0;text-align:center}
+.wide{width:100%;max-width:360px}.scores{display:flex;gap:8px;margin:8px 0}.p{flex:1;min-width:0;padding:6px;border-radius:10px;border:3px solid var(--line);background:var(--tile)}.p b{display:block;font-size:1.8rem}.p:first-child{border-color:var(--p1)}.p:last-child{border-color:var(--p2)}
+#q{background:var(--tile);border-radius:14px;padding:20px 14px;min-height:22vh;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:700;margin:10px 0}
+.ans{display:flex;gap:10px}.ans button{flex:1;min-height:84px;margin:0;font-size:1.4rem;color:#fff;border:4px solid transparent}#yes{background:var(--yes)}#no{background:var(--no)}.ans .mine{opacity:1;border-color:var(--fg)}
+#msg{min-height:3.5em;font-weight:700;white-space:pre-line;margin:8px 0}#code{font-size:2rem;font-weight:800;letter-spacing:.2em}
+</style></head><body><main>
+<h1>TRUE OR FALSE</h1><button type="button" id="mute"></button>
+<section id="setup">
+<input id="name" placeholder="Your name" maxlength="14" autocomplete="off" aria-label="Your name"><div id="picks"></div>
+<div id="hostbox"><button class="wide" data-r="10">Create room: 10 questions</button><button class="wide" data-r="20">Create room: 20 questions</button><p>or join a friend</p></div>
+<input id="room" placeholder="Room code" maxlength="5" autocomplete="off" autocapitalize="characters" aria-label="Room code"><button class="wide" id="join">Join room</button>
+</section>
+<section id="lobby" hidden><p>Room code</p><div id="code"></div><button class="wide" id="copy">Copy invite link</button><p id="link"></p></section>
+<section id="game" hidden><div class="scores"><div class="p" id="s0"></div><div class="p" id="s1"></div></div><div id="tally"></div><div id="info"></div>
+<div id="q"></div><div class="ans"><button id="yes">TRUE</button><button id="no">FALSE</button></div>
+<button id="dbl"></button><div id="after"></div>
+<div id="hostctl"><button id="next">Next question</button><button id="swap">New question</button><button id="wipe">Reset tally</button></div></section>
+<div id="msg" aria-live="polite"></div><button id="retry" hidden>Reconnect</button>
+</main>
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script>
+// "T|statement" or "F|statement"
+const QS=`T|An octopus has three hearts.
+F|The Great Wall of China is easily visible to the naked eye from the Moon.
+T|Venus is hotter on average than Mercury.
+F|Sharks are mammals.
+T|Bananas are botanically berries.
+F|Lightning never strikes the same place twice.
+T|Australia is wider than the Moon's diameter.
+F|The capital of Australia is Sydney.
+T|The capital of Canada is Ottawa.
+F|Diamonds are made mostly of silicon.
+T|Sound travels faster in water than in air.
+F|An adult human has 300 bones.
+T|A group of crows is called a murder.
+F|Bats are completely blind.
+T|The Pacific is the largest ocean.
+F|The Nile flows from north to south.
+T|Honey can stay edible for many years if stored properly.
+F|Spiders are insects.
+T|Sea otters often hold paws or wrap in kelp to avoid drifting apart.
+F|Mount Kilimanjaro is in South America.
+T|Iceland is larger than Lithuania.
+F|Estonia is larger than Latvia.
+T|Vilnius is farther south than Riga.
+F|Lithuania adopted the euro in 2004.
+T|Lithuania joined the European Union in 2004.
+F|The Battle of Žalgiris took place in 1510.
+T|Basketball is often called Lithuania's second religion.
+F|A basketball team has six players on the court.
+T|A standard chessboard has 64 squares.
+F|A bishop in chess can move straight forward.
+T|A marathon is a little over 42 kilometres.
+F|The Summer Olympics are normally held every two years.
+T|A volleyball team has six players on the court.
+F|In darts, the highest score with three darts is 200.
+T|Water expands when it freezes.
+F|The chemical symbol for gold is Gd.
+T|The chemical symbol for sodium is Na.
+F|Humans breathe out more oxygen than they breathe in.
+T|Light from the Sun takes about eight minutes to reach Earth.
+F|Mars has no moons.
+T|Saturn is less dense than water on average.
+F|The Sun is a planet.
+T|A day on Venus is longer than its year.
+F|Jupiter is the closest planet to the Sun.
+T|The human body's largest organ is the skin.
+F|Goldfish have a memory of only three seconds.
+T|Penguins are birds.
+F|Penguins naturally live at the North Pole.
+T|A blue whale is heavier than an African elephant.
+F|Camels store water in their humps.
+T|Cows have a stomach with four compartments.
+F|A snail can have no more than ten teeth.
+T|Koalas have fingerprints that look similar to human ones.
+F|Dolphins are a type of fish.
+T|Tomatoes are botanically fruits.
+F|Peanuts grow on trees.
+T|Carrots were grown in purple varieties before orange ones became common.
+F|Sushi means "raw fish" in Japanese.
+T|Japan uses the yen as its currency.
+F|Switzerland uses the euro as its official currency.
+T|Brazil's main official language is Portuguese.
+F|Egypt is entirely in the southern hemisphere.
+T|Russia spans eleven time zones.
+F|The Sahara is the largest desert of any kind on Earth.
+T|Antarctica is considered a desert.
+F|Africa has fewer countries than South America.
+T|The Eiffel Tower can grow slightly taller in hot weather.
+F|The Statue of Liberty was a gift from Spain.
+T|The Titanic sank in 1912.
+F|The first Moon landing was in 1959.
+T|The Berlin Wall fell in 1989.
+F|Vikings are known to have worn horned helmets into battle.
+T|Cleopatra lived closer in time to the Moon landing than to the Great Pyramid's construction.
+F|One byte is made of 16 bits.
+T|"HTTP" stands for HyperText Transfer Protocol.
+F|A GPU is mainly a type of long-term storage.
+T|The first iPhone went on sale in 2007.
+F|A standard piano has 66 keys.
+T|A violin usually has four strings.
+F|Mixing blue and yellow paint usually makes purple.`.split("\n").map(l=>({a:l[0]==="T",t:l.slice(2)}));
+const $=id=>document.getElementById(id),PRE="edv-tfduel-";
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let ac,muted=store.get("tfMute",false);
+const SFX={tap:[520],win:[523,659,784],lose:[330,220]};
+function sfx(n){if(muted)return;try{ac=ac||new AudioContext();ac.resume();SFX[n].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.15)})}catch(e){}}
+function showMute(){$("mute").textContent=muted?"🔇 Sound off":"🔊 Sound on"}showMute();
+$("mute").onclick=()=>{muted=!muted;store.set("tfMute",muted);showMute();sfx("tap")};
+let saved=store.get("tfNames",[]);
+saved.forEach(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>$("name").value=n;$("picks").append(b)});
+function myName(d){const v=$("name").value.trim();if(v){saved=[v,...saved.filter(x=>x!==v)].slice(0,6);store.set("tfNames",saved)}return v||d}
+const say=t=>$("msg").textContent=t;
+let peer,conn,isHost=false,code="",me="",view=null,dbl=false,seenKey="",lastHeard=0;
+// host-only state
+let names,score,total,n,deck=[],spare=[],picks,done,lastGain,matches;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function newMatch(){if(spare.length<total+5)spare=shuffle([...QS.keys()]);deck=spare.splice(0,total);n=0;score=[0,0];resetQ();matches++}
+function resetQ(){picks=[null,null];done=false;lastGain=[0,0]}
+function tallyKey(){return "tfTally:"+names.map(x=>x.toLowerCase()).join("|")}
+// the answer is only included once both have picked
+function state(i){const q=QS[deck[n]];return{type:"state",names,score,total,n,id:matches+"."+n+"."+deck[n],text:q.t,done,truth:done?q.a:null,mine:picks[i]&&picks[i].v,other:!!picks[1-i],theirs:done?picks[1-i].v:null,gain:done?lastGain:null,tally:store.get(tallyKey(),{w:[0,0],d:0}),you:i}}
+function sync(){if(conn&&conn.open)conn.send(state(1));render(state(0))}
+function choose(i,v,d,id){if(done||id!==state(i).id||picks[i])return;picks[i]={v:!!v,d:!!d};
+ if(picks[0]&&picks[1]){done=true;const a=QS[deck[n]].a;lastGain=picks.map(p=>p.v===a?(p.d?2:1):(p.d?-1:0));lastGain.forEach((g,k)=>score[k]+=g);
+  if(n===total-1){const t=store.get(tallyKey(),{w:[0,0],d:0});if(score[0]===score[1])t.d++;else t.w[score[0]>score[1]?0:1]++;store.set(tallyKey(),t)}}
+ sync()}
+function render(s){view=s;$("setup").hidden=$("lobby").hidden=true;$("game").hidden=false;$("retry").hidden=true;
+ if(s.id!==seenKey){seenKey=s.id;dbl=false}
+ [0,1].forEach(i=>{const e=$("s"+i);e.textContent=s.names[i]+(i===s.you?" (you)":"");const b=document.createElement("b");b.textContent=s.score[i];e.append(b)});
+ $("tally").textContent=`Matches won: ${s.names[0]} ${s.tally.w[0]} – ${s.tally.w[1]} ${s.names[1]} · Draws ${s.tally.d}`;$("info").textContent=`Question ${s.n+1} of ${s.total}`;$("q").textContent=s.text;
+ const picked=s.mine!==null;$("yes").disabled=$("no").disabled=picked||s.done;$("yes").className=s.mine===true?"mine":"";$("no").className=s.mine===false?"mine":"";
+ $("dbl").textContent=dbl?"🔥 Double: ON (+2 / −1)":"Double: off";$("dbl").disabled=picked||s.done;
+ const last=s.n===s.total-1,other=s.names[1-s.you];let t;
+ if(s.done){const g=s.gain[s.you],word=v=>v?"TRUE":"FALSE";t=`The answer is ${word(s.truth)}.\nYou: ${g>0?"✅ +"+g:"❌ "+g}  ·  ${other} said ${word(s.theirs)}`;
+  if(last)t+=s.score[0]===s.score[1]?"\nMatch drawn!":`\n🏆 ${s.names[s.score[0]>s.score[1]?0:1]} wins!`;
+  if($("after").dataset.id!==s.id){$("after").dataset.id=s.id;sfx(g>0?"win":"lose")}}
+ else t=picked?`Locked in. Waiting for ${other}…`:s.other?`${other} has answered. Your move!`:"True or false?";
+ say(t);$("hostctl").hidden=!isHost;$("next").hidden=!s.done;$("next").textContent=last?"Play again":"Next question";$("swap").hidden=s.done||picked||s.other}
+function pick(v){if(!view||view.done||view.mine!==null)return;sfx("tap");
+ if(isHost)choose(0,v,dbl,view.id);else if(conn&&conn.open){conn.send({type:"pick",v,d:dbl,id:view.id});$("yes").disabled=$("no").disabled=$("dbl").disabled=true}else lost()}
+$("yes").onclick=()=>pick(true);$("no").onclick=()=>pick(false);
+$("dbl").onclick=()=>{dbl=!dbl;sfx("tap");render(view)};
+$("next").onclick=()=>{if(!done)return;if(n===total-1)newMatch();else{n++;resetQ()}sync()};
+$("swap").onclick=()=>{if(done||picks[0]||picks[1])return;if(!spare.length)spare=shuffle([...QS.keys()].filter(i=>!deck.includes(i)));deck[n]=spare.shift();sync()};
+let armed=false;$("wipe").onclick=()=>{const b=$("wipe");if(!armed){armed=true;b.textContent="Tap again to wipe";setTimeout(()=>{armed=false;b.textContent="Reset tally"},3000);return}armed=false;b.textContent="Reset tally";store.set(tallyKey(),{w:[0,0],d:0});sync()};
+function ready(){if(typeof Peer==="undefined"){say("Couldn't load the connection library. Check your internet and refresh.");return false}return true}
+function host(rounds){if(!ready())return;isHost=true;total=rounds;me=myName("Host");matches=0;names=null;
+ code=Array.from({length:5},()=>"ABCDEFGHJKMNPQRSTUVWXYZ23456789"[Math.random()*31|0]).join("");
+ $("setup").hidden=true;say("Creating room…");peer=new Peer(PRE+code);
+ peer.on("open",()=>{if(names)return;$("lobby").hidden=false;$("code").textContent=code;$("link").textContent=location.href.split(/[?#]/)[0]+"?room="+code;say("Waiting for your friend…")});
+ peer.on("connection",c=>{c.on("data",m=>{if(!m)return;
+   if(m.type==="hello"){let g=String(m.name||"Friend").slice(0,14);if(g.toLowerCase()===me.toLowerCase())g+=" 2";
+    // allow a rejoin, but not a stranger while the friend is still connected
+    if(conn&&conn!==c&&conn.open&&Date.now()-lastHeard<12000&&names[1]!==g){c.send({type:"full"});return}
+    conn=c;lastHeard=Date.now();if(!names){names=[me,g];newMatch()}else names[1]=g;sync()}
+   else if(c===conn){lastHeard=Date.now();if(m.type==="pick")choose(1,m.v,m.d,m.id)}});
+  c.on("close",()=>{if(c===conn)say("Friend disconnected. They can rejoin with the same code.")})});
+ peer.on("disconnected",()=>{if(!peer.destroyed)peer.reconnect()});
+ peer.on("error",e=>say("Connection problem ("+e.type+"). If the room won't open, refresh and try again."))}
+function lost(){say("Connection lost.");$("retry").hidden=false}
+function join(){if(!ready())return;code=$("room").value.trim().toUpperCase();if(code.length!==5){say("Enter the 5-character room code.");return}
+ isHost=false;me=myName("Friend");connect()}
+function connect(){if(peer)peer.destroy();say("Connecting…");$("retry").hidden=true;const p=peer=new Peer();
+ const timer=setTimeout(()=>{if(p===peer&&!(conn&&conn.open)){say("Couldn't connect. Check the code, or try another network (Wi-Fi / mobile data).");$("retry").hidden=false}},15000);
+ p.on("open",()=>{const c=conn=p.connect(PRE+code,{reliable:true});
+  c.on("open",()=>{clearTimeout(timer);c.send({type:"hello",name:me})});
+  c.on("data",m=>{if(c!==conn||!m)return;if(m.type==="state")render(m);else if(m.type==="full")say("That room already has two players.")});
+  c.on("close",()=>{if(c===conn)lost()})});
+ p.on("error",e=>{if(p!==peer)return;clearTimeout(timer);say(e.type==="peer-unavailable"?"No room with that code. Is the host's page still open?":"Connection problem ("+e.type+").");$("retry").hidden=false})}
+setInterval(()=>{if(!isHost&&conn&&conn.open)conn.send({type:"ping"})},3000);
+document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>host(+b.dataset.r));
+$("join").onclick=join;$("retry").onclick=connect;
+$("copy").onclick=()=>navigator.clipboard.writeText($("link").textContent).then(()=>say("Link copied!"),()=>say("Couldn't copy. Select the link above instead."));
+const q=new URLSearchParams(location.search).get("room");if(q){$("room").value=q.slice(0,5).toUpperCase();$("hostbox").hidden=true}
+</script></body></html>
