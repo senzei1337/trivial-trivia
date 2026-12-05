@@ -1,0 +1,142 @@
+// Menus, starting matches, first screen. Load this last.
+// ===== Menus and own questions =====
+let cfgMode = "";
+const invited = new URLSearchParams(location.search).has("room");
+// the Trivial Trivia screen with the game boxes; invite links skip it
+let atHub = !invited;
+function showTitle() {
+  if (atHub) $("title").innerHTML = '<span class="hi">TRIVIAL</span> <span class="lo">TRIVIA</span>';
+  else $("title").innerHTML = G().title;
+}
+function showConfig(m) {
+  if (!m && invited) m = "join";
+  cfgMode = m;
+  $("hub").hidden = !atHub || !!m;
+  $("hostbox").hidden = atHub || !!m;
+  showTitle();
+  $("config").hidden = !m;
+  say("");
+  if (!m) return;
+  $("hostopts").hidden = m === "join";
+  $("joinbox").hidden = $("join").hidden = m === "solo";
+  $("go").hidden = m === "join";
+  $("back").hidden = invited;
+  $("cfgtitle").textContent = m === "solo" ? "Solo" : m === "join" ? "Join Garin's room" : "Online";
+  $("go").textContent = m === "solo" ? "Start" : "Create room";
+  showLens();
+}
+function openGame(k) {
+  atHub = false;
+  applyKind(k);
+  showConfig("");
+}
+$("gtf").onclick = () => openGame("tf");
+$("ghl").onclick = () => openGame("hl");
+$("hubback").onclick = () => {
+  atHub = true;
+  showConfig("");
+};
+$("msolo").onclick = () => showConfig("solo");
+$("monline").onclick = () => showConfig("host");
+$("back").onclick = () => showConfig("");
+$("go").onclick = () => {
+  const count = fitLen(rounds, topicFor("topic"));
+  if (cfgMode === "solo") solo(count);
+  else host(count);
+};
+fillOpts();
+$("topic").onchange = showLens;
+$("topic2").onchange = () => fillLen(+$("len2").value);
+// two taps, so one stray tap can't wipe a match
+function twoTap(id, label, warn, fn) {
+  let armed = false,
+    t;
+  $(id).onclick = () => {
+    clearTimeout(t);
+    if (!armed) {
+      armed = true;
+      $(id).textContent = warn;
+      t = setTimeout(() => {
+        armed = false;
+        $(id).textContent = label;
+      }, 3000);
+      return;
+    }
+    armed = false;
+    $(id).textContent = label;
+    fn();
+  };
+}
+twoTap("restart", "Restart match", "Tap again to restart", () => restart(total));
+(() => {
+  let t;
+  $("resetTally").onclick = () => {
+    const b = $("resetTally"),
+      lbl = b.dataset.solo ? "Reset best score" : "Reset match scores";
+    clearTimeout(t);
+    if (!armedReset) {
+      armedReset = true;
+      b.textContent = "Tap again to reset";
+      t = setTimeout(() => {
+        armedReset = false;
+        b.textContent = lbl;
+      }, 3000);
+      return;
+    }
+    armedReset = false;
+    b.textContent = lbl;
+    if (mode === "solo") store.set(bestKey(), null);
+    else if (names) store.set(tallyKey(), emptyTally());
+    sync();
+  };
+})();
+twoTap("menu", "Main menu", "Tap again to leave", toMenu);
+
+// ===== Starting solo and online matches =====
+function toMenu() {
+  stopTimers();
+  const p = peer,
+    c = conn;
+  if (c && c.open) c.send({ type: "bye" });
+  conns.forEach((x) => {
+    if (x && x.open) x.send({ type: "bye" });
+  });
+  mode = peer = conn = names = view = null;
+  started = false;
+  conns = [];
+  pids = [];
+  online = [];
+  heard = [];
+  seenKey = flashed = wonId = "";
+  paused = false;
+  setHeat(0);
+  hideWin();
+  document.body.classList.remove("crowd");
+  if (p) setTimeout(() => p.destroy(), 200);
+  $("game").hidden =
+    $("lobby").hidden =
+    $("hostctl").hidden =
+    $("menu").hidden =
+    $("restart").hidden =
+    $("retry").hidden =
+      true;
+  $("setup").hidden = false;
+  showConfig("");
+}
+function solo(count) {
+  toMenu();
+  mode = "solo";
+  total = count;
+  timed = $("timed").checked;
+  names = [HOST];
+  online = [true];
+  started = true;
+  topic = topicFor("topic");
+  copyOpts(topic, total);
+  newMatch();
+  sync();
+}
+const inv = new URLSearchParams(location.search).get("room");
+if (inv) $("room").value = inv.slice(0, 5).toUpperCase();
+applyKind("tf");
+showConfig("");

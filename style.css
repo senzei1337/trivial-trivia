@@ -1,0 +1,1232 @@
+:root {
+  --bg: #17151f;
+  --fg: #f1eef8;
+  --tile: #211e2d;
+  --line: #4a455c;
+  --key: #3a3649;
+  --yes: #24804e;
+  --no: #c0394f;
+  --good: #4fd68a;
+  --bad: #ff6b7f;
+  --p1: #ff7385;
+  --p2: #52b8d8;
+  --hi: #52b8d8;
+  --lo: #ffb347;
+  --up: #ffe433;
+  --down: #4d7dff;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f4f1ea;
+  --fg: #1d1b2e;
+  --tile: #fff;
+  --line: #bdb8cc;
+  --key: #dcd8e6;
+  --good: #177a42;
+  --bad: #b92a43;
+  --p1: #d1495b;
+  --p2: #1f7a99;
+  --hi: #1f7a99;
+  --lo: #a85a00;
+  --up: #8a6a00;
+  --down: #1d3fc4;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  font-size: clamp(16px, min(2.1vh, 1.3vw), 30px);
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font:
+    1rem system-ui,
+    sans-serif;
+  text-align: center;
+  touch-action: manipulation;
+  overflow-wrap: anywhere;
+}
+main {
+  max-width: 47.5rem;
+  margin: auto;
+  padding: 8px max(12px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+}
+h1 {
+  font-size: 1.5rem;
+  margin: 4px 0;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 10px;
+  min-height: 2.9rem;
+}
+button {
+  background: var(--key);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 12px;
+  margin: 3px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+input {
+  background: var(--tile);
+  border: 2px solid var(--line);
+  padding: 8px;
+  width: 100%;
+  max-width: 22.5rem;
+  margin: 5px 0;
+  text-align: center;
+}
+.wide {
+  width: 100%;
+  max-width: 22.5rem;
+}
+.scores {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0;
+}
+.p {
+  flex: 1;
+  min-width: 0;
+  padding: 4px;
+  border-radius: 10px;
+  border: 3px solid var(--c);
+  background: var(--tile);
+}
+.p b {
+  display: block;
+  font-size: 1.7rem;
+}
+#clock {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+#clock.low {
+  color: var(--bad);
+}
+#bar {
+  height: 12px;
+  background: var(--key);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 4px 0;
+}
+#fill {
+  height: 100%;
+  width: 100%;
+  background: var(--p2);
+  transform-origin: left;
+  will-change: transform;
+}
+#clock,
+#pot {
+  font-variant-numeric: tabular-nums;
+}
+#fill.low {
+  background: var(--bad);
+}
+#q {
+  background: var(--tile);
+  border: 5px solid transparent;
+  border-radius: 14px;
+  padding: 16px 12px;
+  min-height: 16vh;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 8px 0;
+}
+.ans {
+  display: flex;
+  gap: 10px;
+}
+.ans button {
+  flex: 1;
+  min-height: 5rem;
+  margin: 0;
+  font-size: 1.4rem;
+  color: #fff;
+  border: 4px solid transparent;
+}
+#yes {
+  background: var(--yes);
+}
+#no {
+  background: var(--no);
+}
+.ans .mine {
+  opacity: 1;
+  border-color: var(--fg);
+}
+.ans .right {
+  opacity: 1;
+  animation: blink 0.45s 4;
+  box-shadow:
+    0 0 0 4px #ffd84a,
+    0 0 22px #ffd84a;
+}
+@keyframes blink {
+  50% {
+    filter: brightness(1.9);
+    box-shadow:
+      0 0 0 7px #fff,
+      0 0 40px #ffd84a;
+    transform: scale(1.03);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ans .right {
+    animation: none;
+  }
+}
+#q .was {
+  font-size: 0.75em;
+  font-weight: 400;
+  opacity: 0.8;
+}
+#q .why {
+  font-size: 0.95em;
+}
+#msg {
+  min-height: 3.2em;
+  font-weight: 700;
+  white-space: pre-line;
+  margin: 6px 0;
+}
+.T {
+  color: var(--good);
+}
+.F {
+  color: var(--bad);
+}
+#code {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+}
+select,
+textarea {
+  font: inherit;
+  color: var(--fg);
+  background: var(--tile);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  min-height: 2.75rem;
+  padding: 4px;
+  margin: 3px;
+  max-width: 100%;
+}
+.opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+.wrap main {
+  flex: 0 1 47.5rem;
+  min-width: 0;
+  margin: 0;
+}
+#win {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #000c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow: auto;
+}
+.card {
+  position: relative;
+  background: var(--tile);
+  border: 5px solid var(--win, #ffcf40);
+  box-shadow: 0 0 50px var(--win, #ffcf40);
+  border-radius: 22px;
+  padding: 20px;
+  width: min(560px, 100%);
+  margin: auto;
+  animation: pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+#trophy {
+  font-size: min(7rem, 18vh);
+  line-height: 1.1;
+  animation: bounce 1s ease-in-out infinite alternate;
+}
+#wintitle {
+  font-size: 2.3rem;
+  margin: 6px 0;
+  color: var(--win, #ffcf40);
+}
+#winscore {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin: 10px;
+}
+#winpick {
+  font-weight: 700;
+}
+#confetti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#confetti i {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  animation: fall linear infinite;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes bounce {
+  to {
+    transform: translateY(-10px) rotate(6deg);
+  }
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  #trophy,
+  #confetti i {
+    animation: none !important;
+  }
+  #confetti {
+    display: none;
+  }
+}
+#top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 6px;
+}
+#top .l {
+  justify-self: start;
+  display: flex;
+  gap: 2px;
+}
+#top .r {
+  justify-self: end;
+}
+#topc {
+  display: flex;
+  gap: 4px;
+}
+@media (max-width: 760px) {
+  #top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  #topc {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+  }
+}
+#pot {
+  font-weight: 700;
+  min-height: 1.4em;
+  color: var(--good);
+}
+.p small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffb347;
+}
+#hostctl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+#hostctl br {
+  display: none;
+}
+.scores {
+  flex-wrap: wrap;
+}
+.p em {
+  display: block;
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.p.away {
+  opacity: 0.45;
+}
+.scores.many {
+  gap: 4px;
+}
+.many .p {
+  flex: 1 1 22%;
+  font-size: 0.8rem;
+  padding: 2px;
+  line-height: 1.2;
+}
+.many .p b {
+  font-size: 1.15rem;
+}
+.many .p small,
+.many .p em {
+  font-size: 0.7rem;
+}
+#roster {
+  list-style: none;
+  padding: 0;
+  margin: 8px auto;
+  max-width: 22.5rem;
+}
+#roster li {
+  background: var(--tile);
+  border: 2px solid var(--c);
+  border-radius: 10px;
+  padding: 5px;
+  margin: 4px 0;
+  font-weight: 700;
+}
+.crowd h1 {
+  display: none;
+}
+.crowd #q {
+  min-height: 5.5rem;
+  margin: 4px 0;
+  padding: 10px;
+}
+.crowd .ans button {
+  min-height: 4rem;
+}
+.crowd #clock {
+  font-size: 1.5rem;
+}
+.crowd #pot {
+  min-height: 1.2em;
+  font-size: 0.85rem;
+}
+.crowd #info {
+  font-size: 0.8rem;
+}
+.crowd .scores {
+  margin: 3px 0;
+}
+.vol {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  vertical-align: top;
+}
+.vol button {
+  min-height: 2.1rem;
+  padding: 4px 6px;
+  margin: 3px 1px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+#msg,
+#info,
+#pot,
+#hostctl label {
+  text-shadow:
+    0 0 3px var(--bg),
+    0 0 6px var(--bg),
+    0 0 10px var(--bg);
+}
+.vol input[type="range"] {
+  width: calc(100% - 6px);
+  min-height: 0;
+  height: 1rem;
+  margin: 0 3px;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--p2);
+  cursor: pointer;
+}
+#addq {
+  display: none;
+  margin: 10px auto;
+  max-width: 30rem;
+  text-align: left;
+  background: var(--tile);
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+@media (pointer: fine) and (min-width: 900px) {
+  #addq {
+    display: block;
+  }
+}
+#addq summary {
+  cursor: pointer;
+  font-weight: 700;
+  text-align: center;
+}
+#addq textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 8px;
+  margin: 6px 0;
+}
+.wrap:has(#setup:not([hidden])) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-items: center;
+}
+#modes {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 14px 0;
+}
+#modes button {
+  width: min(11rem, calc(50% - 8px));
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.2rem;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+}
+#modes button:hover {
+  border-color: var(--p2);
+}
+#modes svg {
+  width: 45%;
+  height: 45%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+#config h2 {
+  font-size: 1.2rem;
+  margin: 14px 0 8px;
+}
+#config p {
+  margin: 10px 0 4px;
+}
+#config select {
+  width: 100%;
+  max-width: 22.5rem;
+}
+#lens {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  max-width: 22.5rem;
+  margin: auto;
+}
+#lens button {
+  flex: 1;
+  margin: 0;
+  padding: 8px 0;
+  border: 2px solid transparent;
+}
+#lens button.on {
+  border-color: var(--p2);
+  background: var(--tile);
+}
+#go {
+  border: 2px solid var(--p2);
+}
+.pair {
+  display: flex;
+  gap: 8px;
+  max-width: 22.5rem;
+  margin: auto;
+}
+.pair > * {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+#joinbox {
+  margin-top: 16px;
+}
+#actions {
+  margin: 8px auto 6px;
+}
+body:has(#setup:not([hidden])) h1,
+body:has(#lobby:not([hidden])) h1 {
+  font-size: 2.2rem;
+  margin: 16px 0;
+}
+body:has(#hostbox:not([hidden])):has(#setup:not([hidden])) h1 {
+  font-size: clamp(2.2rem, 9vw, 3.4rem);
+  margin: 28px 0;
+}
+select {
+  appearance: none;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  min-height: 2.9rem;
+  padding: 8px 2.4rem 8px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--tile)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2352b8d8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 0.8rem center/1rem;
+}
+select:hover,
+select:focus-visible {
+  border-color: var(--p2);
+}
+option {
+  background: var(--tile);
+  color: var(--fg);
+}
+#addq select {
+  background-color: var(--bg);
+}
+#addq .opts label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+  select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background-image: none;
+    padding-right: 14px;
+  }
+  select::picker-icon {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2352b8d8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      center/contain no-repeat;
+    transition: rotate 0.15s;
+  }
+  select:open::picker-icon {
+    rotate: 180deg;
+  }
+  ::picker(select) {
+    background: var(--tile);
+    color: var(--fg);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 4px;
+    margin: 4px 0;
+    box-shadow: 0 10px 28px #0008;
+    max-height: min(20rem, 60vh);
+  }
+  option {
+    border-radius: 8px;
+    padding: 7px 12px;
+    min-height: 0;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  option::checkmark {
+    display: none;
+  }
+  option:hover,
+  option:focus-visible {
+    background: var(--key);
+  }
+  option:checked {
+    background: var(--key);
+    color: var(--p2);
+  }
+  option:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+#addq summary {
+  list-style: none;
+}
+#addq summary::-webkit-details-marker {
+  display: none;
+}
+/* Solo, Online, join and lobby: same title size as the main menu */
+body:has(#config:not([hidden])):has(#setup:not([hidden])) h1,
+body:has(#lobby:not([hidden])) h1 {
+  font-size: clamp(2.2rem, 9vw, 3.4rem);
+  margin: 16px 0;
+}
+@media (min-width: 1150px) {
+  body:has(#config:not([hidden])):has(#setup:not([hidden])) h1,
+  body:has(#lobby:not([hidden])) h1 {
+    margin: 0;
+    height: 4.2rem;
+    line-height: 4.2rem;
+    white-space: nowrap;
+  }
+  body:has(#config:not([hidden])):has(#setup:not([hidden])) #top,
+  body:has(#lobby:not([hidden])) #top {
+    position: relative;
+    width: min(70rem, calc(100vw - 24px));
+    left: 50%;
+    translate: -50%;
+    margin: -4.2rem 0 8px;
+    min-height: 4.2rem;
+  }
+  #top .l {
+    grid-area: 1/1;
+  }
+  #top .r {
+    grid-area: 1/3;
+  }
+  #topc {
+    grid-area: 1/2;
+  }
+  body:has(#lobby:not([hidden])) #topc {
+    grid-area: 2/2;
+    margin-top: 6px;
+  }
+}
+#timedrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 2.75rem;
+  padding: 0 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#timed {
+  width: 1.25rem;
+  height: 1.25rem;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--p2);
+  cursor: pointer;
+}
+/* Trivial Trivia main menu */
+body:has(#hub:not([hidden])):has(#setup:not([hidden])) h1 {
+  font-size: clamp(2.2rem, 9vw, 3.4rem);
+  margin: 28px 0;
+}
+#hub h2 {
+  font-size: 1.9rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 2px 0 0;
+  position: relative;
+  top: -12px;
+}
+/* four modes per row, wider than the match column; two per row on narrow screens */
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 14rem));
+  justify-content: center;
+  gap: 16px;
+  margin: 14px 0;
+  position: relative;
+  width: min(62rem, calc(100vw - 24px));
+  left: 50%;
+  translate: -50%;
+}
+@media (max-width: 760px) {
+  .boxes {
+    grid-template-columns: repeat(2, minmax(0, 11rem));
+    gap: 10px;
+  }
+}
+.boxes button {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  background: var(--tile);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+}
+.boxes button:not(:disabled):hover {
+  border-color: var(--p2);
+}
+.boxes button:disabled {
+  opacity: 0.85;
+}
+.boxes canvas,
+.boxes svg {
+  position: absolute;
+  inset: 0;
+}
+.boxes canvas {
+  width: 100%;
+  height: 100%;
+}
+.boxes .empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  opacity: 0.55;
+}
+.boxes .empty span {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+/* mode logos are drawn in SVG, so they scale with the box on every screen */
+.boxes svg {
+  width: 100%;
+  height: 100%;
+  font-weight: 800;
+  fill: currentColor;
+}
+.boxes text {
+  font-size: 50px;
+}
+.boxes text.hi,
+.boxes text.lo {
+  font-size: 38px;
+  paint-order: stroke;
+  stroke: var(--tile);
+  stroke-width: 4px;
+}
+.boxes text.or {
+  font-size: 30px;
+}
+.boxes text.soon {
+  font-size: 13px;
+}
+.boxes .t {
+  fill: var(--good);
+}
+.boxes .f {
+  fill: var(--bad);
+}
+.boxes .hi {
+  fill: var(--up);
+}
+.boxes .lo {
+  fill: var(--down);
+}
+.boxes .mark {
+  fill: none;
+  stroke: var(--tile);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#title .hi {
+  color: var(--hi);
+}
+#title .lo {
+  color: var(--lo);
+}
+/* the current game mode's art behind its menu, lobby and match */
+#modebg {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+/* top bar: every button has the same size, so tops and bottoms line up on every screen */
+#top {
+  align-items: start;
+  align-content: center;
+}
+#top button {
+  min-height: 2.1rem;
+  height: 2.1rem;
+  margin: 3px 1px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+/* wide screens: the bottom of "Game Mode" sits level with the bottom of the buttons.
+   1rem + 11px = slider and spacing under the buttons; 2.93rem adds the heading's own height. */
+@media (min-width: 761px) {
+  #hub h2 {
+    top: calc(-2.93rem - 11px);
+    pointer-events: none;
+  }
+}
+/* Higher or Lower: word colours, the title, the A and B cards */
+/* answers are green / red in every mode; the yellow / blue pair is for the title and art */
+.U {
+  color: var(--good);
+}
+.D {
+  color: var(--bad);
+}
+body[data-kind="hl"] #q {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 8px;
+  padding: 6px;
+}
+.hlc {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px;
+  border: 3px solid var(--line);
+  border-radius: 12px;
+  overflow-wrap: break-word;
+}
+.hlc strong {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+.hlc b {
+  font-size: 2rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.hlc small {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+.hlc.hidden {
+  border-style: dashed;
+}
+.hlc.isU {
+  border-color: var(--good);
+}
+.hlc.isD {
+  border-color: var(--bad);
+}
+.hlarrow {
+  align-self: center;
+  opacity: 0.5;
+  font-size: 1rem;
+}
+@media (max-width: 760px) {
+  body[data-kind="hl"] #q {
+    gap: 4px;
+    padding: 2px;
+  }
+  .hlc {
+    padding: 4px 2px;
+  }
+  .hlc strong {
+    font-size: 0.95rem;
+  }
+  .hlc b {
+    font-size: 1.25rem;
+  }
+  .hlarrow {
+    display: none;
+  }
+}
+/* Higher or Lower title: HIGHER sits high, LOWER sits low (like the logo), with an outline for contrast */
+#title .U,
+#title .D,
+#title .or {
+  display: inline-block;
+  -webkit-text-stroke: 0.16em #100e18;
+  paint-order: stroke fill;
+  text-shadow: 0 0.08em 0.25em #000a;
+}
+#title .U {
+  color: var(--up);
+  translate: 0 -0.22em;
+}
+#title .D {
+  color: var(--down);
+  translate: 0 0.22em;
+}
+:root[data-theme="light"] #title :is(.U, .D, .or) {
+  -webkit-text-stroke-color: #fff;
+  text-shadow: 0 0.08em 0.25em #0006;
+}
+/* match: big title, whole screen centred vertically */
+.wrap:has(#game:not([hidden])) {
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-items: center;
+}
+body:has(#game:not([hidden])) h1 {
+  font-size: clamp(1.9rem, min(8.4vw, 7.4vh), 3.4rem);
+  margin: 0.15em 0 0.2em;
+  white-space: nowrap;
+}
+body:has(#game:not([hidden])) main {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+#info {
+  margin-bottom: 2px;
+}
+#game ~ #msg {
+  min-height: 2.8em;
+}
+@media (min-height: 900px) {
+  body:has(#game:not([hidden])) h1 {
+    margin: 0.2em 0 0.4em;
+  }
+  #game .scores {
+    margin: 12px 0;
+  }
+  #game #q {
+    margin: 14px 0;
+    min-height: 19vh;
+  }
+  #game .ans button {
+    min-height: 6rem;
+  }
+  .crowd:has(#game:not([hidden])) h1 {
+    display: block;
+  }
+  .crowd #game #q {
+    min-height: 5.5rem;
+  }
+  .crowd #game .ans button {
+    min-height: 4.5rem;
+  }
+}
+/* every setup and lobby screen: title at the height of the Higher or Lower solo screen */
+@media (min-width: 1150px) {
+  .wrap:has(#config:not([hidden])):has(#setup:not([hidden])),
+  .wrap:has(#lobby:not([hidden])) {
+    min-height: 100vh;
+    min-height: 100dvh;
+    align-items: flex-start;
+    padding-top: max(0px, calc(50dvh - 12.4rem - 8px));
+  }
+  .wrap:has(#config:not([hidden])):has(#setup:not([hidden])),
+  .wrap:has(#lobby:not([hidden])) {
+    box-sizing: border-box;
+  }
+  #roster {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 8px;
+  }
+}
+/* short PC windows: keep the host and lobby screens from scrolling */
+@media (min-width: 1150px) and (max-height: 760px) {
+  main:has(#lobby:not([hidden])),
+  main:has(#config:not([hidden])) {
+    padding-bottom: 4px;
+  }
+  main:has(#lobby:not([hidden])) #msg,
+  main:has(#config:not([hidden])) #msg {
+    min-height: 1.6em;
+    margin: 2px 0;
+  }
+  #lobby p {
+    margin: 6px 0;
+  }
+}
+/* phones: compact match and lobby so they fit without scrolling */
+@media (max-width: 760px) {
+  main {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  #roster {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 8px;
+  }
+  #lobby p {
+    margin: 4px 0;
+  }
+  body:has(#lobby:not([hidden])) h1 {
+    margin: 8px 0;
+  }
+  #lobby ~ #msg {
+    min-height: 1.6em;
+  }
+  #game .scores {
+    margin: 3px 0;
+  }
+  #game .p b {
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+  #game #q {
+    min-height: 7.5rem;
+    margin: 4px 0;
+  }
+  #game #clock {
+    font-size: 1.6rem;
+  }
+  #game .ans button {
+    min-height: 4rem;
+  }
+  #game ~ #msg {
+    margin: 3px 0;
+  }
+  #hostctl button {
+    margin: 2px;
+    min-height: 2.5rem;
+  }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  body:has(#game:not([hidden])) h1 {
+    font-size: 1.7rem;
+    margin: 0.1em 0;
+  }
+  #game #q {
+    min-height: 6rem;
+    padding: 8px;
+    font-size: 1.1rem;
+  }
+  body[data-kind="hl"] #game #q {
+    padding: 2px;
+  }
+  #game .p,
+  #game .p b {
+    line-height: 1.15;
+  }
+  #game #info {
+    font-size: 0.8rem;
+  }
+  #game #pot {
+    font-size: 0.85rem;
+    min-height: 1.2em;
+  }
+  #game .ans button {
+    min-height: 3.4rem;
+  }
+  #game ~ #msg {
+    min-height: 1.4em;
+  }
+}
+/* best score (solo) and matches won (online) live inside the score card, so they take no extra row */
+.p {
+  position: relative;
+}
+.p .rec {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  translate: 0 -50%;
+  font-style: normal;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+.p .rec.won {
+  top: 3px;
+  right: 6px;
+  translate: none;
+  font-size: 0.7rem;
+}
+/* Higher or Lower: the two words are windmill blades turning a little around "OR" */
+#title .U {
+  transform-origin: calc(100% + 1.07em) calc(50% + 0.22em);
+  animation: sway 1.8s ease-in-out infinite alternate;
+}
+#title .D {
+  transform-origin: -1.07em calc(50% - 0.22em);
+  animation: sway 1.8s ease-in-out infinite alternate;
+}
+.boxes svg :is(.hi, .lo) {
+  transform-origin: 100px 92px;
+  animation: sway 1.8s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from {
+    rotate: -4deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #title .U,
+  #title .D,
+  .boxes svg :is(.hi, .lo) {
+    animation: none;
+  }
+}
+/* phones, match finished: drop the idle clock and tighten the rematch controls */
+@media (max-width: 760px) {
+  main:has(#again:not([hidden])) :is(#clock, #bar, #pot) {
+    display: none;
+  }
+  main:has(#again:not([hidden])) #q {
+    min-height: 0;
+  }
+  main:has(#again:not([hidden])) #hostctl :is(select, button) {
+    min-height: 2.2rem;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  main:has(#again:not([hidden])) h1 {
+    display: none;
+  }
+}
+/* True or False match title: outlined so it stays readable over a bright streak background */
+body[data-kind="tf"]:has(#game:not([hidden])) h1 {
+  -webkit-text-stroke: 0.16em #100e18;
+  paint-order: stroke fill;
+}
+:root[data-theme="light"] body[data-kind="tf"]:has(#game:not([hidden])) h1 {
+  -webkit-text-stroke-color: #fff;
+}
