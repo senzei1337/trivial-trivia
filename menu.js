@@ -5,7 +5,13 @@ const invited = new URLSearchParams(location.search).has("room");
 // the Trivial Trivia screen with the game boxes; invite links skip it
 let atHub = !invited;
 function showTitle() {
-  if (atHub) $("title").innerHTML = '<span class="hi">TRIVIAL</span> <span class="lo">TRIVIA</span>';
+  if (atHub) {
+    // one span per letter so style.css can animate them
+    let i = 0;
+    const word = (w, cls) =>
+      `<span class="${cls}">` + [...w].map((ch) => `<i style="--i:${i++}">${ch}</i>`).join("") + "</span>";
+    $("title").innerHTML = `<span class="logo" role="img" aria-label="Trivial Trivia">${word("TRIVIAL", "hi")} ${word("TRIVIA", "lo")}</span>`;
+  }
   else $("title").innerHTML = G().title;
 }
 function showConfig(m) {
@@ -67,7 +73,7 @@ function twoTap(id, label, warn, fn) {
     fn();
   };
 }
-twoTap("restart", "Restart match", "Tap again to restart", () => restart(total));
+twoTap("restart", "Restart", "Tap again to restart", () => restart(total));
 (() => {
   let t;
   $("resetTally").onclick = () => {
@@ -111,6 +117,7 @@ function toMenu() {
   paused = false;
   setHeat(0);
   hideWin();
+  $("resetTally").hidden = $("auto").hidden = true;
   document.body.classList.remove("crowd");
   if (p) setTimeout(() => p.destroy(), 200);
   $("game").hidden =

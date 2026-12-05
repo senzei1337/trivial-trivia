@@ -52,7 +52,6 @@ const SFX = {
   urgent: [1320],
   win: [523, 659, 784],
   lose: [330, 220],
-  fanfare: [523, 523, 523, 659, 784, 659, 784, 1047, 1047],
   sad: [392, 370, 349, 262],
   draw: [440, 554, 440, 554, 659],
 };
@@ -72,6 +71,58 @@ function sfx(n) {
       g.connect(ac.destination);
       o.start(t);
       o.stop(t + len);
+    });
+  } catch (e) {}
+}
+// win screen: brass-like fanfare, then fireworks (all generated here, no sound files)
+function victory() {
+  if (muted || !sfxVol || !ac) return;
+  try {
+    const t0 = ac.currentTime + 0.25, // lets the last answer sound finish
+      loud = gainOf(sfxVol),
+      out = ac.createDynamicsCompressor();
+    out.connect(ac.destination);
+    const env = (node, at, peak, len) => {
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.001, at);
+      g.gain.exponentialRampToValueAtTime(peak * loud, at + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, at + len);
+      node.connect(g);
+      g.connect(out);
+    };
+    const note = (f, at, len) =>
+      [1, 1.005].forEach((detune) => {
+        const o = ac.createOscillator(),
+          soft = ac.createBiquadFilter();
+        o.type = "sawtooth";
+        o.frequency.value = f * detune;
+        soft.type = "lowpass";
+        soft.frequency.value = 2400;
+        o.connect(soft);
+        env(soft, t0 + at, 0.05, len);
+        o.start(t0 + at);
+        o.stop(t0 + at + len);
+      });
+    [392, 523, 659].forEach((f, i) => note(f, i * 0.13, 0.18));
+    [523, 659, 784, 1047].forEach((f) => note(f, 0.42, 1.1));
+    const noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate),
+      d = noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const burst = (at, freq, peak, len) => {
+      const src = ac.createBufferSource(),
+        band = ac.createBiquadFilter();
+      src.buffer = noise;
+      band.type = "bandpass";
+      band.frequency.value = freq;
+      band.Q.value = 0.8;
+      src.connect(band);
+      env(band, t0 + at, peak, len);
+      src.start(t0 + at, Math.random() * 0.4);
+      src.stop(t0 + at + len);
+    };
+    [0.8, 1.35, 1.85, 2.4].forEach((at, i) => {
+      burst(at, 300 + i * 90, 0.5, 0.5); // boom
+      for (let k = 0; k < 14; k++) burst(at + 0.1 + Math.random() * 0.5, 2500 + Math.random() * 4000, 0.12, 0.04); // crackle
     });
   } catch (e) {}
 }
@@ -171,6 +222,23 @@ saved.forEach((n) => {
   $("picks").append(b);
 });
 const say = (t) => ($("msg").textContent = t);
+
+// ===== Utility buttons =====
+// Any button with class "util" gets the outline (style.css) and a short flash when clicked.
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".util");
+  if (!b) return;
+  b.classList.remove("flash");
+  void b.offsetWidth; // restarts the animation on quick repeat clicks
+  b.classList.add("flash");
+});
+// wide screens: reset and auto next sit in the top left corner; narrower: under the match as before
+const wideScreen = matchMedia("(min-width: 1150px)");
+function placePrefs() {
+  (wideScreen.matches ? document.querySelector("#top .l") : $("hostctl")).append($("prefs"));
+}
+wideScreen.addEventListener("change", placePrefs);
+placePrefs();
 
 // ===== Streak heat =====
 // answers in a row; hub.js makes the mode background faster, bigger and shakier the higher it is

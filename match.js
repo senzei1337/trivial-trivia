@@ -88,7 +88,9 @@ function arm() {
   qTimer = setTimeout(reveal, LIMIT + GRACE);
 }
 const missed = (picks, a) => picks.some((p) => p !== null && p !== a);
-const pauseMs = () => (missed(picks, deck[n].a) ? SHOWFIX : SHOW);
+// long pause only when there is an explanation to read (True or False: false statement, or someone wrong)
+const needsRead = (truth, wrong) => !!G().explains && (!truth || wrong);
+const pauseMs = () => (needsRead(deck[n].a, missed(picks, deck[n].a)) ? SHOWFIX : SHOW);
 function schedule() {
   clearTimeout(nextTimer);
   if (autoOn() && done && !paused && n < total - 1) nextTimer = setTimeout(advance, pauseMs());
@@ -318,7 +320,7 @@ function render(s) {
       x.title = hint;
       e.append(x);
     };
-    if (solo) rec("rec", s.best === null ? "No best yet" : "Best " + s.best, `Best score, ${s.total} questions`);
+    if (solo) rec("rec", s.best === null ? "No best score" : "Best score " + s.best, `Best score, ${s.total} questions`);
     // big rooms show the match record only at the end
     else if (!many || (s.done && s.n === s.total - 1)) rec("rec won", "🏆 " + s.tally.w[i], "Matches won");
     if (s.streak[i] >= 2) add("small", "🔥 " + s.streak[i] + (many ? "" : " in a row"));
@@ -348,28 +350,23 @@ function render(s) {
     const g = s.gain[s.you];
     m.textContent = "";
     const inf = s.info[s.you];
-    m.append(
-      !picked
-        ? s.timed
-          ? "⏰ Too slow: 0"
-          : "No answer: 0"
-        : g > 0
-          ? `✅ +${g}` +
-            (s.timed
-              ? ` (${(s.pickMs[s.you] / 1000).toFixed(1)} s${inf.bonus ? `, streak bonus +${inf.bonus}` : ""})`
-              : inf.bonus
-                ? ` (streak bonus +${inf.bonus})`
-                : "")
-          : "❌ Wrong: 0",
-    );
+    if (picked && g > 0)
+      m.append(
+        `✅ +${g}` +
+          (s.timed
+            ? ` (${(s.pickMs[s.you] / 1000).toFixed(1)} s${inf.bonus ? `, streak bonus +${inf.bonus}` : ""})`
+            : inf.bonus
+              ? ` (streak bonus +${inf.bonus})`
+              : ""),
+      );
     if (two) {
       const t = s.picks[1 - s.you];
-      m.append("\n" + other + (t === null ? (s.timed ? " ran out of time" : " didn't answer") : " said "));
+      m.append((m.textContent ? "\n" : "") + other + (t === null ? (s.timed ? " ran out of time" : " didn't answer") : " said "));
       if (t !== null) m.append(word(t), s.gain[1 - s.you] > 0 ? " (+" + s.gain[1 - s.you] + ")" : " (0)");
     }
     if (last) {
       m.append(
-        "\n" +
+        (m.textContent ? "\n" : "") +
           (solo
             ? `Finished! Score: ${s.score[0]}`
             : leaders(s.score).length > 1
@@ -383,7 +380,7 @@ function render(s) {
               ? `🎯 You pick the ${G().pickWhat} for the next match.`
               : `⏳ ${s.names[s.picker]} is picking the ${G().pickWhat} for the next match…`),
         );
-    } else if (s.auto) m.append("\nNext question coming…");
+    } else if (s.auto) m.append((m.textContent ? "\n" : "") + "Next question coming…");
     if (flashed !== s.id) {
       flashed = s.id;
       sfx(s.mine === s.truth ? "win" : "lose");
@@ -395,18 +392,18 @@ function render(s) {
       solo
         ? picked
           ? "Locked in."
-          : G().prompt
+          : ""
         : two
           ? picked
             ? `Locked in. Waiting for ${other}…`
             : k
               ? `${other} has answered. Your move!`
-              : G().prompt
+              : ""
           : picked
             ? `Locked in. Waiting for the others (${k}/${tot} answered)…`
             : k
               ? `${k} of ${tot} others answered. Your move!`
-              : G().prompt,
+              : "",
     );
   }
   if (s.paused) say("⏸ Everyone else disconnected. Match paused until someone rejoins.");
@@ -419,7 +416,10 @@ function render(s) {
   $("resetTally").hidden = !boss;
   $("resetTally").dataset.solo = solo ? "1" : "";
   if (!armedReset) $("resetTally").textContent = solo ? "Reset best score" : "Reset match scores";
-  $("auto").textContent = "Auto next: " + (s.auto ? "ON" : "OFF") + (s.timed ? "" : " (no timer)");
+  $("auto").textContent = "Autoplay";
+  $("auto").classList.toggle("off", !s.auto);
+  $("auto").setAttribute("aria-pressed", s.auto);
+  $("auto").title = s.timed ? "Go to the next question automatically" : "Needs the timer";
   $("auto").disabled = !s.timed;
   // no timer, online: once the host has answered they can stop waiting for a slow friend
   const skip = !s.timed && !s.done && !solo && picked;
@@ -429,7 +429,7 @@ function render(s) {
     if (wonId !== s.id) {
       wonId = s.id;
       if (mode === "guest") copyOpts(s.topic, s.total);
-      winTimer = setTimeout(() => showWin(view), wrong ? SHOWFIX : SHOW);
+      winTimer = setTimeout(() => showWin(view)); // right away, after this screen is drawn
     }
   } else {
     wonId = "";
@@ -495,7 +495,9 @@ function showWin(s) {
         : `Winner's choice: you pick the next ${G().pickWhat}. Tap Close to change first.`
       : `${s.names[s.picker]} picks the next ${G().pickWhat}.`;
   $("win").hidden = false;
-  sfx(draw ? "draw" : lost ? "sad" : "fanfare");
+  if (draw) sfx("draw");
+  else if (lost) sfx("sad");
+  else victory();
 }
 $("winclose").onclick = hideWin;
 $("winmenu").onclick = () => {
@@ -583,7 +585,7 @@ function askRematch() {
   }
   if (conn && conn.open) {
     conn.send({ type: "rematch", rounds: +$("len2").value, topic: $("topic2").value });
-    say("Starting the rematch…");
+    say("Starting a new match…");
   } else lost();
 }
 $("re").onclick = askRematch;

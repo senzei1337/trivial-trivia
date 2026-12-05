@@ -106,6 +106,7 @@ const GAMES = {
     cls: ["T", "F"],
     prompt: "True or false?",
     cats: true,
+    explains: true, // has text to read after a round
     pickWhat: "category and length",
     size: (t) => poolSize(t),
     deck: (count) => pickDeck(count).map((i) => QS[i]),
@@ -115,7 +116,7 @@ const GAMES = {
     card: (q, done) => ({ text: q.t, fix: done ? q.f || null : null }),
     draw(s, wrong) {
       $("q").textContent = s.text;
-      if (s.done && (wrong || !s.auto)) showFix(s); // auto next off: the answer stays up until Next
+      if (s.done && (!s.truth || wrong || !s.auto)) showFix(s); // false statements always get their correction
     },
   },
 };

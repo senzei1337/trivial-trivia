@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark light"><title>Trivial Trivia</title>
 <link rel="stylesheet" href="style.css"></head><body><div class="wrap"><main>
 <h1 id="title"><span class="T">TRUE</span> OR <span class="F">FALSE</span></h1>
-<div id="top"><div class="l"><div class="vol"><button type="button" id="mute"></button><input type="range" id="sfxvol" min="0" max="100" step="5" aria-label="Sound volume"></div><div class="vol" id="musicbox"><button type="button" id="music"></button><input type="range" id="musicvol" min="0" max="100" step="5" aria-label="Music volume"></div></div><div id="topc"><button id="restart" type="button" hidden>Restart match</button><button id="menu" type="button" hidden>Main menu</button></div><div class="r"><button type="button" id="theme"></button><button type="button" id="full">⛶ Full screen</button></div></div>
+<div id="top"><div class="l"><div class="vols"><div class="vol"><button type="button" id="mute" class="util"></button><input type="range" id="sfxvol" min="0" max="100" step="5" aria-label="Sound volume"></div><div class="vol" id="musicbox"><button type="button" id="music" class="util"></button><input type="range" id="musicvol" min="0" max="100" step="5" aria-label="Music volume"></div></div></div><div id="topc"><button id="restart" class="util" type="button" hidden>Restart</button><button id="menu" class="util" type="button" hidden>Main menu</button></div><div class="r"><button type="button" id="theme" class="util"></button><button type="button" id="full" class="util">⛶ Full screen</button></div></div>
 <section id="setup">
 <div id="hub" hidden><h2>Game Mode</h2><div class="boxes">
 <button type="button" id="gtf" aria-label="True or False"><canvas data-art="tf" aria-hidden="true"></canvas><svg viewBox="0 0 200 200" aria-hidden="true">
@@ -22,7 +22,7 @@
 </div></div>
 <div id="hostbox"><p>You play as <b>Garin</b></p>
 <div id="modes"><button type="button" id="msolo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1.5a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5V21"/></svg>Solo</button><button type="button" id="monline"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1.5a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5V21"/><path d="M15.5 4.2a4 4 0 0 1 0 7.6M18 14.8a5 5 0 0 1 4 4.9V21"/></svg>Online</button></div>
-<button type="button" id="hubback">◀ All games</button>
+<button type="button" id="hubback">◀ Back to game modes</button>
 <details id="addq"><summary>➕ Submit your own question</summary><textarea id="cq" rows="3" maxlength="220" placeholder="Write a true or false statement"></textarea>
 <div class="opts"><label>Category <select id="cqc"><option value="">Choose…</option></select></label><label>Answer <select id="cqa"><option value="T">True</option><option value="F">False</option></select></label></div>
 <div class="opts"><button type="button" id="cqadd">Add question</button><button type="button" id="cqclear">Remove my questions</button></div><div id="cqmsg" aria-live="polite"></div></details></div>
@@ -36,13 +36,13 @@
 <button type="button" class="wide" id="back">Back</button></div>
 </section>
 <section id="lobby" hidden><p>Room code</p><div id="code"></div><div id="invite"><button class="wide" id="copy">Copy invite link</button><p id="link"></p></div><p id="count"></p><ul id="roster"></ul><button class="wide" id="start">Start match</button></section>
-<section id="game" hidden><div class="scores" id="scores"></div><div id="info"></div>
-<div id="clock"></div><div id="pot"></div><div id="bar"><div id="fill"></div></div><div id="q"></div><div class="ans"><button id="yes">TRUE</button><button id="no">FALSE</button></div></section>
+<section id="game" hidden><div id="info"></div>
+<div id="clock"></div><div id="pot"></div><div id="bar"><div id="fill"></div></div><div class="scores" id="scores"></div><div id="q"></div><div class="ans"><button id="yes">TRUE</button><button id="no">FALSE</button></div></section>
 <div id="msg" aria-live="polite"></div><button id="retry" hidden>Reconnect</button>
-<div id="hostctl" hidden><button id="next" class="wide" hidden>Next question ▶</button><div id="again" class="opts"><label id="topic2label">Category <select id="topic2"></select></label><label>Questions <select id="len2"></select></label></div><button id="re">Rematch</button><br><button id="resetTally"></button><br><button id="auto"></button></div>
+<div id="hostctl" hidden><button id="next" class="wide" hidden>Next question ▶</button><div id="again" class="opts"><label id="topic2label">Category <select id="topic2"></select></label><label>Questions <select id="len2"></select></label></div><button id="re">Play again</button><br><div id="prefs"><button type="button" id="resetTally" class="util" hidden></button><button type="button" id="auto" class="util" hidden></button></div></div>
 </main></div>
 <canvas id="modebg" aria-hidden="true"></canvas><div id="win" hidden role="dialog" aria-modal="true" aria-labelledby="wintitle"><div id="confetti"></div><div class="card"><div id="trophy"></div><h2 id="wintitle"></h2><p id="winsub"></p><div id="winscore"></div><p id="winpick"></p>
-<button id="winrematch">Rematch</button><button id="winclose">Close</button><button id="winmenu">Main menu</button></div></div>
+<button id="winrematch">Play again</button><button id="winclose">Close</button><button id="winmenu">Main menu</button></div></div>
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script src="questions.js"></script>
 <script src="common.js"></script>
