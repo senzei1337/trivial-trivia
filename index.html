@@ -3,24 +3,25 @@
 <style>
 :root{--bg:#17151f;--fg:#f1eef8;--tile:#211e2d;--line:#4a455c;--key:#3a3649;--yes:#24804e;--no:#c0394f;--good:#4fd68a;--bad:#ff6b7f;--p1:#ff7385;--p2:#52b8d8;color-scheme:dark}
 :root[data-theme=light]{--bg:#f4f1ea;--fg:#1d1b2e;--tile:#fff;--line:#bdb8cc;--key:#dcd8e6;--good:#177a42;--bad:#b92a43;--p1:#d1495b;--p2:#1f7a99;color-scheme:light}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:clamp(16px,1.9vh,24px) system-ui,sans-serif;text-align:center;touch-action:manipulation;overflow-wrap:anywhere}
-main{max-width:760px;margin:auto;padding:8px max(12px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+*{box-sizing:border-box}html{font-size:clamp(16px,min(2.1vh,1.3vw),30px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem system-ui,sans-serif;text-align:center;touch-action:manipulation;overflow-wrap:anywhere}
+main{max-width:47.5rem;margin:auto;padding:8px max(12px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 h1{font-size:1.4rem;margin:4px 0}[hidden]{display:none!important}
-button,input{font:inherit;color:inherit;border:0;border-radius:10px;min-height:46px}button{background:var(--key);cursor:pointer;font-weight:700;padding:8px 12px;margin:3px}button:disabled{cursor:default;opacity:.45}
-input{background:var(--tile);border:2px solid var(--line);padding:8px;width:100%;max-width:360px;margin:5px 0;text-align:center}
-.wide{width:100%;max-width:360px}.scores{display:flex;gap:8px;margin:6px 0}.p{flex:1;min-width:0;padding:4px;border-radius:10px;border:3px solid var(--p1);background:var(--tile)}.p+.p{border-color:var(--p2)}.p b{display:block;font-size:1.7rem}
+button,input{font:inherit;color:inherit;border:0;border-radius:10px;min-height:2.9rem}button{background:var(--key);cursor:pointer;font-weight:700;padding:8px 12px;margin:3px}button:disabled{cursor:default;opacity:.45}
+input{background:var(--tile);border:2px solid var(--line);padding:8px;width:100%;max-width:22.5rem;margin:5px 0;text-align:center}
+.wide{width:100%;max-width:22.5rem}.scores{display:flex;gap:8px;margin:6px 0}.p{flex:1;min-width:0;padding:4px;border-radius:10px;border:3px solid var(--p1);background:var(--tile)}.p+.p{border-color:var(--p2)}.p b{display:block;font-size:1.7rem}
 #clock{font-size:2.4rem;font-weight:800;line-height:1.1}#clock.low{color:var(--bad)}
 #bar{height:12px;background:var(--key);border-radius:6px;overflow:hidden;margin:4px 0}#fill{height:100%;width:100%;background:var(--p2)}#fill.low{background:var(--bad)}
 #q{background:var(--tile);border:5px solid transparent;border-radius:14px;padding:16px 12px;min-height:20vh;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:700;margin:8px 0}
 #q.good{border-color:#4fd68a;animation:g .45s 3;background:#1f6b43;color:#fff}#q.bad{border-color:#ff6b7f;animation:r .45s 3;background:#8f2536;color:#fff}
 @keyframes g{50%{background:#34c474}}@keyframes r{50%{background:#e8455d}}
 @media (prefers-reduced-motion:reduce){#q{animation:none!important}}
-.ans{display:flex;gap:10px}.ans button{flex:1;min-height:80px;margin:0;font-size:1.4rem;color:#fff;border:4px solid transparent}#yes{background:var(--yes)}#no{background:var(--no)}.ans .mine{opacity:1;border-color:var(--fg)}
+.ans{display:flex;gap:10px}.ans button{flex:1;min-height:5rem;margin:0;font-size:1.4rem;color:#fff;border:4px solid transparent}#yes{background:var(--yes)}#no{background:var(--no)}.ans .mine{opacity:1;border-color:var(--fg)}
 #msg{min-height:3.2em;font-weight:700;white-space:pre-line;margin:6px 0}.T{color:var(--good)}.F{color:var(--bad)}#code{font-size:2rem;font-weight:800;letter-spacing:.2em}
-select{font:inherit;color:var(--fg);background:var(--tile);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:4px;margin:3px;max-width:100%}
+select,textarea{font:inherit;color:var(--fg);background:var(--tile);border:2px solid var(--line);border-radius:10px;min-height:2.75rem;padding:4px;margin:3px;max-width:100%}
 .opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.wrap{display:flex;justify-content:center;align-items:flex-start;gap:16px}.wrap main{flex:0 1 760px;min-width:0;margin:0}
-#hist{flex:0 0 380px;max-height:96vh;overflow:auto;margin:2vh 12px 0 0;background:var(--tile);border-radius:14px;padding:8px 14px;text-align:left;font-size:.8em}#hist li{margin:0 0 10px}#hist h2{margin:4px 0;text-align:center}
+.wrap{display:flex;justify-content:center;align-items:flex-start;gap:16px}.wrap main{flex:0 1 47.5rem;min-width:0;margin:0}
+#hist{flex:0 0 23.75rem;max-height:96vh;overflow:auto;margin:2vh 12px 0 0;background:var(--tile);border-radius:14px;padding:8px 14px;text-align:left;font-size:.8em}#hist li{margin:0 0 10px}#hist h2{margin:4px 0;text-align:center}
 @media (max-width:999px){#hist{display:none!important}}
 #win{position:fixed;inset:0;z-index:5;background:#000c;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}
 .card{position:relative;background:var(--tile);border:5px solid var(--win,#ffcf40);box-shadow:0 0 50px var(--win,#ffcf40);border-radius:22px;padding:20px;width:min(560px,100%);margin:auto;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
@@ -28,388 +29,122 @@ select{font:inherit;color:var(--fg);background:var(--tile);border:2px solid var(
 #confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none}#confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall linear infinite}
 @keyframes pop{from{transform:scale(.3);opacity:0}}@keyframes bounce{to{transform:translateY(-10px) rotate(6deg)}}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){.card,#trophy,#confetti i{animation:none!important}#confetti{display:none}}
+#top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:2px 0 6px}#top .l{justify-self:start}#top .r{justify-self:end}#topc{display:flex;gap:4px}
+@media (max-width:760px){#top{display:flex;flex-wrap:wrap;justify-content:center}#topc{order:-1;width:100%;justify-content:center}}
+#pot{font-weight:700;min-height:1.4em;color:var(--good)}.p small{display:block;font-size:.75rem;font-weight:700;color:#ffb347}
+#hostctl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}#hostctl br{display:none}#q{min-height:16vh!important}#clock{font-size:2rem!important}
+#fire{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}.wrap{position:relative;z-index:1}
+.rules{font-size:.85rem;opacity:.8;margin:6px auto;max-width:30rem}
+#addq{display:none;margin:10px auto;max-width:30rem;text-align:left;background:var(--tile);border-radius:12px;padding:6px 12px}
+@media (pointer:fine) and (min-width:900px){#addq{display:block}}
+#addq summary{cursor:pointer;font-weight:700;text-align:center}#addq textarea{width:100%;resize:vertical;padding:8px;margin:6px 0}
+#cqt{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0}#cqt label{white-space:nowrap}
 </style></head><body><div class="wrap"><main>
 <h1>TRUE OR FALSE</h1>
-<div><button type="button" id="mute"></button><button type="button" id="theme"></button><button type="button" id="full">⛶ Full screen</button></div>
+<div id="top"><div class="l"><button type="button" id="mute"></button><button type="button" id="music"></button></div><div id="topc"><button id="restart" type="button" hidden>Restart match</button><button id="menu" type="button" hidden>Main menu</button></div><div class="r"><button type="button" id="theme"></button><button type="button" id="full">⛶ Full screen</button></div></div>
 <section id="setup">
 <div id="hostbox"><p>You play as <b>Garin</b></p>
 <div class="opts"><label>Topic <select id="topic"></select></label><label>Difficulty <select id="diff"></select></label></div>
 <button class="wide" data-solo="10">Solo: 10 questions</button><button class="wide" data-solo="20">Solo: 20 questions</button>
-<button class="wide" data-r="10">Online room: 10 questions</button><button class="wide" data-r="20">Online room: 20 questions</button></div>
+<button class="wide" data-r="10">Online room: 10 questions</button><button class="wide" data-r="20">Online room: 20 questions</button>
+<p class="rules">Scoring: correct within 2 s = 100. After that you lose 1 point per 0.1 s (12 s to answer). Wrong or no answer = 0. Each correct answer in a row adds +10 more than the last.</p>
+<details id="addq"><summary>➕ Add your own question</summary><textarea id="cq" rows="3" maxlength="220" placeholder="Write a true or false statement"></textarea>
+<div id="cqt"></div><div class="opts"><label>Answer <select id="cqa"><option value="T">True</option><option value="F">False</option></select></label><label>Difficulty <select id="cqd"><option value="1">Easy</option><option value="2" selected>Medium</option><option value="3">Hard</option></select></label></div>
+<div class="opts"><button type="button" id="cqadd">Add question</button><button type="button" id="cqclear">Remove my questions</button></div><div id="cqmsg" aria-live="polite"></div></details></div>
 <p>Joining Garin's room?</p>
 <input id="name" placeholder="Your name" maxlength="14" autocomplete="off" aria-label="Your name"><div id="picks"></div>
 <input id="room" placeholder="Room code" maxlength="5" autocomplete="off" autocapitalize="characters" aria-label="Room code"><button class="wide" id="join">Join room</button>
 </section>
 <section id="lobby" hidden><p>Room code</p><div id="code"></div><button class="wide" id="copy">Copy invite link</button><p id="link"></p></section>
 <section id="game" hidden><div class="scores"><div class="p" id="s0"></div><div class="p" id="s1"></div></div><div id="tally"></div><div id="info"></div>
-<div id="clock"></div><div id="bar"><div id="fill"></div></div><div id="q"></div><div class="ans"><button id="yes">TRUE</button><button id="no">FALSE</button></div></section>
+<div id="clock"></div><div id="pot"></div><div id="bar"><div id="fill"></div></div><div id="q"></div><div class="ans"><button id="yes">TRUE</button><button id="no">FALSE</button></div></section>
 <div id="msg" aria-live="polite"></div><button id="retry" hidden>Reconnect</button>
-<div id="hostctl" hidden><button id="next" class="wide" hidden>Next question ▶</button><div id="again" class="opts"><label>Topic <select id="topic2"></select></label><label>Difficulty <select id="diff2"></select></label></div><button id="re10">Rematch: 10</button><button id="re20">Rematch: 20</button><br><button id="restart">Restart match</button><br><button id="auto"></button></div>
-<button id="menu" hidden>Main menu</button>
+<div id="hostctl" hidden><button id="next" class="wide" hidden>Next question ▶</button><div id="again" class="opts"><label>Topic <select id="topic2"></select></label><label>Difficulty <select id="diff2"></select></label></div><button id="re10">Rematch: 10</button><button id="re20">Rematch: 20</button><br><button id="resetTally"></button><br><button id="auto"></button></div>
 </main><aside id="hist" hidden><h2>Match history</h2><ol id="histlist"></ol></aside></div>
-<div id="win" hidden role="dialog" aria-modal="true" aria-labelledby="wintitle"><div id="confetti"></div><div class="card"><div id="trophy"></div><h2 id="wintitle"></h2><p id="winsub"></p><div id="winscore"></div><p id="winpick"></p>
+<canvas id="fire"></canvas><div id="win" hidden role="dialog" aria-modal="true" aria-labelledby="wintitle"><div id="confetti"></div><div class="card"><div id="trophy"></div><h2 id="wintitle"></h2><p id="winsub"></p><div id="winscore"></div><p id="winpick"></p>
 <button id="winrematch">Rematch</button><button id="winclose">Close</button><button id="winmenu">Main menu</button></div></div>
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script>
 // "answer|topic letter + difficulty 1-3|statement"
-const QS=`T|A2|An octopus has three hearts.
-F|S1|The Great Wall of China is easily visible to the naked eye from the Moon.
-T|P2|Venus is hotter on average than Mercury.
-F|A1|Sharks are mammals.
-T|F2|Bananas are botanically berries.
-F|S1|Lightning never strikes the same place twice.
-T|P2|Australia is wider than the Moon's diameter.
-T|G2|The capital of Canada is Ottawa.
-F|S1|Diamonds are made mostly of silicon.
-T|S2|Sound travels faster in water than in air.
-F|B1|An adult human has 300 bones.
-T|A2|A group of crows is called a murder.
-F|A1|Bats are completely blind.
-T|G1|The Pacific is the largest ocean.
-F|G2|The Nile flows from north to south.
-T|F1|Honey can stay edible for many years if stored properly.
+const QS=`F|A1|Bats are completely blind.
 F|A1|Spiders are insects.
-T|A2|Sea otters often hold paws or wrap in kelp to avoid drifting apart.
-F|G1|Mount Kilimanjaro is in South America.
-T|G1|Iceland is larger than Lithuania.
-F|G2|Estonia is larger than Latvia.
-T|G2|Vilnius is farther south than Riga.
-F|H2|Lithuania adopted the euro in 2004.
-T|H2|Lithuania joined the European Union in 2004.
-F|H3|The Battle of Žalgiris took place in 1510.
-T|C1|Basketball is often called Lithuania's second religion.
-F|O1|A basketball team has six players on the court.
-T|O1|A standard chessboard has 64 squares.
-F|O1|A bishop in chess can move straight forward.
-T|O2|A marathon is a little over 42 kilometres.
-F|O1|The Summer Olympics are normally held every two years.
-T|O1|A volleyball team has six players on the court.
-F|O2|In darts, the highest score with three darts is 200.
-T|S1|Water expands when it freezes.
-F|S2|The chemical symbol for gold is Gd.
-T|S2|The chemical symbol for sodium is Na.
-F|B1|Humans breathe out more oxygen than they breathe in.
-T|P2|Light from the Sun takes about eight minutes to reach Earth.
-T|P2|Saturn is less dense than water on average.
-F|P1|The Sun is a planet.
-T|P1|A day on Venus is longer than its year.
-F|P2|Jupiter is the closest planet to the Sun.
-T|B1|The human body's largest organ is the skin.
 F|A1|Goldfish have a memory of only three seconds.
-T|A1|Penguins are birds.
-F|A1|Penguins naturally live at the North Pole.
-T|A1|A blue whale is heavier than an African elephant.
 F|A1|Camels store water in their humps.
+T|A1|Male seahorses carry the young.
+T|A1|Starfish do not have a brain.
+F|A1|Hippos are closely related to horses.
+F|A1|Ants have lungs.
+F|A1|Kangaroos can easily walk backwards.
+F|A1|A shark's skeleton is made mostly of bone.
+T|A1|Female mosquitoes are the ones that bite people.
+T|A1|Axolotls can regrow lost limbs.
+T|A1|Some jellyfish can glow in the dark.
+F|A1|Axolotls are a kind of fish.
+F|A1|A rhino's horn is made of ivory.
+T|A1|Some snakes lay eggs while others give birth to live young.
+F|A1|Turtles can leave their shells and move into new ones.
+T|A2|An octopus has three hearts.
+T|A2|Sea otters often hold paws or wrap in kelp to avoid drifting apart.
 T|A2|Cows have a stomach with four compartments.
-F|A3|A snail can have no more than ten teeth.
 T|A2|Koalas have fingerprints that look similar to human ones.
-F|A1|Dolphins are a type of fish.
-T|F2|Tomatoes are botanically fruits.
-F|F2|Peanuts grow on trees.
-T|F2|Carrots were grown in purple varieties before orange ones became common.
-F|C3|Sushi means "raw fish" in Japanese.
-T|G1|Japan uses the yen as its currency.
-F|G2|Switzerland uses the euro as its official currency.
-T|G1|Brazil's main official language is Portuguese.
-F|G1|Egypt is entirely in the southern hemisphere.
-T|G3|Russia spans eleven time zones.
-F|G2|The Sahara is the largest desert of any kind on Earth.
-T|G3|Antarctica is considered a desert.
-F|G2|Africa has fewer countries than South America.
-T|H2|The Eiffel Tower can grow slightly taller in hot weather.
-F|H2|The Statue of Liberty was a gift from Spain.
-T|H2|The Titanic sank in 1912.
-T|H2|The Berlin Wall fell in 1989.
-F|H2|Vikings are known to have worn horned helmets into battle.
-T|H3|Cleopatra lived closer in time to the Moon landing than to the Great Pyramid's construction.
-F|T1|One byte is made of 16 bits.
-T|T1|"HTTP" stands for HyperText Transfer Protocol.
-F|T1|A GPU is mainly a type of long-term storage.
-T|T2|The first iPhone went on sale in 2007.
-F|C2|A standard piano has 66 keys.
-T|C1|A violin usually has four strings.
-F|C1|Mixing blue and yellow paint usually makes purple.
-T|A1|A group of lions is called a pride.
-T|A1|A group of wolves is called a pack.
 T|A2|Owls cannot move their eyeballs in their sockets the way humans do.
 T|A2|Giraffes have the same number of neck bones as humans.
-T|A3|A shrimp's heart is located in its head region.
 T|A2|Butterflies can taste with their feet.
-T|A3|Polar bears have black skin under their fur.
-T|A1|Male seahorses carry the young.
 T|A2|Frogs absorb water through their skin.
-T|A1|The ostrich is the largest living bird.
-T|A1|The cheetah is the fastest land animal over short distances.
 T|A2|Elephants cannot jump.
 T|A2|Crocodiles are more closely related to birds than to lizards.
-T|A3|Sloths can hold their breath longer than dolphins.
 T|A2|The platypus lays eggs.
-T|A1|Starfish do not have a brain.
 T|A2|Flamingos get their pink colour from their food.
-T|A1|A baby kangaroo is called a joey.
-T|F2|Apples float in water.
-T|F3|Cashews grow attached to a fruit called a cashew apple.
-T|F2|Saffron comes from a crocus flower.
-T|F1|Chocolate is made from cacao beans.
-T|F1|Cucumbers are mostly water.
-T|F1|Hummus is mainly made from chickpeas.
-T|F2|Tofu is made from soybeans.
-T|F3|Mozzarella was traditionally made from buffalo milk.
-T|F2|Wasabi belongs to the same plant family as mustard.
-T|G1|The Amazon rainforest spreads across more than one country.
-T|G2|Greenland is the largest island that is not a continent.
-T|G2|Lake Baikal is the deepest lake in the world.
-T|G2|Istanbul lies on two continents.
-T|G1|Vatican City is the smallest country in the world.
-T|G1|Norway has a longer coastline than Germany.
-T|G2|The Dead Sea shore is below sea level.
-T|G2|Mount Etna is a volcano.
-T|G2|The equator passes through Kenya.
-T|G1|Oslo is the capital of Norway.
-T|G3|The Nemunas river flows into the Curonian Lagoon.
-T|G2|Lithuania shares a border with Poland.
-T|G2|The Curonian Spit is shared by Lithuania and Russia.
-T|H2|The litas was Lithuania's currency before the euro.
-T|P2|Neptune takes more than 100 Earth years to orbit the Sun.
-T|P2|Footprints on the Moon can last for a very long time.
-T|P2|Jupiter is more massive than all the other planets combined.
-T|P2|Mars is home to the volcano Olympus Mons.
-T|P1|A light-year is a measure of distance.
-T|S2|Pure water boils at a lower temperature high up in the mountains.
-T|S1|Glass can be made from sand.
-T|S2|Diamonds and graphite are both forms of carbon.
-T|S1|Helium is lighter than air.
-T|S1|The chemical symbol for iron is Fe.
-T|B2|Humans have four basic blood groups in the ABO system.
-T|B2|The femur is the longest bone in the human body.
-T|B2|Fingernails grow faster than toenails.
-T|B1|The smallest bones in the human body are in the ear.
-T|H2|The Great Pyramid was once covered in smoother white casing stones.
-T|H1|The ancient Olympic Games began in Greece.
-T|H1|The Colosseum is in Rome.
-T|H1|The Soviet Union dissolved in 1991.
-T|H3|Oxford University is older than the Aztec capital Tenochtitlan.
-T|O1|The Olympic flag has five rings.
-T|O1|A golf hole-in-one means holing the ball with one stroke.
-T|O1|In football, a goalkeeper may handle the ball inside their penalty area.
-T|O2|A tennis score of zero is called "love".
-T|O1|In chess, a knight can jump over other pieces.
-T|O2|A bowling game has ten frames.
-T|O1|A rugby union team has 15 players on the field.
-T|C2|A standard deck has four kings.
-T|C1|Opposite sides of a standard die add up to seven.
-T|C1|A hexagon has six sides.
-T|C2|The number 2 is the only even prime number.
-T|T1|A right angle is 90 degrees.
-T|T1|A kilobyte is smaller than a megabyte.
-T|T1|USB stands for Universal Serial Bus.
-T|T3|RAM loses its contents when the power is off.
-T|T1|Bluetooth is named after a historical king.
-F|A2|A group of fish is called a herd.
-F|A1|Hippos are closely related to horses.
-F|A1|Octopuses have bones.
-F|A1|Whales breathe through gills.
 F|A2|Ostriches bury their heads in the sand to hide.
 F|A2|Chameleons can only change colour to match their background.
-F|A1|All snakes are venomous.
 F|A2|Bulls are enraged mainly by the colour red.
-F|A1|A tarantula has six legs.
-F|A1|Ants have lungs.
-F|A1|The giant panda mostly eats fish.
-F|A1|Hedgehogs can shoot their spines.
-F|A1|Kangaroos can easily walk backwards.
-F|A2|Frogs are reptiles.
 F|A2|The koala is a species of bear.
-F|A1|A shark's skeleton is made mostly of bone.
-F|F1|Pineapples grow on tall trees.
-F|F2|Potatoes originally come from Europe.
-F|F2|White chocolate contains cocoa solids as its main ingredient.
-F|F2|Vanilla comes from a tree bark.
-F|F1|Rice is mainly grown from underground roots.
-F|F1|Parmesan cheese originally comes from France.
-F|F1|Croissants are a type of pasta.
-F|F1|Guacamole is mainly made from peas.
-F|G1|Mount Everest is located in the Alps.
-F|G2|The Amazon river empties into the Pacific Ocean.
-F|G2|The capital of Turkey is Istanbul.
-F|G1|The capital of Brazil is Rio de Janeiro.
-F|G1|Portugal shares a border with France.
-F|G2|Iceland is part of the European Union.
-F|G1|Greenland is covered mostly by forest.
-F|G1|Africa is the smallest continent.
-F|G1|Madagascar is in the Atlantic Ocean.
-F|G2|The Danube flows into the Mediterranean Sea.
-F|G1|Lithuania shares a land border with Finland.
-F|G1|Klaipėda is the capital of Lithuania.
-F|G1|Latvia lies south of Lithuania.
-F|G1|Kaunas is on the Baltic Sea coast.
-F|P1|Pluto is currently classed as a major planet.
-F|P1|The Moon produces its own light.
-F|P1|Mercury has thick clouds and heavy rain.
-F|P1|The Milky Way is the only galaxy in the universe.
-F|S1|Sound can travel through the vacuum of space.
-F|P1|Mars appears red mainly because it is covered in lava.
-F|S1|Pure water freezes at 10 degrees Celsius.
-F|S2|The chemical symbol for silver is Si.
-F|S1|Air is mostly oxygen.
-F|S2|Steel is a pure chemical element.
-F|B2|Humans normally have 30 pairs of chromosomes.
-F|B2|The liver pumps blood around the body.
-F|B2|Red blood cells mainly fight infections.
-F|B2|Cracking your knuckles is proven to cause arthritis.
-F|B1|Humans use only ten percent of their brains.
-F|B1|Hair and nails keep growing after death.
-F|H2|Napoleon was extremely short for a man of his time.
-F|H2|Julius Caesar was the first Roman emperor.
-F|H2|World War I began in 1939.
-F|H1|The Great Fire of London happened in 1966.
-F|H1|The pyramids of Giza are in Mexico.
-F|H1|The Leaning Tower of Pisa is in Spain.
-F|O1|A football match normally has two halves of 30 minutes.
-F|O2|Table tennis games are normally played to 21 points today.
-F|O1|In chess, a pawn can move backwards.
-F|O2|A baseball team has nine players on offence on the field at once.
-F|O1|Ice hockey is played with a ball.
-F|C1|A standard deck of cards has three suits.
-F|C1|A triangle's angles add up to 360 degrees.
-F|C2|The number 1 is a prime number.
-F|C2|A heptagon has eight sides.
-F|T1|Wi-Fi requires a cable between the device and the router.
-F|T1|A CPU is the part that mainly supplies electricity to a PC.
-F|T1|Android was originally created by Apple.
-F|T1|An SSD stores data on spinning discs.
-F|T1|One gigabyte is larger than one terabyte.
-F|T1|A higher screen refresh rate means fewer images per second.
 T|A2|A hummingbird can fly backwards.
 T|A2|Octopuses have blue blood.
 T|A2|A giraffe's tongue is dark bluish or purplish.
 T|A2|Wombats produce cube-shaped droppings.
-T|A3|A tiger's skin is striped, not just its fur.
-T|A3|Some turtles can absorb oxygen through their rear end.
-T|A1|Female mosquitoes are the ones that bite people.
-T|A3|A woodpecker's long tongue wraps around the back of its skull.
-T|A3|Reindeer eye colour changes between summer and winter.
-T|A1|Axolotls can regrow lost limbs.
 T|A2|Honeybees communicate directions by dancing.
 T|A2|Crows can recognise individual human faces.
-T|A3|The mantis shrimp can strike hard enough to crack aquarium glass.
-T|A1|Some jellyfish can glow in the dark.
 T|A2|Elephants use their trunks as snorkels when swimming.
 T|A2|A newborn giraffe can stand within about an hour or so.
 T|A2|Dogs have a third eyelid.
-T|A2|Moles can dig tunnels very quickly using shovel-like front paws.
-T|F1|Strawberries carry their seeds on the outside.
-T|F2|Avocados are botanically berries.
-T|F2|Almonds are closely related to peaches.
-T|F3|Nutmeg and mace come from the same plant.
-T|F2|Capsaicin makes chilli peppers taste hot.
-T|F1|Cranberries are often harvested by flooding the fields.
-T|F2|Popcorn pops because water inside the kernel turns to steam.
-T|F2|Figs are often pollinated by tiny wasps.
-T|F2|Bread rises with yeast mainly because of carbon dioxide gas.
-T|B1|The human nose helps shape how food tastes.
-T|B2|Your stomach lining regularly replaces itself.
-T|B1|Babies have more bones than adults.
-T|B1|Tooth enamel is the hardest substance in the human body.
-T|B2|The human eye has a blind spot.
-T|B2|Skin sheds dead cells every day.
-T|B1|The brain itself has no pain receptors.
-T|B1|Your ears help you keep your balance.
-T|B2|Adults normally have twelve pairs of ribs.
-T|P2|The Moon is slowly moving away from Earth.
-T|P2|Uranus rotates tipped on its side.
-T|P2|Neutron stars are extremely dense.
-T|P1|Saturn is not the only planet with rings.
-T|P2|The Sun is mostly hydrogen.
-T|S2|Ice floats on liquid water.
-T|S2|Gallium can melt in your hand.
-T|S2|Lightning can turn sand into glass.
-T|S2|Rainbows can appear as full circles from an aeroplane.
-T|S2|Mercury is liquid at normal room temperature.
-T|S2|Lithium is the lightest metal.
-T|G3|Canada has more lakes than any other country.
-T|G2|Alaska is the largest US state by area.
-T|G2|Chile is one of the longest countries from north to south.
-T|G2|The Atlantic Ocean is gradually getting wider.
-T|T2|QR codes can still scan when slightly damaged.
-T|T1|GPS relies on satellites.
-T|T2|Fibre-optic cables carry data as light.
-T|T2|A pixel is the smallest element of a digital image.
-F|A1|Hummingbirds are the heaviest flying birds.
-F|A1|Octopuses are warm-blooded.
-F|A1|A group of owls is called a school.
 F|A2|Wombats are native to South America.
-F|A1|Tigers are native to Africa.
-F|A1|Male mosquitoes are the ones that drink human blood.
-F|A2|Woodpeckers have no tongues.
-F|A1|Reindeer are unable to swim.
-F|A1|Axolotls are a kind of fish.
-F|A1|Honeybees have only two legs.
-F|A1|Crabs have their skeleton on the inside.
-F|A2|Jellyfish have a large central brain.
-F|A2|Sharks need to sleep with their eyelids closed.
-F|A1|A rhino's horn is made of ivory.
 F|A2|Dogs cannot see any colours at all.
-F|A1|Moles are a type of reptile.
-F|F1|Strawberries grow on tall trees.
-F|F1|Avocados grow underground.
-F|F2|Peanuts are botanically true nuts.
-F|F2|Cinnamon comes from the roots of a grass.
-F|F2|Drinking milk is the usual cure for scurvy.
-F|F2|Cranberries grow on cactus plants.
-F|F1|Brown eggs are always more nutritious than white eggs.
-F|F2|Mushrooms are plants that photosynthesise.
-F|F2|Yeast is a type of bacterium.
-F|B2|The tongue has completely separate zones for each basic taste.
-F|B1|The human heart has only two chambers.
-F|B1|Adults normally have 40 teeth.
-F|B2|Tooth enamel can grow back once lost.
-F|B2|Insulin is mainly produced by the kidneys.
-F|B2|Skin is thickest on the eyelids.
-F|B1|The brain is mostly made of muscle.
-F|B1|Humans have three lungs.
-F|B1|Antibiotics are effective against the common cold virus.
-F|P1|The Moon is larger than Mercury.
-F|P2|Venus rotates much faster than Earth.
-F|P1|The Sun is the largest star in the universe.
-F|P1|Saturn is the smallest planet in the Solar System.
-F|P1|Comets are made entirely of molten metal.
-F|P2|Astronauts in orbit are weightless because there is no gravity there.
-F|S1|Sound travels faster than light.
-F|S1|A magnet attracts all metals.
-F|S2|Dry ice is frozen water.
-F|S1|Gold rusts quickly in moist air.
-F|S1|Water is made of two oxygen atoms and one hydrogen atom.
-F|G1|Australia has more people than Indonesia.
-F|G1|Chile has no coastline.
-F|G2|The Atlantic is the deepest of all the oceans.
-F|T1|QR codes can only store a single digit.
-F|T2|A GPS receiver must send signals up to satellites to find its position.
-F|T2|Fibre-optic cables carry data as compressed air.
-F|T2|A megapixel means one thousand pixels.
-T|A1|A baby cat is called a kitten.
-F|A1|A baby horse is called a calf.
-T|A1|Some snakes lay eggs while others give birth to live young.
-F|A1|Whales lay eggs.
-T|A1|A caterpillar can turn into a butterfly or a moth.
-F|A1|Starfish are a type of true fish.
-T|A1|Most cats have retractable claws.
-F|A1|Turtles can leave their shells and move into new ones.
-T|A1|A snail can retreat into its shell for protection.
-F|A1|Penguins can fly long distances.
-T|A1|Giraffes are the tallest living land animals.
-T|A2|A group of flamingos can be called a flamboyance.
 T|A2|Pigs have very little ability to cool themselves by sweating.
 F|A2|Elephants have the shortest pregnancy of any mammal.
 T|A2|Some penguins offer pebbles during courtship.
-F|A2|Koalas mainly eat bamboo.
 T|A2|Rabbits' teeth keep growing throughout their lives.
 F|A2|A scorpion is a type of insect.
 T|A2|Many sharks continually replace lost teeth.
-F|A2|Owls build most of their nests out of mud, like swallows.
-T|A2|Lobsters have a pair of antennae.
 F|A2|The blue whale mainly eats large fish.
-T|A2|A male lion usually has a mane, while a female does not.
+T|A2|Snakes use their tongues to help them smell.
+F|A2|Bats are a type of rodent.
+T|A2|Dolphins can sleep with one half of the brain at a time.
+F|A2|Penguins live only in Antarctica.
+T|A2|An ostrich's eye is bigger than its brain.
+T|A2|Cats cannot taste sweetness.
+T|A2|Some frogs can survive being frozen in winter.
+T|A2|Land snails have eyes on the tips of their longer tentacles.
+F|A2|Earthworms have no blood.
+T|A2|Ants can farm aphids for their sugary honeydew.
+T|A2|Corals are animals.
+T|A2|The capybara is the largest living rodent.
+F|A2|Wolves in the wild fight their way to alpha status in the pack.
+F|A2|Elephants travel to a special graveyard to die.
+F|A2|Birds explode if they eat uncooked rice.
+F|A2|Snakes unhinge their jaws to swallow large prey.
+F|A2|Cockroaches would be unharmed by any dose of radiation.
+F|A2|Urine is a recommended treatment for jellyfish stings.
+F|A2|Humans evolved from chimpanzees.
+F|A3|A snail can have no more than ten teeth.
+T|A3|A shrimp's heart is located in its head region.
+T|A3|Polar bears have black skin under their fur.
+T|A3|Sloths can hold their breath longer than dolphins.
+T|A3|A tiger's skin is striped, not just its fur.
+T|A3|Some turtles can absorb oxygen through their rear end.
+T|A3|A woodpecker's long tongue wraps around the back of its skull.
+T|A3|Reindeer eye colour changes between summer and winter.
+T|A3|The mantis shrimp can strike hard enough to crack aquarium glass.
 T|A3|Sea cucumbers can expel some of their internal organs in defence.
 F|A3|A shark is more closely related to a tuna than a ray.
 T|A3|Horses can sleep while standing up.
@@ -420,339 +155,13 @@ T|A3|Elephant shrews are more closely related to elephants than to true shrews.
 F|A3|The Komodo dragon is native to Madagascar.
 T|A3|Hyenas are more closely related to cats than to dogs.
 F|A3|Seahorses swim mainly by beating a large tail fin.
-T|S1|The chemical formula of water is H2O.
-F|S1|Ice is warmer than steam.
-T|S1|Plants take in carbon dioxide during photosynthesis.
-F|S1|The north pole of one magnet attracts another north pole.
-T|S1|White light can be split into many colours by a prism.
-F|S1|Metal is generally a poor conductor of electricity.
-T|S1|Gravity makes dropped objects fall towards Earth.
-T|S1|Oxygen is needed for ordinary wood fires to burn.
-F|S1|Sound is a form of matter you can bottle and weigh.
-F|S1|The chemical symbol for oxygen is Ox.
-T|S2|Table salt is mainly sodium chloride.
-F|S2|The chemical symbol for potassium is P.
-T|S2|The chemical symbol for lead is Pb.
-F|S2|Acids have a pH above 7.
-T|S2|Nitrogen is the most abundant gas in Earth's atmosphere.
-F|S2|An atom's electrons are found inside its nucleus.
-T|S2|Absolute zero is about minus 273 degrees Celsius.
-F|S2|Rust forms on iron without any need for oxygen.
-T|S2|Light slows down when it passes into glass.
-F|S2|Energy is measured in volts.
-T|S2|A proton carries a positive electric charge.
-F|S2|Brass is a pure element.
-T|S2|Bronze is mainly an alloy of copper and tin.
-T|S3|Some metals, such as sodium, are soft enough to cut with a knife.
-F|S3|Glass is a metal that has been cooled very quickly.
-T|S3|Water is densest at about 4 degrees Celsius.
-F|S3|A neutron has a negative charge.
-T|S3|Helium was identified in the Sun's spectrum before it was isolated on Earth.
-F|S3|The chemical symbol for tin is Ti.
-T|S3|The chemical symbol for tungsten is W.
-F|S3|Mass and weight are exactly the same physical quantity.
-T|S3|Bismuth can form colourful, step-shaped crystals.
-F|S3|Sound travels faster in cold air than in warm air.
-T|B1|Your heart is a muscle.
-F|B1|Humans have four kidneys as standard.
-T|B1|The lungs take oxygen into the blood.
-F|B1|The stomach is located inside the skull.
-T|B1|Blood is carried around the body in blood vessels.
-F|B1|Adult humans normally have 15 fingers and toes in total.
-T|B1|The skull protects the brain.
-F|B1|Your hair is made mostly of bone.
-T|B1|Muscles often work in opposing pairs.
-F|B1|The knee is a joint in the arm.
-T|B1|The pupil of the eye gets smaller in bright light.
-F|B1|Sweating mainly helps warm the body up.
-T|B2|The liver can regrow after part of it is removed.
-F|B2|Arteries mainly carry blood towards the heart.
-T|B2|Hair and nails are largely made of keratin.
-F|B2|The appendix is part of the lungs.
-T|B2|Vitamin D can be made in the skin with sunlight.
-F|B2|The smallest blood vessels are called veins.
-T|B2|The cornea has no blood vessels in a healthy eye.
-F|B2|Digestion begins only once food reaches the intestines.
-T|B2|The small intestine is longer than the large intestine.
-F|B2|Red blood cells in adults are mainly made in the heart.
-T|B2|Platelets help blood to clot.
-T|B2|The clavicle is the collarbone.
-T|B3|Mature human red blood cells have no nucleus.
-F|B3|The pancreas produces bile.
-T|B3|The hyoid bone does not directly join any other bone.
-F|B3|The largest muscle in the body is the tongue.
-T|B3|The cochlea is part of the inner ear.
-F|B3|Rod cells are mainly responsible for colour vision.
-T|B3|The left lung is usually slightly smaller than the right.
-F|B3|The patella is found in the elbow.
-T|P1|Earth is the third planet from the Sun.
-F|P1|The Moon is a star.
-T|P1|The Sun rises roughly in the east.
-F|P1|Earth takes about one week to orbit the Sun.
-T|P1|Jupiter is the largest planet in our Solar System.
-F|P1|Saturn's rings are one solid disc.
-T|P1|The Moon orbits Earth.
-F|P1|Neptune is closer to the Sun than Mars.
-T|P1|Astronauts have walked on the Moon.
-F|P1|Humans have already landed on Mars.
-T|P2|The International Space Station orbits Earth many times a day.
-F|P2|Venus has two large moons.
-T|P2|Titan is a moon of Saturn.
-F|P2|Europa is a moon of Mars.
-T|P2|The Great Red Spot is a giant storm on Jupiter.
-F|P2|A meteorite is a rock that never reaches the ground.
-T|P2|Yuri Gagarin was the first human in space.
-F|P2|Neil Armstrong was the first human to orbit Earth.
-T|P2|Sputnik 1 was the first artificial satellite.
-F|P2|The Sun orbits around Earth.
-T|P2|A solar eclipse happens when the Moon passes between Earth and the Sun.
-F|P2|The Moon's phases are mainly caused by Earth's shadow.
-T|P2|Ganymede is larger than the planet Mercury.
-T|P3|Venus spins in the opposite direction to most planets.
-F|P3|Mercury is the hottest planet in the Solar System.
-T|P3|Proxima Centauri is the closest known star to the Sun.
-F|P3|Polaris is the brightest star in the night sky.
-T|P3|The asteroid Ceres is classed as a dwarf planet.
-F|P3|The Andromeda Galaxy is part of the Milky Way.
-T|P3|Phobos and Deimos are the moons of Mars.
-F|P3|Uranus was known and named as a planet by the ancient Romans.
-T|P3|Voyager 1 has travelled into interstellar space.
-F|P3|A light-year is about as long as the distance from Earth to the Sun.
-T|G1|Paris is the capital of France.
-F|G1|London is the capital of Ireland.
-T|G1|Italy is often described as being shaped like a boot.
-F|G1|Japan is part of Europe.
-T|G1|The Sahara is in Africa.
-F|G1|Brazil is in North America.
-T|G1|Madrid is the capital of Spain.
-F|G1|The Alps are in South America.
-T|G1|Riga is the capital of Latvia.
-F|G1|Tallinn is the capital of Finland.
-T|G1|Egypt has the Nile river running through it.
-T|G2|Canberra is the capital of Australia.
-F|G2|Sydney Opera House is located in Melbourne.
-T|G2|New Zealand's capital is Wellington.
-F|G2|Switzerland has a coastline on the Mediterranean.
-T|G2|Bolivia is a landlocked country.
-F|G2|Morocco is on the eastern coast of Africa.
-T|G2|The Volga is the longest river in Europe.
-F|G2|The capital of Morocco is Casablanca.
-T|G2|Nepal's flag is not rectangular.
-F|G2|Ireland is part of the United Kingdom.
-T|G2|Indonesia is made up of thousands of islands.
-F|G2|The Andes run along the east coast of South America.
-T|G3|Lesotho is completely surrounded by South Africa.
-F|G3|The capital of Myanmar today is Yangon.
-T|G3|France's territories span more time zones than Russia's.
-F|G3|Liechtenstein has a coastline.
-T|G3|The capital of Kazakhstan is Astana.
-F|G3|Lake Victoria is in South America.
-T|G3|San Marino is entirely surrounded by Italy.
-F|G3|The Caspian Sea is connected directly to the open ocean by a strait.
-T|G3|Switzerland and Vatican City both have square flags.
-F|G3|The capital of Slovakia is Ljubljana.
-T|F1|Cheese is usually made from milk.
-F|F1|Bread is mainly made from fish.
-T|F1|Raisins are dried grapes.
-F|F1|Pickles are usually made from bananas.
-T|F1|Lemons are sour partly because of citric acid.
-F|F1|Butter is made from olive seeds.
-T|F1|Pizza is closely associated with Naples in Italy.
-F|F1|Sushi originally comes from Mexico.
-T|F1|Maple syrup is made from tree sap.
-F|F1|Yoghurt is made without any bacteria.
-T|F1|Prunes are dried plums.
-T|F2|Pesto traditionally contains basil.
-F|F2|Paella originates from Portugal.
-T|F2|Kimchi is a traditional Korean food.
-F|F2|Tzatziki is mainly made from tomatoes.
-T|F2|Marzipan is made with almonds.
-F|F2|Couscous is a type of rice.
-T|F2|Feta is strongly associated with Greece.
-F|F2|Gouda cheese originally comes from Switzerland.
-T|F2|Espresso is brewed by forcing hot water through ground coffee.
-F|F2|Green tea and black tea come from completely unrelated plants.
-T|F2|Cepelinai are made mainly from potatoes.
-F|F2|Šaltibarščiai is usually served boiling hot.
-T|F2|Miso is made from fermented soybeans.
-T|F3|Rhubarb leaves are considered poisonous to eat.
-F|F3|Capers are the seeds of an olive tree.
-T|F3|Vanilla comes from the pods of an orchid.
-F|F3|Tapioca is made from wheat.
-T|F3|Worcestershire sauce traditionally contains anchovies.
-F|F3|Sake is distilled from grapes.
-T|F3|Quinoa is not a true cereal grass.
-F|F3|Gelatine is usually made from seaweed.
-T|F3|Agar is a gelling agent made from red algae.
-T|T1|A keyboard is an input device.
-F|T1|A monitor is mainly used to type text.
-T|T1|Windows is made by Microsoft.
-F|T1|The PlayStation is made by Nintendo.
-T|T1|Minecraft's world is built largely from blocks.
-F|T1|Mario is the mascot of Sega.
-T|T1|Pikachu is an Electric-type Pokémon.
-F|T1|A computer mouse needs cheese to work.
-T|T1|Tetris involves arranging falling shapes.
-F|T1|Google is mainly known as a maker of washing machines.
-T|T1|Link is the usual hero of The Legend of Zelda games.
-F|T1|Zelda is the green-clad hero you usually control in those games.
-T|T2|"PDF" stands for Portable Document Format.
-F|T2|HTML is mainly a language for writing database queries.
-T|T2|Linux was started by Linus Torvalds.
-F|T2|The first version of Windows was released in 1975.
-T|T2|Tetris was created in the Soviet Union.
-F|T2|Counter-Strike began as a mod for Doom.
-T|T2|Dota 2 and League of Legends are both MOBA games.
-F|T2|World of Warcraft was developed by Valve.
-T|T2|Steam is a game platform run by Valve.
-F|T2|An IP address is a type of computer cable.
-T|T2|RTX graphics cards are made with Nvidia chips.
-F|T2|The Ctrl+Z shortcut usually means paste.
-T|T2|A VPN can encrypt traffic between you and the VPN server.
-T|T3|One byte can represent 256 different values.
-F|T3|The binary number 1010 equals 12.
-T|T3|Port 443 is commonly used for HTTPS.
-F|T3|IPv4 addresses are 128 bits long.
-T|T3|The first computer mouse prototype had a wooden shell.
-F|T3|JavaScript is just another name for Java.
-T|T3|The Game Boy was released before the original PlayStation.
-F|T3|Pac-Man was first released in the 1960s.
-T|T3|An HTTP 404 status means the resource was not found.
-F|T3|An HTTP 200 status means a server error.
-T|O1|A football team starts a match with eleven players on the pitch.
-F|O1|In basketball, players mainly kick the ball into the hoop.
-T|O1|A tennis match is played with racquets.
-F|O1|Swimming races are held on sand.
-T|O1|A boxing match takes place in a ring.
-F|O1|In golf, the highest number of strokes wins in stroke play.
-T|O1|Checkmate ends a game of chess.
-F|O1|A chess game starts with each player having 20 pieces.
-T|O1|Ice skating is done on blades.
-F|O1|A red card in football is a reward for good play.
-T|O1|Judo originated in Japan.
-T|O2|Each chess player starts with eight pawns.
-F|O2|A basketball free throw is worth two points.
-T|O2|A basketball shot from beyond the arc is worth three points.
-F|O2|Taekwondo originally comes from Brazil.
-T|O2|Wimbledon is played on grass.
-F|O2|The French Open is played on ice.
-T|O2|In snooker, the black ball is worth seven points.
-F|O2|In volleyball, a team may normally touch the ball six times before returning it.
-T|O2|A Formula One driver can win a championship without winning the final race.
-F|O2|The Tour de France is a running race.
-T|O2|Žalgiris is a famous basketball club from Kaunas.
-F|O2|A standard dartboard has 24 numbered segments.
-T|O2|The Winter Olympics include curling.
-F|O2|A try in rugby union is worth three points.
-T|O3|A regulation snooker maximum break is 147.
-F|O3|A basketball hoop in standard play is 4 metres above the floor.
-T|O3|A penalty spot in football is about 11 metres from the goal line.
-F|O3|In bowling, the maximum score for one game is 200.
-T|O3|The modern pentathlon is a different event from the decathlon.
-F|O3|The decathlon consists of twelve events.
-T|O3|A queen's gambit is a chess opening.
-F|O3|In fencing, the three weapons are foil, épée and katana.
-T|H1|The pyramids of Giza were built in ancient Egypt.
-F|H1|The Roman Empire's capital was originally Tokyo.
-T|H1|Vikings came from Scandinavia.
-F|H1|Knights in medieval Europe travelled mainly by car.
-T|H1|The Colosseum was built by the Romans.
-F|H1|The Second World War ended in 1918.
-T|H1|Neil Armstrong walked on the Moon in 1969.
-T|H1|Vilnius is associated with the legend of an iron wolf.
-F|H1|The Great Wall is located in India.
-F|H1|Dinosaurs and humans built cities together.
-T|H2|The French Revolution began in 1789.
-F|H2|The Wright brothers' first powered flight was in 1923.
-T|H2|Lithuania restored its independence in 1990.
-F|H2|Columbus first reached the Americas in 1592.
-T|H2|Mindaugas was crowned king of Lithuania.
-F|H2|The Roman numeral L stands for 100.
-T|H2|The Berlin Wall divided Berlin for more than 25 years.
-F|H2|The ancient Maya lived mainly in Scandinavia.
-T|H2|Machu Picchu is an Inca site in Peru.
-F|H2|The Black Death was a famine caused by potato blight.
-T|H2|The printing press became widespread in Europe through Gutenberg's work.
-F|H2|The first modern Olympic Games were held in Paris in 1924.
-T|H3|The first modern Olympic Games were held in Athens in 1896.
-F|H3|The Hundred Years' War lasted exactly one hundred years.
-T|H3|The Battle of Hastings was fought in 1066.
-F|H3|Constantinople fell to the Ottomans in 1204.
-T|H3|The Rosetta Stone helped scholars decipher Egyptian hieroglyphs.
-F|H3|The Aztec capital was Cusco.
-T|H3|The Grand Duchy of Lithuania once reached the Black Sea.
-F|H3|The Union of Lublin was signed in 1410.
-T|H3|Women in New Zealand gained the national vote in 1893.
-F|H3|The Suez Canal links the Atlantic and Pacific Oceans.
-T|H3|The Western Roman Empire is traditionally said to have fallen in 476.
-T|C1|A rainbow is traditionally described as having seven colours.
-F|C1|A square has five sides.
-T|C1|A dozen means twelve.
-F|C1|A century is 1000 years.
-T|C1|Drums are percussion instruments.
-F|C1|A trumpet is a string instrument.
-T|C1|Red and white paint can be mixed to make pink.
-F|C1|Half of 90 is 40.
-T|C1|A leap year has 366 days.
-F|C1|February always has 30 days.
-T|C1|A pentagon has five sides.
-T|C2|The Roman numeral X stands for ten.
-F|C2|A cello is played with a mouthpiece.
-T|C2|A saxophone is usually classed as a woodwind instrument.
-T|C2|A standard guitar usually has six strings.
-F|C2|"Merci" means thank you in German.
-T|C2|"Ačiū" means thank you in Lithuanian.
-F|C2|The Mona Lisa is displayed in Madrid.
-T|C2|The Euro symbol is based on the Greek letter epsilon.
-F|C2|A gross is a group of 100 items.
-T|C2|A score can mean a group of twenty.
-F|C2|Braille is read mainly by smell.
-T|C2|The Japanese art of paper folding is called origami.
-T|C3|The Greek alphabet has 24 letters.
-F|C3|The English alphabet has 24 letters.
-T|C3|The number zero has no standard Roman numeral.
-F|C3|A decagon has twelve sides.
-T|C3|A standard modern piano has more white keys than black keys.
-F|C3|Cyan, magenta and yellow are the primary colours of light.
-T|C3|Red, green and blue are the usual primary colours of light on screens.
-F|C3|111 is a prime number.
-T|C3|Lithuanian is a Baltic language.
-T|A1|Bees make honey from flower nectar.
-F|A1|Butterflies are a type of bird.
-T|A1|A baby dog is called a puppy.
-F|A1|Cows mainly eat meat.
-T|A1|Zebras have black and white stripes.
-F|A1|Frogs hatch from their eggs with four legs.
-T|A1|Ducks have webbed feet.
-T|A2|Snakes use their tongues to help them smell.
-F|A2|Bats are a type of rodent.
-T|A2|Dolphins can sleep with one half of the brain at a time.
-T|A2|The kiwi is a flightless bird from New Zealand.
-F|A2|Penguins live only in Antarctica.
-T|A2|An ostrich's eye is bigger than its brain.
-F|A2|Pandas are native to Japan.
-T|A2|Cats cannot taste sweetness.
-F|A2|Hippos are mainly meat-eaters.
-T|A2|Spiders produce silk from organs called spinnerets.
-F|A2|Insects have eight legs.
-T|A2|Some frogs can survive being frozen in winter.
-T|A2|Land snails have eyes on the tips of their longer tentacles.
-F|A2|Earthworms have no blood.
-T|A2|Ants can farm aphids for their sugary honeydew.
-F|A2|Sea anemones are plants.
-T|A2|Corals are animals.
-T|A2|Owls swallow small prey whole and cough up pellets.
-T|A2|Starfish can regrow lost arms.
-T|A2|The capybara is the largest living rodent.
 T|A3|Sharks existed before trees.
 T|A3|Camels originally evolved in North America.
 T|A3|The okapi's closest living relative is the giraffe.
 F|A3|The red panda is a close relative of the giant panda.
 T|A3|Killer whales are the largest members of the dolphin family.
-F|A3|The Tasmanian devil is a type of wild dog.
 T|A3|Whales evolved from land-dwelling mammals.
 T|A3|Hippos are the closest living relatives of whales.
-F|A3|Bats are the only mammals that lay eggs.
 T|A3|Male platypuses have venomous spurs on their hind legs.
 T|A3|A cuttlefish is a mollusc, not a fish.
 T|A3|A jellyfish's body is about 95 percent water.
@@ -763,93 +172,67 @@ T|A3|The Arctic tern makes one of the longest migrations of any animal.
 T|A3|The slow loris is a venomous primate.
 F|A3|Spiders are more closely related to insects than to scorpions.
 T|A3|Horseshoe crabs are more closely related to spiders than to true crabs.
-T|A3|Birds are living descendants of dinosaurs.
 T|A3|The peregrine falcon is the fastest animal when diving.
 T|A3|Snakes cannot blink because they have no movable eyelids.
 T|A3|Elephants are pregnant for nearly two years.
 F|A3|Gorillas are the closest living relatives of humans.
-T|A3|A group of jellyfish can be called a smack.
 T|A3|Greenland sharks can live for centuries.
 F|A3|The kangaroo rat is a type of kangaroo.
-T|A3|The dodo was a flightless bird from Mauritius.
 F|A3|Sloths are closely related to monkeys.
 T|A3|Armadillos and anteaters are relatives of sloths.
 T|A3|Honeybees have five eyes.
 T|A3|The wandering albatross has the largest wingspan of any living bird.
-T|S1|Ice is the solid form of water.
-T|S1|A thermometer measures temperature.
-T|S1|A compass needle points roughly north.
-T|S1|Rubber is a good electrical insulator.
-F|S1|Wood is a metal.
-T|S1|Plants need light to make their food.
-T|S1|Salt dissolves in water.
-F|S1|Oil sinks to the bottom of water.
-T|S1|A rainbow can appear when sunlight shines through raindrops.
-F|S1|Thunder is the sound of clouds bumping together.
-T|S1|Water boils at 100 degrees Celsius at sea level.
-T|S1|Rubbing your hands together makes heat through friction.
-F|S1|A shadow forms on the same side of an object as the light source.
-T|S1|Evaporation turns liquid water into vapour.
-T|S1|Clouds are made of tiny water droplets or ice crystals.
-F|S1|Hot air sinks below cold air.
-T|S1|Mirrors reflect light.
-T|S1|Electricity can flow through copper wire.
-T|S1|Sound travels as vibrations.
-T|S1|Wet clothes usually dry faster on a warm, windy day.
-T|S1|Fossils are found in rocks.
-T|S1|Lava is molten rock.
-F|S1|Earthquakes are caused by strong winds.
-T|S1|The chemical symbol for carbon is C.
-T|S2|The chemical symbol for copper is Cu.
-F|S2|The chemical symbol for calcium is C.
-T|S2|The chemical symbol for mercury is Hg.
-F|S2|The chemical symbol for hydrogen is Hy.
+T|A3|Hippos secrete a reddish fluid that acts as a natural sunscreen.
+T|A3|Mice prefer sweet foods to cheese.
+T|A3|Piranhas are omnivores and rarely attack people.
+T|A3|Sharks can get cancer.
+T|A3|Most major staple crops, such as wheat, rice and corn, do not depend on bees for pollination.
+T|A3|A honeybee usually dies only when it stings a mammal.
+T|A3|Ticks wait on grass and brush rather than dropping from trees.
+T|A3|Fungi are more closely related to animals than to plants.
+F|A3|Dimetrodon was a dinosaur.
+T|A3|Birds are living theropod dinosaurs.
+F|A3|Coal formed mostly from dinosaur remains.
+T|A3|Termites are more closely related to cockroaches than to ants.
+F|S1|The Great Wall of China is easily visible to the naked eye from the Moon.
+F|S1|Lightning never strikes the same place twice.
+T|S1|Water expands when it freezes.
+F|S1|Sound can travel through the vacuum of space.
+F|S1|Air is mostly oxygen.
+F|S1|A magnet attracts all metals.
+T|S1|Airplane black boxes are bright orange.
+F|S1|The chemical symbol for gold is Gd.
+T|S2|Sound travels faster in water than in air.
+T|S2|Pure water boils at a lower temperature high up in the mountains.
+T|S2|Diamonds and graphite are both forms of carbon.
+T|S2|Gallium can melt in your hand.
+T|S2|Lightning can turn sand into glass.
+T|S2|Rainbows can appear as full circles from an aeroplane.
+T|S2|Lithium is the lightest metal.
+F|S2|Dry ice is frozen water.
+T|S2|Nitrogen is the most abundant gas in Earth's atmosphere.
+T|S2|Absolute zero is about minus 273 degrees Celsius.
+T|S2|Light slows down when it passes into glass.
 T|S2|Hydrogen is the most abundant element in the universe.
 T|S2|Ozone is a form of oxygen.
-T|S2|Stainless steel contains chromium.
-T|S2|Diamond is the hardest mineral on the Mohs scale.
-T|S2|Talc is the softest mineral on the Mohs scale.
-T|S2|A litre of water has a mass of about one kilogram.
-T|S2|Pure water has a pH of about 7.
-F|S2|Lemon juice is alkaline.
-T|S2|Baking soda is a base.
-T|S2|Vinegar contains acetic acid.
-F|S2|Electrons are heavier than protons.
-T|S2|Most of an atom's mass is in its nucleus.
-T|S2|Red light has a longer wavelength than blue light.
-F|S2|Ultraviolet light is visible to the human eye.
-T|S2|X-rays are a form of electromagnetic radiation.
-F|S2|Radio waves are a type of sound wave.
-T|S2|Light travels at about 300,000 kilometres per second.
-T|S2|Sound travels at roughly 340 metres per second in air.
-T|S2|The newton is the SI unit of force.
-F|S2|The watt is the SI unit of electric charge.
-T|S2|The ohm is the unit of electrical resistance.
-F|S2|Temperatures below zero exist on the kelvin scale.
-T|S2|A kilogram of feathers weighs the same as a kilogram of iron.
 F|S2|In a vacuum, heavier objects fall faster than lighter ones.
 T|S2|Carbon dioxide gas is denser than air.
-T|S2|Neon is a noble gas.
-F|S2|Noble gases react very easily with other elements.
-T|S2|Chlorophyll gives plants their green colour.
-T|S2|Granite is an igneous rock.
-T|S2|Marble is a metamorphic rock.
-F|S2|Limestone forms mainly from cooled volcanic lava.
 T|S2|Earth's inner core is solid.
-F|S2|Earth's crust is its thickest layer.
-T|S2|Static electricity can make hair stand on end.
 F|S2|The outer colour of a normal rainbow is violet.
-T|S2|Warm air can hold more water vapour than cold air.
-F|S2|Diamonds conduct electricity well.
 T|S2|Graphite conducts electricity.
 F|S2|Water conducts electricity best when it is completely pure.
-T|S2|Copper can turn green over time when exposed to the air.
-F|S2|Rust is a form of copper.
-T|S2|An echo is a reflected sound.
-F|S2|Humans can hear ultrasound.
-T|S3|The chemical symbol for antimony is Sb.
-F|S3|The chemical symbol for platinum is Pl.
-F|S3|The chemical symbol for silicon is Sn.
+F|S2|An egg can only be balanced on its end on the spring equinox.
+F|S2|Velcro was invented by NASA for the space program.
+F|S2|Pencils contain lead.
+F|S2|The white clouds rising from power plant cooling towers are smoke.
+T|S2|Contrails are mainly condensed water vapor.
+F|S2|Pure water is a good conductor of electricity.
+T|S2|The speed of light is about 300,000 kilometers per second.
+T|S3|Some metals, such as sodium, are soft enough to cut with a knife.
+T|S3|Water is densest at about 4 degrees Celsius.
+T|S3|Helium was identified in the Sun's spectrum before it was isolated on Earth.
+F|S3|Mass and weight are exactly the same physical quantity.
+T|S3|Bismuth can form colourful, step-shaped crystals.
 T|S3|Osmium is one of the densest naturally occurring elements.
 F|S3|Lead is the densest element.
 T|S3|Fluorine is the most electronegative element.
@@ -860,419 +243,276 @@ T|S3|Helium cannot be made solid at normal pressure, even near absolute zero.
 F|S3|Absolute zero has been reached exactly in laboratories.
 T|S3|Uranium is named after the planet Uranus.
 F|S3|Plutonium is named after the Greek god of war.
-T|S3|Einsteinium is named after Albert Einstein.
 F|S3|Carbon-14 dating is used to find the age of dinosaur fossils.
-T|S3|A half-life is the time it takes for half of a radioactive sample to decay.
-T|S3|Alpha particles can be stopped by a sheet of paper.
-T|S3|An alpha particle is made of two protons and two neutrons.
 F|S3|Isotopes of the same element have different numbers of protons.
 T|S3|One kelvin is the same size as one degree Celsius.
 T|S3|Minus 40 is the same temperature in Celsius and Fahrenheit.
-F|S3|Sound travels faster in air than in steel.
-T|S3|Avogadro's number is about 6 x 10^23.
-F|S3|An exothermic reaction absorbs heat from its surroundings.
 T|S3|Melting ice is an endothermic process.
 F|S3|Catalysts are used up completely in the reactions they speed up.
-T|S3|Graphene is a single layer of carbon atoms.
-F|S3|Buckminsterfullerene is made of silicon atoms.
-T|S3|Quartz is harder than ordinary window glass.
 F|S3|A liquid with pH 3 is only twice as acidic as one with pH 6.
 T|S3|Earth's magnetic poles have swapped places many times in the past.
-F|S3|Earth's core is mostly made of aluminium.
 T|S3|Rocks near the top of Mount Everest contain fossils of sea creatures.
-F|S3|Stalactites grow upward from cave floors.
 T|S3|Pumice is a rock that can float on water.
-F|S3|Obsidian is a metamorphic rock.
 T|S3|Lightning is hotter than the surface of the Sun.
 F|S3|You see a rainbow while facing towards the Sun.
 T|S3|In a double rainbow, the second bow has its colours in reverse order.
-F|S3|Infrared light has a shorter wavelength than ultraviolet light.
-T|S3|Gamma rays usually have a shorter wavelength than visible light.
 T|S3|Microwave ovens heat food mainly by making water molecules move.
 F|S3|Microwave ovens make food radioactive.
-T|S3|Superconductors can carry current with zero electrical resistance.
-F|S3|Steel is lighter than aluminium for the same volume.
 T|S3|Aluminium is the most abundant metal in Earth's crust.
 T|S3|Oxygen is the most abundant element in Earth's crust by mass.
-T|B1|Bones are living tissue.
-T|B1|The tongue helps you taste food.
-F|B1|Humans can breathe underwater without equipment.
-T|B1|Baby teeth are replaced by adult teeth.
-T|B1|Adults usually have more teeth than young children.
-F|B1|Blood is blue inside your veins.
-T|B1|Exercise makes your heart beat faster.
-T|B1|The ribs help protect the heart and lungs.
-T|B1|You can feel your pulse at your wrist.
-F|B1|Babies are born with all their adult teeth already showing.
-T|B1|Goosebumps can appear when you are cold.
-F|B1|Only humans yawn.
-T|B1|Humans spend roughly a third of their lives asleep.
-F|B1|The eyes are part of the digestive system.
-T|B1|The spine is made of many small bones called vertebrae.
-T|B1|Tears help keep the eyes moist.
-F|B1|The stomach is where we breathe air in.
-T|B1|Your fingerprints are unique to you.
+F|S3|NASA spent millions developing the Fisher space pen for its astronauts.
+T|S3|Most natural diamonds formed deep in Earth's mantle, not from compressed coal.
+T|S3|So-called heat lightning is ordinary lightning that is too far away to hear.
+T|S3|Seismologists today mostly use the moment magnitude scale instead of the Richter scale.
+T|S3|The ozone hole and global warming are two separate environmental problems.
+T|S3|Bananas contain a small amount of radioactive potassium-40.
+F|B1|An adult human has 300 bones.
+F|B1|Humans breathe out more oxygen than they breathe in.
+F|B1|Humans use only ten percent of their brains.
+F|B1|Hair and nails keep growing after death.
+T|B1|The human nose helps shape how food tastes.
+T|B1|Babies have more bones than adults.
+T|B1|The brain itself has no pain receptors.
+F|B1|Antibiotics are effective against the common cold virus.
+F|B1|Swallowed chewing gum stays in your stomach for seven years.
+T|B2|Fingernails grow faster than toenails.
+F|B2|Humans normally have 30 pairs of chromosomes.
+F|B2|Cracking your knuckles is proven to cause arthritis.
+T|B2|Your stomach lining regularly replaces itself.
+T|B2|The human eye has a blind spot.
+T|B2|Adults normally have twelve pairs of ribs.
+F|B2|The tongue has completely separate zones for each basic taste.
+F|B2|Tooth enamel can grow back once lost.
+T|B2|The liver can regrow after part of it is removed.
+T|B2|The cornea has no blood vessels in a healthy eye.
+T|B2|The small intestine is longer than the large intestine.
 F|B2|Red blood cells make up most of the volume of blood.
-T|B2|An adult human has about five litres of blood.
-T|B2|The heart has valves that keep blood flowing in one direction.
-T|B2|The small intestine absorbs most of the nutrients from food.
-T|B2|The gallbladder stores bile.
-T|B2|The diaphragm is a muscle that helps you breathe.
-F|B2|The trachea carries food to the stomach.
-T|B2|The epiglottis helps stop food going down the windpipe.
-T|B2|Alveoli are tiny air sacs in the lungs.
 F|B2|Urine is produced by the bladder.
-T|B2|The skin helps control body temperature.
-T|B2|Normal human body temperature is about 37 degrees Celsius.
-T|B2|Tendons connect muscles to bones.
-T|B2|Ligaments connect bones to other bones.
-T|B2|An adult's resting heart rate is usually between 60 and 100 beats a minute.
-T|B2|Type O negative is often called the universal donor blood type.
-T|B2|Type AB positive is often called the universal recipient blood type.
-T|B2|DNA has a double helix shape.
 F|B2|A lack of vitamin C causes rickets.
-T|B2|The body needs iron to make haemoglobin.
-F|B2|Haemoglobin is found mainly in white blood cells.
-T|B2|The retina is at the back of the eye.
 F|B2|The iris is the black hole in the centre of the eye.
-T|B2|The cerebellum helps control balance and coordination.
 F|B2|The left side of the brain mainly controls the left side of the body.
-T|B2|Nerves carry signals as electrical impulses.
-T|B2|The quadriceps are the large muscles at the front of the thigh.
-F|B2|The biceps are on the back of the upper arm.
-T|B2|The Achilles tendon is at the back of the ankle.
 F|B2|The "funny bone" is actually a bone.
-T|B2|Taste buds are replaced regularly.
-T|B2|Vaccines train the immune system to recognise germs.
-T|B2|Hiccups are caused by sudden spasms of the diaphragm.
-T|B2|The skull is made up of several bones joined together.
 F|B2|Muscles can push as well as pull.
-F|B2|The humerus is in the leg.
-F|B2|The tibia is in the forearm.
-T|B2|Earwax helps protect the ear canal.
-T|B3|The sinoatrial node acts as the heart's natural pacemaker.
-T|B3|The aorta is the largest artery in the body.
-T|B3|The pulmonary artery carries blood from the heart to the lungs.
+F|B2|A person exposed to the vacuum of space would explode.
+F|B2|Lactic acid buildup is what makes muscles sore a day or two after a hard workout.
+F|B2|Stretching before exercise reliably prevents next-day muscle soreness.
+T|B2|Cremated remains are mostly ground-up bone fragments rather than ash.
+T|B2|Men and women have the same number of ribs.
+F|B2|Most of your body heat escapes through your head.
+F|B2|Waking a sleepwalker can seriously harm them.
+F|B2|A person having a seizure can swallow their own tongue.
+F|B2|Cotton swabs are a recommended way to clean your ears.
+T|B2|You are slightly taller in the morning than in the evening.
+F|B2|Babies are born with fewer bones than adults.
+T|B2|The stapes in the ear is the smallest bone in the body.
+T|B2|The human liver can regenerate itself after damage.
+F|B2|The left lung is larger than the right.
+T|B3|Mature human red blood cells have no nucleus.
+F|B3|The pancreas produces bile.
+T|B3|The hyoid bone does not directly join any other bone.
+F|B3|The largest muscle in the body is the tongue.
+F|B3|Rod cells are mainly responsible for colour vision.
+T|B3|The left lung is usually slightly smaller than the right.
 F|B3|The pulmonary veins carry oxygen-poor blood.
 T|B3|The liver is the largest internal organ.
-F|B3|The appendix is attached to the small intestine.
-T|B3|The thyroid gland is in the neck.
-F|B3|Adrenaline is produced by the thyroid gland.
-T|B3|Melatonin helps regulate sleep.
 F|B3|Insulin raises blood sugar levels.
-T|B3|Bile helps the body digest fats.
-F|B3|Pepsin is an enzyme that digests fats.
-T|B3|The stomach contains hydrochloric acid.
-T|B3|The radius and ulna are bones in the forearm.
 T|B3|The eye's lens projects an upside-down image onto the retina.
-F|B3|The optic nerve carries sound signals to the brain.
-T|B3|Neurons communicate across tiny gaps called synapses.
-F|B3|The spinal cord is part of the peripheral nervous system.
-T|B3|The cerebrum is the largest part of the human brain.
-T|B3|The medulla oblongata helps control breathing and heart rate.
 T|B3|Identical twins have different fingerprints.
-T|B3|The Rh factor is what makes a blood type positive or negative.
-F|B3|Platelets are a type of white blood cell.
-T|B3|Red blood cells live for about four months.
-T|B3|The masseter is a muscle used for chewing.
-F|B3|The gluteus maximus is in the shoulder.
-F|B3|The small intestine is shorter than one metre.
-T|B3|Some people are born with an extra rib called a cervical rib.
-T|B3|Vitamin K helps blood to clot.
-T|B3|A lack of vitamin A can cause night blindness.
-T|B3|A lack of iodine can cause a goitre, a swollen thyroid gland.
-F|B3|Hair colour comes from a pigment called chlorophyll.
 T|B3|Fingerprints form before birth.
 F|B3|The left side of the heart pumps blood to the lungs.
-T|B3|The left ventricle has the thickest wall of the heart's chambers.
-F|B3|Lymph nodes are part of the digestive system.
-T|B3|The thymus helps train immune cells.
-F|B3|Antibodies are produced by red blood cells.
-F|B3|Nails grow out from their tips.
-T|B3|The sartorius is the longest muscle in the human body.
 F|B3|The heart stops beating briefly during every sneeze.
-T|B3|The uvula hangs at the back of the throat.
-F|B3|The kidneys are located at the front of the abdomen, just under the ribs.
-T|B3|Each kidney contains about a million tiny filtering units called nephrons.
-T|P1|Mars is often called the Red Planet.
-F|P1|Venus is the planet farthest from the Sun.
-T|P1|Earth has one natural moon.
-F|P1|Stars only exist in the sky at night.
-T|P1|The Moon has craters.
-F|P1|The Moon has a thick atmosphere like Earth's.
-T|P1|Astronauts wear spacesuits outside their spacecraft.
-T|P1|Saturn is famous for its rings.
-T|P1|There are eight planets in our Solar System.
-T|P1|The Moon's gravity is weaker than Earth's.
-F|P1|You would weigh more on the Moon than on Earth.
-T|P1|The Sun is at the centre of our Solar System.
-F|P1|Earth is the largest planet in the Solar System.
-F|P1|There is a full moon every night.
-T|P1|Earth spins on its axis about once every 24 hours.
-T|P1|Night happens when your side of Earth faces away from the Sun.
-F|P1|Shooting stars are stars falling to Earth.
-T|P1|Neptune is the farthest planet from the Sun.
-F|P1|Pluto is bigger than Earth.
-T|P1|The Moon's surface is covered in dust and rock.
-T|P1|Earth is shaped roughly like a sphere.
-F|P1|Uranus is closer to the Sun than Earth is.
-T|P1|Telescopes help us see distant objects in space.
+F|B3|Urine in a healthy bladder is sterile.
+T|B3|Sudden immersion in very cold water more often kills through cold shock than through hypothermia.
+T|B3|Average normal human body temperature is closer to 36.4 °C than to 37 °C.
+T|B3|Drowning is often quiet, without much splashing or shouting.
+T|B3|The human body contains a trace of gold.
+T|B3|AB negative is the rarest of the eight common blood types.
+T|P1|A day on Venus is longer than its year.
+F|P1|Pluto is currently classed as a major planet.
+T|P1|Saturn is not the only planet with rings.
+F|P1|The Moon is larger than Mercury.
+T|P2|Venus is hotter on average than Mercury.
+T|P2|Australia is wider than the Moon's diameter.
+T|P2|Saturn is less dense than water on average.
+T|P2|Neptune takes more than 100 Earth years to orbit the Sun.
+T|P2|Footprints on the Moon can last for a very long time.
+T|P2|Jupiter is more massive than all the other planets combined.
+T|P2|The Moon is slowly moving away from Earth.
+T|P2|Uranus rotates tipped on its side.
+F|P2|Astronauts in orbit are weightless because there is no gravity there.
+F|P2|The Moon's phases are mainly caused by Earth's shadow.
+T|P2|Ganymede is larger than the planet Mercury.
 T|P2|Spacecraft have visited all eight planets of the Solar System.
 F|P2|Rockets need air to push against to move in space.
-T|P2|Mars has seasons.
-F|P2|Mars has liquid oceans on its surface today.
-T|P2|Jupiter has more than 50 known moons.
-F|P2|Saturn has only one moon.
-F|P2|The Kuiper Belt lies between Mars and Jupiter.
-T|P2|Halley's Comet returns roughly every 76 years.
-T|P2|The Milky Way is a spiral galaxy.
-F|P2|The Sun is at the centre of the Milky Way.
-T|P2|The Sun is about 4.6 billion years old.
 F|P2|The Sun will one day become a black hole.
-T|P2|Not even light can escape a black hole.
 F|P2|The far side of the Moon never receives sunlight.
-T|P2|The same side of the Moon always faces Earth.
-F|P2|A lunar eclipse happens when the Sun is between Earth and the Moon.
 T|P2|A lunar eclipse can only happen at full moon.
-T|P2|Venus is usually the brightest planet in the night sky.
-T|P2|Venus has clouds of sulphuric acid.
-F|P2|Jupiter has a solid rocky surface you could stand on.
-F|P2|Uranus and Neptune are rocky planets.
 T|P2|Neptune was found after mathematicians predicted where it should be.
-F|P2|Mars is larger than Earth.
-T|P2|Mars is about half the diameter of Earth.
-F|P2|The ISS orbits the Moon.
-T|P2|Buzz Aldrin was part of the Apollo 11 crew.
-F|P2|Buzz Aldrin was the first person to step onto the Moon.
-T|P2|Valentina Tereshkova was the first woman in space.
-T|P2|Laika the dog was the first animal to orbit Earth.
-F|P2|The Hubble Space Telescope orbits the Sun.
 T|P2|The James Webb Space Telescope mainly observes infrared light.
-T|P2|A day on Mars is a little longer than a day on Earth.
-F|P2|A year on Mars is shorter than a year on Earth.
-T|P2|Saturn's rings are mostly made of ice.
 T|P2|Many meteor showers happen when Earth passes through comet debris.
-T|P2|Mars has polar ice caps.
 T|P2|The Sun contains more than 99 percent of the Solar System's mass.
-T|P2|The Juno spacecraft was sent to study Jupiter.
+F|P2|Earth has seasons because its distance from the Sun changes through the year.
+F|P2|Sunlight takes about eight hours to reach Earth.
+T|P2|Olympus Mons on Mars is the tallest known volcano in the solar system.
+F|P2|Mars has one moon.
+T|P3|Venus spins in the opposite direction to most planets.
+F|P3|Mercury is the hottest planet in the Solar System.
+F|P3|Polaris is the brightest star in the night sky.
+T|P3|Voyager 1 has travelled into interstellar space.
 T|P3|Earth is the densest planet in the Solar System.
 F|P3|A comet's tail always trails behind it along its path.
 F|P3|All the stars in a constellation are about the same distance from Earth.
-T|P3|Polaris is in the constellation Ursa Minor.
-T|P3|Light takes more than a second to travel from the Moon to Earth.
-F|P3|Betelgeuse is in the constellation Ursa Major.
-T|P3|Betelgeuse is a red supergiant star.
 T|P3|The Andromeda Galaxy is moving towards the Milky Way.
-T|P3|The black hole at the Milky Way's centre is called Sagittarius A*.
-T|P3|Valles Marineris is a huge canyon system on Mars.
-F|P3|Io is a moon of Saturn.
 T|P3|Io is the most volcanically active body in the Solar System.
-T|P3|Titan has a thick atmosphere.
 F|P3|Titan has lakes of liquid water on its surface.
 T|P3|Enceladus sprays jets of water ice into space.
-F|P3|Triton is a moon of Uranus.
-T|P3|Charon is Pluto's largest moon.
-T|P3|New Horizons flew past Pluto in 2015.
-F|P3|Voyager 2 has visited Pluto.
 T|P3|Voyager 2 is the only spacecraft to have flown past Uranus and Neptune.
-T|P3|The Cassini mission ended by diving into Saturn.
 T|P3|Neither Mercury nor Venus has a moon.
 T|P3|A year on Mercury lasts about 88 Earth days.
-T|P3|Uranus was the first planet discovered with a telescope.
-F|P3|Neptune was discovered by Galileo.
-T|P3|Galileo discovered Jupiter's four largest moons.
-T|P3|A parsec is about 3.26 light-years.
-F|P3|An astronomical unit is the distance from Earth to the Moon.
-T|P3|The Kármán line, 100 km up, is often used as the edge of space.
-F|P3|Geostationary satellites orbit about 400 km above Earth.
-T|P3|The ISS orbits roughly 400 km above Earth.
-T|P3|The Sun is classed as a G-type main-sequence star.
-T|P3|Fusion in the Sun's core turns hydrogen into helium.
 F|P3|The Sun's energy comes mainly from nuclear fission.
 T|P3|Some neutron stars spin hundreds of times per second.
-F|P3|Supernovae only happen to stars smaller than the Sun.
-T|P3|The cosmic microwave background is leftover radiation from the early universe.
-F|P3|The universe is thought to be about 4.6 billion years old.
 F|P3|Saturn's main rings are thousands of kilometres thick.
 F|P3|Earth is closest to the Sun in July.
 F|P3|Earth's seasons are caused mainly by its changing distance from the Sun.
 T|P3|Olympus Mons is about two and a half times taller than Mount Everest.
-T|G1|Rome is the capital of Italy.
-F|G1|Berlin is the capital of Austria.
-T|G1|Warsaw is the capital of Poland.
-F|G1|Kyiv is the capital of Belarus.
-T|G1|Canada is north of the United States.
-F|G1|Australia is in the Northern Hemisphere.
-T|G1|Russia is the largest country by area.
-F|G1|Iceland is in the Caribbean.
-T|G1|The Thames flows through London.
-F|G1|The Danube flows through Paris.
-T|G1|Mount Everest is the highest mountain above sea level.
-F|G1|Antarctica is the warmest continent.
-F|G1|The Amazon river is in Africa.
-T|G1|Stockholm is the capital of Sweden.
-F|G1|Copenhagen is the capital of Norway.
-T|G1|Lithuania has a coastline on the Baltic Sea.
-F|G1|The capital of the United States is New York.
-T|G2|Minsk is the capital of Belarus.
+T|P3|Gravity at the altitude of the International Space Station is about 90 percent as strong as at the surface.
+T|P3|Seen from space, the Sun's light is essentially white.
+T|G1|Iceland is larger than Lithuania.
+F|G1|The capital of Brazil is Rio de Janeiro.
+F|G1|Marrakesh is the capital of Morocco.
+T|G1|Brasília is the capital of Brazil.
+F|G1|Canada's capital is Toronto.
+T|G2|The capital of Canada is Ottawa.
+F|G2|The Nile flows from north to south.
+F|G2|Estonia is larger than Latvia.
+F|G2|The Sahara is the largest desert of any kind on Earth.
+T|G2|Greenland is the largest island that is not a continent.
+T|G2|Lake Baikal is the deepest lake in the world.
+T|G2|The Curonian Spit is shared by Lithuania and Russia.
+F|G2|The capital of Turkey is Istanbul.
+F|G2|Iceland is part of the European Union.
+T|G2|The Atlantic Ocean is gradually getting wider.
+F|G2|The Atlantic is the deepest of all the oceans.
+T|G2|Canberra is the capital of Australia.
+T|G2|The Volga is the longest river in Europe.
+F|G2|The capital of Morocco is Casablanca.
+T|G2|Nepal's flag is not rectangular.
 F|G2|Zurich is the capital of Switzerland.
-F|G2|The capital of India is Mumbai.
-T|G2|The capital of Vietnam is Hanoi.
 F|G2|The capital of Pakistan is Karachi.
-T|G2|Nairobi is the capital of Kenya.
 F|G2|The capital of Nigeria is Lagos.
-T|G2|Buenos Aires is the capital of Argentina.
-T|G2|The Mississippi flows into the Gulf of Mexico.
-F|G2|The Rhine flows into the Black Sea.
-T|G2|The Danube flows through Budapest.
-F|G2|The Seine flows through Rome.
-T|G2|Poland borders Germany.
-F|G2|Spain borders Italy.
 T|G2|Portugal borders only one other country.
-F|G2|Belgium borders Spain.
-T|G2|Finland borders Russia.
 F|G2|Norway and Denmark share a land border.
 T|G2|Kaliningrad is part of Russia.
-F|G2|Latvia borders Poland.
-T|G2|Lithuania borders Belarus.
-T|G2|Palanga is a seaside resort town in Lithuania.
-T|G2|Trakai Island Castle stands on Lake Galvė.
-T|G2|Hungary is landlocked.
-F|G2|Austria has a coastline.
-T|G2|The Strait of Gibraltar separates Spain from Morocco.
-F|G2|The English Channel separates England from Ireland.
-T|G2|Mount Fuji is Japan's highest mountain.
 F|G2|Greenland belongs to Norway.
 T|G2|Most of Iceland's electricity comes from renewable sources.
-F|G2|The Netherlands is mostly mountainous.
-T|G2|A large part of the Netherlands lies below sea level.
-F|G2|The Gobi Desert is in South America.
-T|G2|The Atacama Desert is one of the driest places on Earth.
-T|G2|Brazil is the largest country in South America by area.
-F|G2|Mexico is in South America.
-T|G2|Turkey borders Greece.
-T|G2|The Panama Canal links the Atlantic and Pacific Oceans.
-T|G2|Kilimanjaro is the highest mountain in Africa.
-F|G2|Sri Lanka is part of mainland India.
+F|G2|Most of the Sahara is covered in sand dunes.
+T|G2|Many major rivers flow northward.
+F|G2|Monaco is the smallest independent country in the world.
+F|G2|The Sahara is the largest desert in the world.
+F|G2|Canada has a shorter coastline than Russia.
+T|G2|Canada has the longest coastline of any country.
+T|G2|Africa has more countries than any other continent.
+T|G2|Kilimanjaro is in Tanzania.
+F|G2|Lake Baikal is in Mongolia.
+F|G2|Portugal shares a land border with France.
+T|G3|Russia spans eleven time zones.
+T|G3|Antarctica is considered a desert.
+T|G3|The Nemunas river flows into the Curonian Lagoon.
+T|G3|Canada has more lakes than any other country.
+T|G3|Lesotho is completely surrounded by South Africa.
+F|G3|The capital of Myanmar today is Yangon.
+T|G3|France's territories span more time zones than Russia's.
+T|G3|The capital of Kazakhstan is Astana.
+T|G3|San Marino is entirely surrounded by Italy.
+F|G3|The Caspian Sea is connected directly to the open ocean by a strait.
+T|G3|Switzerland and Vatican City both have square flags.
+F|G3|The capital of Slovakia is Ljubljana.
 F|G3|Egypt shares a land border with Saudi Arabia.
 T|G3|Mongolia is the most sparsely populated sovereign country.
-F|G3|Bhutan's capital is Kathmandu.
-T|G3|The capital of Mongolia is Ulaanbaatar.
-F|G3|Sydney is the capital of the Australian state of Victoria.
-T|G3|The Dnieper flows through Kyiv.
-F|G3|The Vistula flows through Prague.
-T|G3|Lake Titicaca lies on the border of Peru and Bolivia.
 F|G3|Lake Superior lies entirely within Canada.
 T|G3|Lake Superior is the largest freshwater lake by surface area.
 T|G3|Angel Falls in Venezuela is the world's tallest uninterrupted waterfall.
 F|G3|Mont Blanc is on the border of France and Spain.
-T|G3|Aconcagua is the highest mountain in South America.
 F|G3|Denali is in Canada.
 T|G3|K2 is the second-highest mountain on Earth.
 T|G3|Point Nemo is the spot in the ocean farthest from any land.
-F|G3|The Mariana Trench is in the Atlantic Ocean.
 T|G3|Australia has more sheep than people.
-T|G3|Indonesia has more people than Brazil.
-F|G3|Nigeria is the largest country in Africa by area.
 T|G3|Kazakhstan is the largest landlocked country.
 T|G3|Liechtenstein and Uzbekistan are both doubly landlocked.
 T|G3|Bolivia's constitutional capital is Sucre.
 F|G3|Bern is Switzerland's largest city.
 T|G3|Belgium has three official languages.
-F|G3|Switzerland has only one official language.
 T|G3|South Africa has three capital cities.
 T|G3|Lithuania's highest point is less than 300 metres above sea level.
 F|G3|Lithuania's longest river is the Neris.
-T|G3|The Neris flows through Vilnius.
-F|G3|Kaunas lies where the Nemunas meets the Daugava.
-F|G3|Druskininkai is a port city on the Baltic Sea.
-T|G3|Nida is on the Curonian Spit.
-T|G3|The Hill of Crosses is near Šiauliai.
-T|G3|The Bosphorus connects the Black Sea to the Sea of Marmara.
 T|G3|Madagascar is the fourth-largest island in the world.
 F|G3|Iceland lies entirely within the Arctic Circle.
-T|G3|The equator passes through Brazil.
-F|G3|The equator passes through Mexico.
-T|G3|The Tropic of Capricorn passes through Australia.
 T|G3|Russia shares a border with North Korea.
-F|G3|China and Japan share a land border.
-T|G2|Klaipėda is Lithuania's main seaport.
-F|G3|Vatican City is the most populous country in Europe.
 T|G3|Monaco is the most densely populated country in the world.
-T|G3|The Ural Mountains are often used as a border between Europe and Asia.
-T|F1|An omelette is made with eggs.
-T|F1|French fries are usually made from potatoes.
-F|F1|Popcorn is made from rice.
-T|F1|Ketchup is usually made from tomatoes.
-F|F1|Honey is made by ants.
-F|F1|Coffee is made from tea leaves.
-T|F1|Pasta is traditionally made from wheat.
-T|F1|Spaghetti is a type of pasta.
-T|F1|Mint leaves can be used to make tea.
-F|F1|Salmon is a type of vegetable.
-F|F1|Cow's milk is naturally green.
-T|F1|Pancakes are made from a batter.
-T|F1|Ice cream is usually made with milk or cream.
-F|F1|Lemons taste as sweet as sugar.
-T|F1|Garlic grows underground as a bulb.
-F|F1|Bananas grow underground.
-T|F1|Oranges are a citrus fruit.
-F|F1|Grapes are a citrus fruit.
-T|F1|Wine is made from fermented grapes.
-F|F1|Carrots are naturally blue.
-T|F1|Peas grow in pods.
+F|G3|The Amazon rainforest produces about 20 percent of the world's oxygen.
+F|G3|The Cape of Good Hope is the southernmost point of Africa.
+T|G3|Monaco is smaller than New York's Central Park.
+T|G3|Mauna Kea is taller than Mount Everest when measured from base to peak.
+T|G3|Part of Egypt lies in Asia.
+T|G3|Alaska has more active volcanoes than Hawaii.
+T|G3|Iceland has far more bare land than ice cover.
+T|G3|The Pacific and Atlantic oceans meet far south of the equator.
+T|G3|The Andes are the longest mountain range on land.
+T|G3|Istanbul lies on two continents.
+T|G3|Lake Baikal holds more fresh water than any other lake.
+T|G3|The shore of the Dead Sea is the lowest land elevation on Earth.
+T|G3|Japan is made up of more than six thousand islands.
+F|G3|Australia has a larger population than Canada.
+F|F1|Pineapples grow on tall trees.
+T|F1|Strawberries carry their seeds on the outside.
+T|F1|Cranberries are often harvested by flooding the fields.
+F|F1|Brown eggs are always more nutritious than white eggs.
+F|F1|Parmesan is traditionally made from goat milk.
+T|F2|Bananas are botanically berries.
+T|F2|Carrots were grown in purple varieties before orange ones became common.
+T|F2|Apples float in water.
+T|F2|Saffron comes from a crocus flower.
+T|F2|Wasabi belongs to the same plant family as mustard.
+F|F2|Potatoes originally come from Europe.
+F|F2|White chocolate contains cocoa solids as its main ingredient.
+T|F2|Avocados are botanically berries.
+T|F2|Almonds are closely related to peaches.
+T|F2|Figs are often pollinated by tiny wasps.
+F|F2|Peanuts are botanically true nuts.
+F|F2|Mushrooms are plants that photosynthesise.
+F|F2|Yeast is a type of bacterium.
+F|F2|Couscous is a type of rice.
+F|F2|Green tea and black tea come from completely unrelated plants.
 T|F2|Coffee beans are the seeds of a fruit.
-T|F2|Beer is usually made with barley.
-T|F2|Vodka can be made from potatoes.
-F|F2|Whisky is made mainly from grapes.
-T|F2|Champagne is named after a region in France.
 F|F2|Prosecco is a sparkling wine from Spain.
-T|F2|Cava is a sparkling wine from Spain.
-T|F2|Tiramisu is an Italian dessert.
-F|F2|Baklava is a traditional dessert from Mexico.
-T|F2|Goulash is a dish associated with Hungary.
-T|F2|Borscht is usually made with beetroot.
-F|F2|Sauerkraut is fermented carrots.
-T|F2|Paprika is made from dried peppers.
-T|F2|Black peppercorns are dried fruits of a vine.
-T|F2|Ghee is a type of clarified butter.
-F|F2|Falafel is usually made from minced beef.
-T|F2|Kvass is a fermented drink often made from bread.
-F|F2|Kefir is made from fermented fruit juice.
-T|F2|Kibinai are pastries associated with the Karaim people of Trakai.
-T|F2|Šakotis is a cake baked on a rotating spit.
-T|F2|Kugelis is a Lithuanian potato bake.
-T|F2|Dark rye bread is a traditional staple in Lithuania.
-F|F2|Mozzarella is a hard, aged cheese.
-T|F2|Brie is a soft cheese from France.
-F|F2|Cheddar cheese originally comes from Italy.
-F|F2|Basmati is a type of pasta.
-T|F2|Risotto is usually made with rice.
-T|F2|Gnocchi are often made with potato.
-T|F2|Dark chocolate usually contains more cocoa than milk chocolate.
-T|F2|Brown sugar contains molasses.
-T|F2|Dates grow on palm trees.
-F|F2|Coconuts grow underground.
 F|F2|Kiwifruit originally comes from New Zealand.
-T|F2|Pomegranates contain many seeds.
 T|F2|Raw olives are very bitter and are usually cured before eating.
 T|F2|Ginger is the underground stem of a plant.
-T|F2|Sushi rice is seasoned with vinegar.
-T|F2|Pho is a Vietnamese noodle soup.
-F|F2|Ramen originally comes from Brazil.
-T|F2|Tacos come from Mexico.
-F|F2|Croissants are traditionally made with olive oil instead of butter.
-T|F2|Matcha is powdered green tea.
-T|F2|Tea leaves naturally contain caffeine.
+F|F2|Himalayan pink salt contains far less sodium than ordinary table salt.
+F|F2|Tomato juice removes skunk smell.
+T|F2|Potatoes contain more potassium than bananas gram for gram.
+T|F2|Apples and peaches belong to the same plant family as roses.
+F|F2|French fries were invented in France.
+T|F2|The Caesar salad was invented in Tijuana, Mexico.
+T|F2|Peanuts are legumes, not nuts.
+F|F2|Espresso has more total caffeine per cup than drip coffee.
+F|F2|Cheddar cheese originated in Switzerland.
+T|F2|Saffron is the most expensive spice by weight.
+T|F2|Cucumbers are botanically fruits.
+F|F2|Tea and coffee come from the same plant.
+F|F2|Nutella was invented in France.
+T|F3|Cashews grow attached to a fruit called a cashew apple.
+T|F3|Mozzarella was traditionally made from buffalo milk.
+T|F3|Nutmeg and mace come from the same plant.
+T|F3|Rhubarb leaves are considered poisonous to eat.
+F|F3|Capers are the seeds of an olive tree.
+T|F3|Vanilla comes from the pods of an orchid.
+F|F3|Tapioca is made from wheat.
+T|F3|Worcestershire sauce traditionally contains anchovies.
+T|F3|Quinoa is not a true cereal grass.
+F|F3|Gelatine is usually made from seaweed.
 T|F3|Sweet potatoes and potatoes belong to different plant families.
-T|F3|Roquefort is a blue cheese made from sheep's milk.
-F|F3|Camembert is a blue cheese from Italy.
-T|F3|Gorgonzola is an Italian blue cheese.
 F|F3|Feta is traditionally made mainly from cow's milk.
-T|F3|Halloumi is traditionally associated with Cyprus.
-F|F3|Manchego cheese comes from Portugal.
-T|F3|Emmental is a Swiss cheese known for its holes.
-F|F3|The holes in Swiss cheese are made by drilling.
 T|F3|Bananas are slightly radioactive because of their potassium.
 T|F3|Brazil nuts are botanically seeds, not true nuts.
 F|F3|A coconut is botanically a true nut.
@@ -1281,574 +521,184 @@ F|F3|Raspberries are botanically true berries.
 T|F3|Cloves are dried flower buds.
 T|F3|Allspice is a single spice, not a blend.
 F|F3|Star anise and anise come from the same plant.
-T|F3|Saffron is one of the most expensive spices by weight.
-F|F3|Turmeric gets its yellow colour from capsaicin.
-F|F3|Scoville units measure how salty food is.
 F|F3|Decaffeinated coffee contains absolutely no caffeine.
-F|F3|Arabica and robusta are types of tea.
 T|F3|Robusta coffee beans usually contain more caffeine than arabica.
-T|F3|Earl Grey tea is flavoured with bergamot.
 F|F3|Darjeeling tea comes from China.
 F|F3|Port wine comes from Spain.
-T|F3|Sherry comes from Spain.
 F|F3|Tequila is made from cactus.
-T|F3|Rum is made from sugarcane products such as molasses.
-T|F3|Gin is flavoured mainly with juniper berries.
-T|F3|Absinthe is traditionally flavoured with wormwood.
-F|F3|Prosciutto is a cooked sausage.
-T|F3|Chorizo usually gets its red colour from paprika.
-T|F3|Traditional Genoese pesto uses pine nuts.
 F|F3|Traditional Roman carbonara contains cream.
-T|F3|Pizza Margherita's colours are said to represent the Italian flag.
-T|F3|Sashimi is sliced raw fish served without rice.
-F|F3|Tempura is a Japanese dish of raw marinated fish.
 T|F3|Tempura was influenced by Portuguese cooking.
 T|F3|Bagels are traditionally boiled before baking.
-F|F3|Sourdough bread rises using baking powder.
-T|F3|The Maillard reaction helps brown cooked meat and bread.
 F|F3|Searing meat seals in all its juices.
-T|F3|Pasteurisation uses heat to kill microbes.
-F|F3|White rice has more fibre than brown rice.
 T|F3|Bell peppers have a Scoville rating of zero.
-T|F3|Edam cheese is often coated in red wax.
 T|F3|Cocoa beans are fermented before they are made into chocolate.
 T|F3|Most "wasabi" served outside Japan is mainly horseradish.
 T|F3|Vanilla is often called the second most expensive spice after saffron.
-T|T1|"Email" is short for electronic mail.
-T|T1|WWW stands for World Wide Web.
-F|T1|A printer is an input device.
-T|T1|A microphone is an input device.
-T|T1|Xbox consoles are made by Microsoft.
-F|T1|The Nintendo Switch is made by Sony.
-F|T1|Galaxy smartphones are made by Apple.
-T|T1|Sonic the Hedgehog is a Sega character.
-F|T1|Pac-Man is shaped like a square.
-T|T1|In Minecraft, Creepers explode.
-T|T1|Fortnite is a battle royale game.
-T|T1|A laptop can run on battery power.
-T|T1|YouTube is mainly a video-sharing website.
-F|T1|Wikipedia is a video game.
-F|T1|An emoji is a type of computer virus.
-T|T1|A computer virus is a type of malicious software.
-F|T1|Luigi usually wears a red cap.
-T|T1|Pokémon trainers catch Pokémon in Poké Balls.
-F|T1|Pikachu evolves into Charizard.
-T|T1|In Super Mario games, a Super Mushroom usually makes Mario bigger.
-F|T1|In Angry Birds, players launch pigs at birds.
-F|T1|A webcam is used to print photos.
-T|T1|A router connects devices to a network.
-F|T1|The spacebar is usually the smallest key on a keyboard.
-T|T1|macOS is made by Apple.
-T|T1|Most English keyboards use the QWERTY layout.
-T|T2|Android is based on the Linux kernel.
-F|T2|Chrome is a web browser made by Mozilla.
-F|T2|Safari is Microsoft's web browser.
-T|T2|Microsoft Edge replaced Internet Explorer as Windows' main browser.
-T|T2|"CPU" stands for Central Processing Unit.
-F|T2|"RAM" stands for Read Access Memory.
-T|T2|"SSD" stands for Solid-State Drive.
-F|T2|"GPU" stands for General Processing Unit.
-T|T2|"URL" stands for Uniform Resource Locator.
-F|T2|"LAN" stands for Long Area Network.
-F|T2|"LED" stands for Light Emitting Display.
-F|T2|MP3 is mainly a video format.
-T|T2|PNG images can have transparent backgrounds.
-F|T2|An ".exe" file is a type of image.
-F|T2|On Windows, Ctrl+S usually means search.
-T|T2|Alt+F4 usually closes the active window in Windows.
-T|T2|Windows key + L locks a Windows PC.
-T|T2|Ctrl+Shift+Esc opens Task Manager in Windows.
-T|T2|Half-Life was made by Valve.
+T|F3|Ketchup was once sold as a medicine.
+F|F3|The "M" in M&M's stands for "Mars" and "Moordale".
+T|F3|Most restaurant wasabi is dyed horseradish.
+T|F3|Most of a chili's heat is in the white pith, not the seeds.
+T|F3|The earliest cultivated carrots were purple or yellow.
+T|T1|Bluetooth is named after a historical king.
+F|T1|Zelda is the green-clad hero you usually control in those games.
+F|T1|The first iPhone was released in 2010.
+T|T1|RAM loses its contents when the computer is powered off.
+F|T1|Google was founded in the 1980s.
+T|T2|The first iPhone went on sale in 2007.
+T|T2|QR codes can still scan when slightly damaged.
+F|T2|A GPS receiver must send signals up to satellites to find its position.
+T|T2|Tetris was created in the Soviet Union.
+F|T2|Counter-Strike began as a mod for Doom.
 T|T2|The Witcher games are developed by a Polish studio.
-T|T2|Grand Theft Auto is developed by Rockstar Games.
-F|T2|Fortnite is developed by Blizzard.
-T|T2|Minecraft is owned by Microsoft.
-F|T2|Minecraft was originally created by Gabe Newell.
-T|T2|League of Legends is made by Riot Games.
-F|T2|Dota 2 is developed by Riot Games.
-T|T2|Overwatch is made by Blizzard.
-F|T2|StarCraft is a racing game.
-T|T2|Roblox lets players create their own games.
-F|T2|The Legend of Zelda series is made by Sega.
-T|T2|The Sims is a life simulation game.
-F|T2|Pokémon Go is played with virtual reality headsets.
-F|T2|The PlayStation 2 was released after the PlayStation 4.
-T|T2|The PlayStation 2 is one of the best-selling consoles ever.
-F|T2|Microsoft was founded by Steve Jobs.
-T|T2|Amazon began as an online bookstore.
 T|T2|Spotify was founded in Sweden.
-F|T2|Wikipedia is written only by paid staff.
 F|T2|A browser's incognito mode makes you invisible to websites.
-T|T2|HTTPS encrypts traffic between your browser and the website.
-T|T2|Two-factor authentication adds an extra step when logging in.
-T|T2|Phishing is a scam to trick people into giving away information.
-F|T2|A higher ping means a faster connection.
-T|T2|In games, "FPS" can mean frames per second.
-F|T2|In gaming, "NPC" stands for New Player Character.
-T|T2|AMD makes processors and graphics cards.
-F|T2|DDR5 is a type of graphics card.
-T|T2|An HDMI cable can carry both video and audio.
-F|T2|USB-C plugs only fit in one way up.
-T|T2|SSDs usually load games faster than hard disk drives.
-T|T2|Apple was co-founded by Steve Jobs and Steve Wozniak.
+T|T2|Rice is not an effective way to dry out a water-damaged phone.
+F|T2|The Apple logo was inspired by Alan Turing.
+F|T2|Private browsing hides your activity from your internet provider.
+T|T2|Macs and Linux computers can get malware.
+T|T2|Wi-Fi is not an abbreviation for "wireless fidelity".
+F|T2|The QWERTY keyboard layout was designed to slow typists down.
+T|T2|Minecraft is the best-selling video game of all time.
+F|T2|Tetris was created by a Japanese game studio.
+T|T2|The world's first commercial text message said "Merry Christmas".
+F|T2|Pac-Man was created by Nintendo.
+F|T2|The World Wide Web and the Internet are the same thing.
+T|T2|Wikipedia launched in 2001.
+T|T2|Bitcoin's creator is known only by the pseudonym Satoshi Nakamoto.
+F|T2|A byte consists of four bits.
+T|T2|ChatGPT was publicly released in 2022.
+F|T2|The original iPhone shipped with an App Store.
+T|T2|TikTok is owned by the company ByteDance.
+F|T2|Java and JavaScript are the same language under two names.
+T|T2|League of Legends was made by Riot Games.
+T|T2|A 4K display has about 3840 by 2160 pixels.
+T|T3|The first computer mouse prototype had a wooden shell.
+F|T3|JavaScript is just another name for Java.
 T|T3|Nintendo originally made playing cards.
 T|T3|Skype's original software was developed by engineers in Estonia.
-T|T3|The binary number 1111 equals 15.
-F|T3|The binary number 100 equals 3.
-T|T3|Hexadecimal FF equals 255.
-F|T3|Hexadecimal uses only the digits 0 to 9.
-T|T3|A nibble is four bits.
-F|T3|Standard ASCII uses 16 bits per character.
-F|T3|Port 80 is the default port for HTTPS.
-T|T3|Port 22 is commonly used for SSH.
-T|T3|DNS translates domain names into IP addresses.
-F|T3|An HTTP 500 status means the problem is on the client side.
-T|T3|An HTTP 403 status means "forbidden".
-F|T3|An HTTP 301 status means the server crashed.
-T|T3|An HTTP 429 status means too many requests.
-T|T3|The address 127.0.0.1 refers to your own computer.
-F|T3|192.168.x.x addresses are public internet addresses.
 T|T3|The Python language is named after Monty Python.
-T|T3|C++ was created by Bjarne Stroustrup.
 T|T3|The first version of JavaScript was written in about ten days.
-F|T3|SQL is mainly used to style web pages.
 T|T3|Git was created by Linus Torvalds.
-T|T3|Tim Berners-Lee created the first web browser.
 F|T3|The World Wide Web was invented at NASA.
-T|T3|ENIAC was one of the first general-purpose electronic computers.
 T|T3|A moth was once found causing a fault in the Harvard Mark II computer.
-T|T3|Moore's law is about the number of transistors on chips doubling regularly.
-T|T3|A qubit is the basic unit of quantum information.
-F|T3|Bluetooth uses the same frequency band as FM radio.
-F|T3|A CAPTCHA is designed to prove you are a robot.
-T|T3|Doom (1993) was made by id Software.
-F|T3|The original Super Mario Bros. came out in the 1990s.
 F|T3|The Nintendo 64 used CDs for its games.
-T|T3|The original PlayStation used CDs for its games.
-F|T3|The Sega Dreamcast came out before the Nintendo Entertainment System.
-T|T3|Space Invaders came out in 1978.
-T|T3|Half-Life 2 ran on Valve's Source engine.
-T|T3|World of Warcraft was released in 2004.
 F|T3|The Elder Scrolls V: Skyrim was made by BioWare.
 F|T3|4K resolution is 1920 by 1080 pixels.
 T|T3|A 1 Gbps connection can transfer up to 125 megabytes per second.
-F|T3|Mbps and MBps mean exactly the same thing.
-T|T3|DRAM must be refreshed constantly to keep its data.
 F|T3|Flash memory loses its data when the power is turned off.
-T|T3|A CPU's clock speed is measured in hertz.
-T|T3|Pong was one of the first commercially successful video games.
-F|T3|The Game Boy had a full-colour screen when it launched.
-T|T3|Linux is open-source software.
 F|T3|The first iPhone had a physical keyboard.
-T|O1|In football, any outfield player can score a goal.
-F|O1|A marathon is a swimming race.
-T|O1|A triathlon includes cycling.
-F|O1|A triathlon includes horse riding.
-T|O1|Skiing is a winter sport.
-F|O1|Surfing is usually done on snow.
-T|O1|Badminton is played with a shuttlecock.
-T|O1|In chess, the queen can move any distance straight or diagonally.
-F|O1|In chess, the king can move any number of squares in one move.
-T|O1|A bronze medal is usually given for third place.
-T|O1|The Olympic Games include athletics events.
-T|O1|In bowling, a strike means knocking down all ten pins with the first ball.
-F|O1|In bowling, a spare means missing all the pins.
-T|O1|A hat-trick in football means one player scoring three goals in a match.
-T|O1|Beach volleyball is played on sand.
-F|O1|Golf balls are usually larger than tennis balls.
-T|O1|A golf ball has dimples.
-T|O1|In Monopoly, players buy and trade properties.
-T|O1|Scrabble is a word game played with letter tiles.
-F|O1|A standard Rubik's Cube has eight colours.
-F|O1|A yellow card in football means a player is sent off at once.
-T|O1|Two yellow cards in one football match lead to a red card.
-F|O1|In basketball, dribbling means carrying the ball in both hands.
-T|O1|A boxing match is divided into rounds.
-F|O1|In tennis, players are allowed to catch the ball before hitting it.
-T|O1|Snooker is played on a table covered with cloth.
-F|O1|A javelin is thrown with a hammer.
-T|O1|In football, the goalkeeper usually wears a different colour from teammates.
-F|O1|Ice hockey is played on grass.
-T|O1|In chess, the white pieces move first.
+T|T3|The deep web is mostly private databases and accounts, not illegal marketplaces.
+T|T3|The first recorded computer "bug" was a real moth.
+F|T3|Twitter's founders invented the hashtag.
+F|T3|The Nintendo Switch was released in 2015.
+T|T3|The Game Boy was released in 1989.
+F|T3|Pokémon Red and Green first launched in the United States.
+T|T3|The Nintendo company was founded in the 1800s.
+F|T3|Linux was created by Richard Stallman.
+T|T3|The first Android phone went on sale in 2008.
+F|T3|Tesla was founded by Elon Musk.
+T|T3|QR codes were invented by a subsidiary of Toyota.
+F|T3|The first email was sent in the 1990s.
+T|T3|WhatsApp was bought by Facebook for roughly 19 billion dollars.
+F|T3|Instagram was founded by Mark Zuckerberg.
+T|T3|The first YouTube video was uploaded in 2005.
+F|T3|Amazon began as an online electronics store.
+T|T3|The first webcam was set up to watch a coffee pot.
+F|T3|Facebook was launched in 2008.
+T|T3|The character later known as Mario first appeared as "Jumpman".
+F|T3|Full HD resolution is 1920 by 1200 pixels.
+F|O1|A soccer team has twelve players on the pitch at once.
+T|O1|A basketball team has five players on the court.
+F|O1|The Olympic Games take place every three years.
+F|O1|In golf, the player with the highest score wins.
+F|O1|An American football team has ten players on the field.
+F|O2|Table tennis games are normally played to 21 points today.
 F|O2|Lithuania's men's basketball team has won an Olympic gold medal.
-T|O2|Arvydas Sabonis is a famous Lithuanian basketball player.
-F|O2|Šarūnas Marčiulionis was a famous Lithuanian football goalkeeper.
-T|O2|An NBA game has four quarters.
-F|O2|An NBA quarter lasts 20 minutes.
-T|O2|The basketball shot clock in both the NBA and FIBA is 24 seconds.
-F|O2|The men's FIFA World Cup is held every two years.
 T|O2|Brazil has won the men's FIFA World Cup five times.
-F|O2|England has won the men's FIFA World Cup three times.
-T|O2|Argentina won the 2022 FIFA World Cup.
-F|O2|The 2022 FIFA World Cup was held in Brazil.
 T|O2|The 2026 FIFA World Cup was co-hosted by the USA, Canada and Mexico.
-F|O2|A football penalty kick is taken from the halfway line.
-F|O2|A tennis set is normally won by the first player to four games.
-T|O2|There are four Grand Slam tennis tournaments each year.
 F|O2|The US Open in tennis is played on grass.
-T|O2|The Australian Open is played on hard courts.
-T|O2|In golf, par is the expected number of strokes for a hole.
-F|O2|In golf, an eagle is one stroke over par.
-T|O2|An Olympic-size swimming pool is 50 metres long.
-T|O2|Breaststroke is usually the slowest competitive swimming stroke.
 T|O2|Usain Bolt ran the 100 metres in 9.58 seconds.
-F|O2|Usain Bolt is from Kenya.
 F|O2|In the Tour de France, the yellow jersey goes to the best climber.
-T|O2|In motor racing, a chequered flag marks the end of the race.
-T|O2|Sumo wrestling comes from Japan.
-T|O2|An ice hockey team has six players on the ice, including the goalie.
-F|O2|Ice hockey games are divided into four periods.
-T|O2|In rugby, the ball must be passed backwards by hand.
-T|O2|Cricket matches can last several days.
-F|O2|In cricket, a "duck" means scoring 100 runs.
-T|O2|A standard baseball game has nine innings.
-F|O2|Handball players mainly kick the ball into the goal.
-T|O2|Curling stones are made of granite.
-F|O2|Biathlon combines swimming and shooting.
-T|O2|In chess, castling moves the king and a rook in the same turn.
 F|O2|In chess, a pawn reaching the last row must become a queen.
-T|O2|En passant is a special pawn capture in chess.
 F|O2|In chess, stalemate is a win for the player with more pieces.
-F|O2|In poker, a flush beats a full house.
-T|O2|In poker, a royal flush is the best standard hand.
-F|O2|In poker, three of a kind beats a straight.
-T|O2|In Uno, a Wild Draw Four card makes the next player draw four cards.
-T|O2|A standard Sudoku grid is 9 by 9 squares.
-T|O2|In checkers on an 8 by 8 board, each player starts with 12 pieces.
-T|O2|Los Angeles will host the 2028 Summer Olympics.
-F|O2|The 2024 Summer Olympics were held in London.
-T|O2|Novak Djokovic is from Serbia.
+F|O2|The Olympic gold medal is made mostly of gold.
+T|O2|A marathon is 26.2 miles long.
+T|O2|Wimbledon is played on grass courts.
+F|O2|The French Open is played on grass.
+T|O2|Argentina won the 2022 FIFA World Cup.
+T|O2|Michael Phelps holds the record for most Olympic gold medals.
 T|O2|Magnus Carlsen is from Norway.
-T|O2|In baseball, three strikes make an out.
-T|O2|Go is played with black and white stones.
-T|O3|In backgammon, each player starts with 15 checkers.
-F|O3|Lithuania won the FIBA Basketball World Cup in 2010.
+F|O2|The soccer World Cup is held every two years.
+T|O2|Usain Bolt's 100 meter world record is 9.58 seconds.
 T|O3|Lithuania won the EuroBasket title in 1937, 1939 and 2003.
 T|O3|Žalgiris Kaunas won the EuroLeague in 1999.
-T|O3|Šarūnas Marčiulionis was one of the first Soviet players in the NBA.
-T|O3|The first Winter Olympics were held in Chamonix in 1924.
-F|O3|The heptathlon has nine events.
-T|O3|In tennis, a tiebreak is normally played when a set reaches 6-6.
-F|O3|In tennis, a "let" on a serve gives the point to the receiver.
 T|O3|Roger Federer won the men's singles at Wimbledon eight times.
 F|O3|Rafael Nadal won the French Open five times.
-F|O3|Serena Williams won only one Grand Slam singles title.
-T|O3|In golf, an albatross is three strokes under par.
-F|O3|In golf, a bogey is one stroke under par.
-T|O3|The Masters golf tournament is played at Augusta National.
-T|O3|The Ryder Cup is a golf contest between Europe and the USA.
-F|O3|In snooker, the pink ball is worth seven points.
-T|O3|A snooker frame starts with 15 red balls.
-F|O3|In darts, the inner bullseye is worth 25 points.
-T|O3|In darts, the treble 20 is the highest-scoring single target on the board.
-T|O3|A 501 leg in darts can be finished with nine darts.
-T|O3|A volleyball libero wears a different-coloured shirt from teammates.
-F|O3|NBA players foul out after three personal fouls.
-F|O3|In FIBA basketball, players foul out after six personal fouls.
-T|O3|The NBA three-point line is farther from the basket than FIBA's at the top of the arc.
-F|O3|The NBA was founded in 1980.
-T|O3|In ice hockey, a power play happens when a penalty leaves the other team short of players.
-F|O3|Most Formula One races are over 1000 kilometres long.
 T|O3|Michael Schumacher and Lewis Hamilton each won seven Formula One world titles.
-F|O3|Ayrton Senna won ten Formula One world championships.
-T|O3|The Monaco Grand Prix is raced on city streets.
-F|O3|The 24 Hours of Le Mans is a cycling race.
-T|O3|In rugby union, a conversion kick is worth two points.
-F|O3|In rugby union, a drop goal is worth five points.
-T|O3|In American football, a touchdown is worth six points.
-F|O3|In American football, a field goal is worth seven points.
-T|O3|Each American football team has 11 players on the field.
-F|O3|Baseball's World Series is contested between national teams from around the world.
-T|O3|In chess, a draw can be claimed if the same position occurs three times.
-F|O3|In chess, the 50-move rule lets a player win by surviving 50 moves.
-F|O3|Garry Kasparov is from Sweden.
 T|O3|IBM's Deep Blue beat Garry Kasparov in a match in 1997.
-T|O3|Fool's mate is a checkmate in just two moves.
-T|O3|In chess notation, "N" stands for knight.
-F|O3|Mahjong originated in Japan.
-F|O3|A standard Go board has a 15 by 15 grid.
 T|O3|The Rubik's Cube was invented by a Hungarian.
-T|O3|In fencing with the épée, the whole body is a valid target.
-F|O3|Kabaddi originates from Brazil.
-T|O3|In sepak takraw, players kick a ball over a net.
-F|O3|In judo, a black belt is the lowest rank.
-T|O3|In tennis, a score of 40-40 is called "deuce".
-F|O3|A cricket team has 15 players on the field.
-T|O3|An official basketball game in FIBA has four 10-minute quarters.
-T|H1|Ancient Egyptians mummified some of their dead.
-F|H1|The Titanic sank in the Pacific Ocean.
-T|H1|The Titanic sank after hitting an iceberg.
-F|H1|Dinosaurs died out about 100 years ago.
-T|H1|Christopher Columbus sailed across the Atlantic Ocean.
-T|H1|The ancient Romans spoke Latin.
-F|H1|The Great Wall of China was built in a single year.
-T|H1|Medieval castles were often surrounded by moats.
-T|H1|Medieval knights often wore metal armour.
-F|H1|The Wright brothers invented the telephone.
-T|H1|Alexander Graham Bell is credited with inventing the telephone.
-T|H1|The Vikings sailed in longships.
-T|H1|Pharaohs were rulers of ancient Egypt.
-F|H1|Cleopatra was a queen of ancient Rome.
-T|H1|Stonehenge is in England.
-T|H1|The Statue of Liberty stands in New York.
-F|H1|The Eiffel Tower is in London.
-T|H1|Big Ben is in London.
-F|H1|The Taj Mahal is in Egypt.
-T|H1|Gediminas was a Grand Duke of Lithuania.
-F|H1|Vilnius was founded by Napoleon.
-T|H1|Gediminas' Tower stands in Vilnius.
-T|H1|Stone Age tools were made from stone, bone and wood.
-F|H1|The Iron Age came before the Stone Age.
-F|H1|Ancient Rome was ruled by pharaohs.
-F|H1|The Soviet Union was ruled by kings.
-T|H1|Napoleon Bonaparte was an emperor of France.
-T|H1|Abraham Lincoln was a president of the United States.
-T|H1|George Washington was the first president of the United States.
-F|H1|Queen Elizabeth II was the queen of Spain.
-T|H1|Martin Luther King Jr. was a US civil rights leader.
-T|H1|Nelson Mandela became president of South Africa.
-T|H1|Mahatma Gandhi promoted non-violent protest.
-T|H1|The ancient Greeks built the Parthenon.
-F|H1|Christopher Columbus was born in Australia.
-T|H1|Lithuania was occupied by the Soviet Union for decades in the 20th century.
-T|H2|The Eiffel Tower was built for the 1889 World's Fair.
+F|O3|The 2016 Summer Olympics were held in Tokyo.
+T|O3|The Ryder Cup is a golf competition between Europe and the United States.
+T|O3|In cricket, a hat-trick is three wickets in three consecutive deliveries.
+T|H2|The Eiffel Tower can grow slightly taller in hot weather.
+F|H2|The Statue of Liberty was a gift from Spain.
+F|H2|Vikings are known to have worn horned helmets into battle.
+T|H2|The Great Pyramid was once covered in smoother white casing stones.
+F|H2|Napoleon was extremely short for a man of his time.
+F|H2|Julius Caesar was the first Roman emperor.
 T|H2|Elizabeth II was Britain's longest-reigning monarch.
-T|H2|The US Declaration of Independence was adopted in 1776.
-T|H2|The Magna Carta dates from 1215.
-T|H2|Vytautas the Great was a Grand Duke of Lithuania.
-T|H2|The Baltic Way of 1989 was a human chain across Lithuania, Latvia and Estonia.
-T|H2|Lithuania's Act of Independence of 16 February was signed in 1918.
-T|H2|The January Events in Vilnius took place in 1991.
-F|H2|Lithuania joined NATO in 1994.
-T|H2|Kaunas was Lithuania's temporary capital between the two World Wars.
-T|H2|The Lithuanian press ban lasted about 40 years.
-T|H2|The Spanish Armada sailed against England in 1588.
-T|H2|The Black Death swept through Europe in the 14th century.
-F|H2|The Renaissance began in Russia.
-F|H2|The Industrial Revolution began in Japan.
-T|H2|The American Civil War ended in 1865.
-T|H2|The Cold War was mainly between the USA and the Soviet Union.
-T|H2|The Russian Revolution took place in 1917.
-F|H2|The Ottoman Empire was based in Spain.
-T|H2|Istanbul was formerly called Constantinople.
-T|H2|The Aztec Empire was conquered by the Spanish.
-F|H2|The Inca Empire was centred in Mexico.
-T|H2|Hiroshima was hit by an atomic bomb in 1945.
-T|H2|The attack on Pearl Harbor brought the USA into World War II.
-F|H2|The D-Day landings of 1944 took place in Italy.
-F|H2|The Titanic completed its maiden voyage to New York.
-F|H2|Tutankhamun ruled Egypt for over 60 years.
-T|H2|Ramesses II was an Egyptian pharaoh.
-F|H2|Alexander the Great was a Roman emperor.
-T|H2|The Roman Empire was eventually split into western and eastern halves.
 F|H2|The Chernobyl disaster happened in Russia.
-T|H2|The Chernobyl disaster happened in 1986.
-T|H2|Euro banknotes and coins entered circulation in 2002.
-T|H2|Mount Vesuvius buried Pompeii in AD 79.
-T|H2|Genghis Khan founded the Mongol Empire.
-T|H2|The Great Pyramid of Giza was built for the pharaoh Khufu.
-T|H3|Tutankhamun's tomb was discovered in 1922.
-T|H3|The European Union took its current name in 1993.
-T|H3|The Treaty of Versailles was signed in 1919.
-T|H3|Napoleon was defeated at Waterloo in 1815.
+T|H3|Cleopatra lived closer in time to the Moon landing than to the Great Pyramid's construction.
+T|H3|Oxford University is older than the Aztec capital Tenochtitlan.
+F|H3|The Hundred Years' War lasted exactly one hundred years.
+T|H3|The Grand Duchy of Lithuania once reached the Black Sea.
 F|H3|Napoleon died in exile on the island of Elba.
-T|H3|The Thirty Years' War ended with the Peace of Westphalia in 1648.
-F|H3|The Seven Years' War lasted seven months.
-T|H3|The Wars of the Roses were fought between the houses of Lancaster and York.
-F|H3|Henry VIII had four wives.
-T|H3|The Union of Krewo (Krėva) was agreed in 1385.
-F|H3|Jogaila became King of Sweden.
-T|H3|Vilnius University was founded in 1579.
-T|H3|The Grand Duchy of Lithuania was one of the largest states in 15th-century Europe.
-T|H3|The final partition of the Polish-Lithuanian Commonwealth took place in 1795.
-T|H3|The Constitution of 3 May 1791 was adopted by the Polish-Lithuanian Commonwealth.
-T|H3|Antanas Smetona was the first President of Lithuania.
-F|H3|Vytautas Landsbergis was President of Lithuania in the 1920s.
 T|H3|Lithuania was the first Soviet republic to declare independence.
-T|H3|The Molotov-Ribbentrop Pact was signed in 1939.
-T|H3|The Cuban Missile Crisis happened in 1962.
 F|H3|The Korean War ended with a formal peace treaty.
-T|H3|The Eastern Roman Empire lasted until 1453.
-T|H3|Charlemagne was crowned emperor in the year 800.
-T|H3|The Terracotta Army was made for China's first emperor, Qin Shi Huang.
 T|H3|The Mongol Empire was the largest contiguous land empire in history.
 F|H3|Hannibal crossed the Alps with camels.
-T|H3|Spartacus led a slave revolt against Rome.
-F|H3|The Roman Republic came after the Roman Empire.
-T|H3|The Code of Hammurabi comes from ancient Babylon.
-F|H3|Cuneiform writing came from ancient China.
-T|H3|The Silk Road linked China with the Mediterranean world.
-F|H3|Marco Polo was a Spanish explorer.
 F|H3|Ferdinand Magellan survived to complete the first voyage around the world.
-T|H3|Vasco da Gama reached India by sea from Europe in 1498.
-F|H3|The Berlin Wall was built in 1945.
-T|H3|Nelson Mandela spent 27 years in prison.
 F|H3|The Apollo 13 crew landed on the Moon.
 T|H3|Apollo 17 in 1972 was the last crewed Moon landing.
-T|H3|The Ottoman Empire officially ended in the 1920s.
-F|H3|Austria-Hungary survived until the 1950s.
 F|H3|Archduke Franz Ferdinand was assassinated in Vienna.
-T|H3|Joan of Arc fought in the Hundred Years' War.
-F|H3|Joan of Arc was English.
-T|H3|The Lithuanian book smugglers were called knygnešiai.
-T|H3|Excavations of Pompeii began in the 18th century.
-F|H3|The Battle of Hastings was won by the English king Harold.
-T|H3|Rome was traditionally said to have been founded in 753 BC.
-T|C1|A week has seven days.
-F|C1|A year has 13 months.
-T|C1|There are 60 minutes in an hour.
-F|C1|There are 100 seconds in a minute.
-T|C1|A triangle has three sides.
-F|C1|A circle has four corners.
-T|C1|A piano has black and white keys.
-F|C1|A guitar is played by blowing into it.
-T|C1|A flute is a wind instrument.
-F|C1|A violin is a percussion instrument.
-T|C1|Mixing red and blue paint makes purple.
-F|C1|Mixing black and white paint makes orange.
-T|C1|10 times 10 equals 100.
-F|C1|7 times 8 equals 54.
-F|C1|Zero is an odd number.
-T|C1|A quarter of 100 is 25.
-T|C1|A decade is ten years.
-T|C1|A millennium is 1000 years.
-F|C1|December has 30 days.
-T|C1|June has 30 days.
-F|C1|Christmas Day is on 25 January.
-T|C1|New Year's Day is on 1 January.
-F|C1|The French flag is red, white and green.
-T|C1|The Italian flag is green, white and red.
-T|C1|The Lithuanian flag is yellow, green and red.
-F|C1|The Lithuanian flag has a cross on it.
-F|C1|The Japanese flag has a blue circle.
-T|C1|Canada's flag features a maple leaf.
-F|C1|The flag of Sweden is red with a white cross.
-T|C1|"Hola" means hello in Spanish.
-F|C1|"Danke" means please in German.
-T|C1|"Labas" means hello in Lithuanian.
-F|C1|"Bonjour" is Italian.
-T|C1|A cube has six faces.
-T|C1|An octagon has eight sides.
-F|C1|A red traffic light usually means go.
-T|C1|There are 24 hours in a day.
-T|C2|The square root of 81 is 9.
-F|C2|The square root of 64 is 6.
-T|C2|12 squared is 144.
-F|C2|15 percent of 200 is 20.
-T|C2|25 percent is the same as one quarter.
-F|C2|0.5 is larger than 0.75.
-T|C2|A full circle is 360 degrees.
-F|C2|A straight line forms an angle of 90 degrees.
-T|C2|Pi is approximately 3.14.
-F|C2|Pi is exactly 22/7.
-T|C2|An obtuse angle is greater than 90 degrees.
-T|C2|A rhombus has four equal sides.
-T|C2|The Roman numeral C stands for 100.
-F|C2|The Roman numeral D stands for 1000.
-T|C2|In Roman numerals, IV means four.
-F|C2|An orchestra's conductor usually plays the drums.
-T|C2|A harp is a string instrument.
-F|C2|The clarinet is a brass instrument.
-T|C2|The trombone uses a slide to change notes.
-F|C2|The tuba is the smallest brass instrument.
-T|C2|The piccolo is a small flute.
-F|C2|A double bass is smaller than a violin.
-T|C2|An accordion is played by squeezing bellows.
-F|C2|Western music names its notes with the letters A to J.
-F|C2|"Gracias" means hello in Spanish.
-T|C2|"Grazie" means thank you in Italian.
-F|C2|"Arigatou" means goodbye in Japanese.
-T|C2|"Spasibo" means thank you in Russian.
-F|C2|"Kiitos" means thank you in Swedish.
-T|C2|"Prašau" can mean please in Lithuanian.
-F|C2|"Sveiki" is a Lithuanian way to say goodbye.
-T|C2|"Viso gero" means goodbye in Lithuanian.
-T|C2|Michelangelo painted the Sistine Chapel ceiling.
-F|C2|Pablo Picasso was Dutch.
-T|C2|Vincent van Gogh was Dutch.
-F|C2|"The Starry Night" was painted by Claude Monet.
-T|C2|Claude Monet painted many pictures of water lilies.
-T|C2|Salvador Dalí painted melting clocks.
-F|C2|Beethoven lost his hearing in early childhood.
-T|C2|Chopin was a Polish composer.
-F|C2|Tchaikovsky was French.
-T|C2|The date of Easter changes from year to year.
-F|C2|Užgavėnės is a Lithuanian summer festival.
-T|C2|Joninės, Lithuania's Midsummer festival, is celebrated in June.
-T|C2|Halloween is on 31 October.
-F|C2|Valentine's Day is on 14 March.
+T|C2|The Euro symbol is based on the Greek letter epsilon.
 F|C2|Every year divisible by 100 is a leap year.
-T|C2|In Morse code, SOS is three dots, three dashes, three dots.
-T|C2|The złoty is Poland's currency.
 F|C2|Sweden uses the euro.
-T|C2|Latvia and Estonia both use the euro.
-F|C2|Denmark has replaced the krone with the euro.
-T|C2|The pound sterling is the currency of the United Kingdom.
-F|C2|Lithuanian is written in the Cyrillic alphabet.
-T|C2|The # symbol is often called a hashtag.
-T|C2|The Louvre is in Paris.
+F|C2|Fortune cookies come from traditional Chinese cuisine.
+T|C2|Fortune cookies were popularized in California.
+T|C2|A googol is a 1 followed by 100 zeros.
+T|C2|There is no Nobel Prize in mathematics.
+T|C2|The saxophone is classified as a woodwind instrument.
+F|C2|The most landed-on square in Monopoly is Boardwalk.
+T|C2|Friday the 13th happens at least once every year.
+T|C2|The Eiffel Tower is slightly taller in summer than in winter.
+F|C2|Emojis were invented in the United States.
+T|C2|Post-it glue came from a failed attempt to make a strong adhesive.
+F|C2|China uses five time zones.
+F|C2|Cold weather itself causes the common cold.
+T|C2|UV rays reach your skin on cloudy days.
+F|C2|Switzerland uses the euro.
+T|C2|Switzerland has four national languages.
+F|C2|Most countries drive on the left side of the road.
+F|C3|Sushi means "raw fish" in Japanese.
 T|C3|The year 2000 was a leap year.
-T|C3|M. K. Čiurlionis was both a painter and a composer.
-T|C3|Mozart was born in Salzburg.
-T|C3|The angles inside any quadrilateral add up to 360 degrees.
-F|C3|The interior angles of a pentagon add up to 360 degrees.
-T|C3|The interior angles of a hexagon add up to 720 degrees.
-F|C3|The square root of 2 is a rational number.
-T|C3|Pi is an irrational number.
-T|C3|91 is not a prime number.
-T|C3|97 is a prime number.
 F|C3|0.999... recurring is less than 1.
-T|C3|Any non-zero number raised to the power of zero equals 1.
-F|C3|Dividing a number by zero gives zero.
-T|C3|A googol is 1 followed by 100 zeros.
-F|C3|In modern English, a billion means a million millions.
-T|C3|The Fibonacci sequence begins 0, 1, 1, 2, 3, 5, 8.
-F|C3|In the Fibonacci sequence, 21 is followed by 32.
-T|C3|5 factorial (5!) equals 120.
-F|C3|0 factorial (0!) equals 0.
-F|C3|The Roman numeral for 40 is XXXX.
-T|C3|In Roman numerals, MCM means 1900.
-F|C3|The Roman numeral IX means eleven.
-T|C3|The Lithuanian alphabet has 32 letters.
-F|C3|Estonian is a Baltic language closely related to Lithuanian.
 F|C3|Hungarian is closely related to German.
-T|C3|Mandarin Chinese is a tonal language.
 F|C3|Japanese uses only one writing system.
-T|C3|Korean is written with an alphabet called Hangul.
-F|C3|Arabic is written from left to right.
-T|C3|Hebrew is written from right to left.
-T|C3|Esperanto is a constructed language.
 T|C3|Spanish has more native speakers than English.
 T|C3|The ampersand (&) comes from the Latin word "et".
 F|C3|The @ symbol was invented for email in the 1990s.
-T|C3|Vivaldi composed "The Four Seasons".
-F|C3|Johann Sebastian Bach was Austrian.
-T|C3|"Für Elise" was composed by Beethoven.
-F|C3|"Swan Lake" was composed by Mozart.
-F|C3|An octave contains eight semitones.
-T|C3|In music, "forte" means play loudly.
-F|C3|In music, "allegro" means play very slowly.
-T|C3|A string quartet has four players.
-F|C3|A sextet has five musicians.
-T|C3|"The Scream" was painted by Edvard Munch.
-F|C3|"Girl with a Pearl Earring" was painted by Rembrandt.
-T|C3|Frida Kahlo was a Mexican painter.
-F|C3|"Guernica" was painted by Henri Matisse.
-F|C3|The Prado Museum is in Rome.
-T|C3|The Hermitage Museum is in Saint Petersburg.
-F|C3|Cubism was pioneered by Claude Monet.
-T|C3|Impressionism began in France.
-F|C3|The Gregorian calendar replaced the Chinese calendar in Europe.
-T|C3|The Gregorian calendar was introduced in 1582.
-F|C3|Morse code was invented by Thomas Edison.
-T|C3|The QWERTY layout was designed for typewriters.
-T|C3|Lithuania's national anthem is "Tautiška giesmė".
-T|C3|Vincas Kudirka wrote Lithuania's national anthem.
-T|C3|The Lithuanian coat of arms shows a mounted knight called Vytis.
-T|C3|A baker's dozen is 13.
-F|C3|A palindrome reads differently backwards.`.split("\n").map(l=>{const[a,k,t]=l.split("|");return{a:a==="T",c:k[0],d:+k[1],t}});
-const TOPICS={A:"Animals",S:"Science",B:"Human body",P:"Space",G:"Geography",F:"Food & drink",T:"Tech & gaming",O:"Sports & games",H:"History",C:"Culture & everyday"};
-const $=id=>document.getElementById(id),PRE="edv-tfduel-",HOST="Garin",LIMIT=15000,GRACE=600,SHOW=3000;
+T|C3|The QWERTY layout was designed for typewriters.F|B2|Blood inside your veins is blue until it meets oxygen.
+T|C3|The Mona Lisa has no visible eyebrows.
+F|C3|A leap year occurs every four years without exception.
+T|C3|The word "emoji" is unrelated to the English word "emotion".
+T|C3|India's time zone is offset from UTC by a half hour.
+T|C3|Bubble wrap was originally designed as wallpaper.
+T|C3|Pringles are made from dough rather than sliced potato.
+T|C3|The first product ever scanned with a barcode was a pack of chewing gum.
+T|C3|Most new cars sold in Norway are fully electric.`.split("\n").map(l=>{const[a,k,t]=l.split("|");return{a:a==="T",c:k[0],x:[],d:+k[1],t}});
+const TOPICS={A:"Animals",S:"Science",B:"Human body",P:"Space",G:"Geography",F:"Food & drink",T:"Tech & gaming",O:"Sports & games",H:"History",C:"Everyday & modern life"};
+const $=id=>document.getElementById(id),PRE="edv-tfduel-",HOST="Garin",LIMIT=12000,FAST=2000,GRACE=600,SHOW=3000,VER=2,MUSIC="https://commons.wikimedia.org/wiki/Special:FilePath/Happy_Happy_HardPopCoreTastic.ogg";
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 // sound: browsers only allow audio after a tap, so unlock it on the first one
 let ac,muted=store.get("tfMute",false);
@@ -1861,19 +711,43 @@ $("mute").onclick=()=>{muted=!muted;store.set("tfMute",muted);showMute();unlock(
 let theme=store.get("tfTheme","dark");
 function showTheme(){document.documentElement.dataset.theme=theme;$("theme").textContent=theme==="dark"?"☀️ Light":"🌙 Dark"}showTheme();
 $("theme").onclick=()=>{theme=theme==="dark"?"light":"dark";store.set("tfTheme",theme);showTheme()};
+// music: public-domain (CC0) track from Wikimedia Commons, streamed from there
+let musicOn=store.get("tfMusic",true),bgm=null,musicBad=false;
+function showMusic(){$("music").textContent=musicOn?"🎵 Music on":"🎵 Music off"}showMusic();
+function playMusic(){if(!musicOn||musicBad)return;try{if(!bgm){bgm=new Audio(MUSIC);bgm.loop=true;bgm.volume=.18;bgm.onerror=()=>{musicBad=true;$("music").hidden=true;bgm=null}}const p=bgm.play();p&&p.catch(()=>{})}catch(e){}}
+$("music").onclick=()=>{musicOn=!musicOn;store.set("tfMusic",musicOn);showMusic();if(musicOn)playMusic();else if(bgm)bgm.pause()};
+addEventListener("pointerdown",playMusic);
 $("full").hidden=!document.fullscreenEnabled;
 $("full").onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();p&&p.catch(()=>{})};
 document.onfullscreenchange=()=>$("full").textContent=document.fullscreenElement?"⛶ Exit full screen":"⛶ Full screen";
 let saved=store.get("tfNames",[]);
 saved.forEach(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>$("name").value=n;$("picks").append(b)});
 const say=t=>$("msg").textContent=t;
+// fire along both screen edges while you are on a streak of 3 or more
+const fx=$("fire"),fc=fx.getContext("2d");let fireLvl=0,sparks=[],fireRun=false;
+function fitFire(){fx.width=innerWidth;fx.height=innerHeight}addEventListener("resize",fitFire);fitFire();
+function setFire(l){fireLvl=l;if(l>0&&!fireRun){fireRun=true;requestAnimationFrame(fireLoop)}}
+function fireLoop(){const W=fx.width,H=fx.height,L=fireLvl,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ fc.globalCompositeOperation="source-over";fc.clearRect(0,0,W,H);
+ if(L<=0&&!sparks.length){fireRun=false;return}
+ if(L>0&&sparks.length<900){const n=Math.round((3+L*3)*(calm?.4:1)),span=W*(.03+.012*L);
+  for(let i=0;i<n;i++){const right=rnd()<.5,x=right?W-rnd()*span:rnd()*span;
+   sparks.push({x,y:H+10,vx:(right?-1:1)*rnd()*.6,vy:-(1.6+rnd()*2.2+L*.35)*H/900,age:0,max:40+rnd()*35+L*7,r:(12+rnd()*18)*(1+L*.1)*H/900})}}
+ fc.globalCompositeOperation="lighter";
+ sparks=sparks.filter(p=>{p.age++;p.x+=p.vx+Math.sin(p.age/6+p.y)*.4;p.y+=p.vy;p.vy*=.992;if(p.age>p.max)return false;
+  const t=p.age/p.max,a=(1-t)*Math.min(.9,.3+.06*L),hue=55-48*t,r=p.r*(1-t*.5),g=fc.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
+  g.addColorStop(0,`hsla(${hue},100%,${70-t*30}%,${a})`);g.addColorStop(1,`hsla(${hue-15},100%,45%,0)`);fc.fillStyle=g;fc.fillRect(p.x-r,p.y-r,r*2,r*2);return true});
+ requestAnimationFrame(fireLoop)}
 // mode is "solo", "host" or "guest"
 let mode=null,peer=null,conn=null,code="",me="",view=null,seenKey="",flashed="",lastTick=0,endsAt=0,lastHeard=0;
 // state owned by the solo player or the host
 let names=null,score,total,n,deck=[],picks,done,lastGain,matches=0,deadline=0,qTimer=null,nextTimer=null,paused=false;
 function rnd(){try{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}catch(e){return Math.random()}}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-let topic="all",diff=0,topped=false,history=[],auto=store.get("tfAuto",true);
+let topic="all",diff=0,topped=false,history=[],auto=store.get("tfAuto",true),streak=[0],pickMs=[0],info=[];
+const inTopic=(q,t)=>t==="all"||q.c===t||q.x.includes(t);
+function parseQ(l){const[a,k,...r]=l.split("|"),m=/^([A-Z]+)([123])$/.exec(k||"");if(!m||!TOPICS[m[1][0]])return null;return{a:a==="T",c:m[1][0],x:[...m[1]].slice(1).filter(c=>TOPICS[c]),d:+m[2],t:r.join("|"),u:1}}
+let custom=store.get("tfCustom",[]);custom.forEach(l=>{const q=parseQ(l);if(q)QS.push(q)});
 // "seen" remembers when each question was last shown. Order: never-seen ones first (random),
 // then the older half of seen ones (random), and the most recently shown half last (oldest first).
 // So a question can't come back until at least half of its topic/difficulty pool has been played.
@@ -1881,25 +755,29 @@ function leastSeen(list){const seen=store.get("tfSeen",{}),at=i=>seen[QS[i].t]||
  const fresh=shuffle(list.filter(i=>!at(i))),old=shuffle(list.filter(i=>at(i))).sort((a,b)=>at(a)-at(b)),cut=Math.ceil(old.length/2);
  return fresh.concat(shuffle(old.slice(0,cut)),old.slice(cut))}
 function markSeen(i){const seen=store.get("tfSeen",{}),c=store.get("tfSeenN",0)+1;seen[QS[i].t]=c;store.set("tfSeen",seen);store.set("tfSeenN",c)}
-function pickDeck(count){const match=(i,d)=>(topic==="all"||QS[i].c===topic)&&(!d||QS[i].d===d),all=[...QS.keys()];topped=false;
+function balance(list,count){const t=list.filter(i=>QS[i].a),f=list.filter(i=>!QS[i].a),hi=Math.ceil(count/2),wt=rnd()<.5?hi:count-hi,out=t.slice(0,wt).concat(f.slice(0,count-wt));
+ if(out.length<count){const left=t.slice(wt).concat(f.slice(count-wt));out.push(...left.slice(0,count-out.length))}return out}
+function pickDeck(count){const match=(i,d)=>inTopic(QS[i],topic)&&(!d||QS[i].d===d),all=[...QS.keys()],want=count*2;topped=false;
  let out;
  if(topic==="all"){ // take turns between topics so the mix stays even
   const piles=shuffle(Object.keys(TOPICS)).map(c=>leastSeen(all.filter(i=>QS[i].c===c&&match(i,diff))));out=[];
-  while(out.length<count&&piles.some(p=>p.length))for(const p of piles)if(p.length&&out.length<count)out.push(p.shift())}
- else out=leastSeen(all.filter(i=>match(i,diff))).slice(0,count);
+  while(out.length<want&&piles.some(p=>p.length))for(const p of piles)if(p.length&&out.length<want)out.push(p.shift())}
+ else out=leastSeen(all.filter(i=>match(i,diff))).slice(0,want);
+ out=balance(out,count); // about half true, half false, whatever the pool looks like
  if(out.length<count){topped=true; // not enough at this difficulty: add the closest ones
   const rest=leastSeen(all.filter(i=>match(i,0)&&!out.includes(i))).sort((a,b)=>Math.abs(QS[a].d-diff)-Math.abs(QS[b].d-diff));out=out.concat(rest.slice(0,count-out.length))}
  return shuffle(out)}
 function stopTimers(){clearTimeout(qTimer);clearTimeout(nextTimer)}
 function arm(){stopTimers();deadline=Date.now()+LIMIT;qTimer=setTimeout(reveal,LIMIT+GRACE)}
 function schedule(){clearTimeout(nextTimer);if(auto&&done&&!paused&&n<total-1)nextTimer=setTimeout(advance,SHOW)}
-function resetQ(){picks=names.map(()=>null);done=false;lastGain=names.map(()=>0);paused=false;markSeen(deck[n]);arm()}
-function newMatch(){deck=pickDeck(total);n=0;score=names.map(()=>0);history=[];matches++;resetQ()}
+function resetQ(){picks=names.map(()=>null);pickMs=names.map(()=>0);info=names.map(()=>({base:0,bonus:0}));done=false;lastGain=names.map(()=>0);paused=false;markSeen(deck[n]);arm()}
+function newMatch(){deck=pickDeck(total);n=0;score=names.map(()=>0);streak=names.map(()=>0);history=[];matches++;resetQ()}
 const tallyKey=()=>"tfTally:"+names.map(x=>x.toLowerCase()).join("|");
-const bestKey=()=>"tfBest:"+total;
-// right = +1, wrong = 0, no answer in time = -1
+const bestKey=()=>"tfBest2:"+total;
+const basePts=ms=>ms<=FAST?100:Math.max(0,100-Math.floor((ms-FAST)/100));
+// right = up to 100 by speed + 10 per extra answer in a row, wrong or too slow = 0
 function reveal(){if(done||paused)return;done=true;stopTimers();const a=QS[deck[n]].a;
- lastGain=picks.map(p=>p===null?-1:p===a?1:0);lastGain.forEach((g,k)=>score[k]+=g);
+ lastGain=picks.map((p,k)=>{if(p===null||p!==a){streak[k]=0;info[k]={base:0,bonus:0};return 0}streak[k]++;const base=basePts(pickMs[k]),bonus=10*(streak[k]-1);info[k]={base,bonus};return base+bonus});lastGain.forEach((g,k)=>score[k]+=g);
  history.push({t:QS[deck[n]].t,a,picks:[...picks]});
  if(n<total-1)schedule();
  else if(mode==="solo"){const b=store.get(bestKey(),null);if(b===null||score[0]>b)store.set(bestKey(),score[0])}
@@ -1909,11 +787,12 @@ function advance(){if(!done||paused||n>=total-1)return;n++;resetQ();sync()}
 // who picks topic and difficulty for the next match: the winner (host on a draw, or if the friend has left)
 function chooser(){return names.length>1&&!paused&&score[1]>score[0]?1:0}
 // the answer is only included once the round is over
-function state(i){const q=QS[deck[n]],o=1-i;return{type:"state",auto,topic,diff,picker:done&&n===total-1?chooser():null,history:done&&n===total-1?history:null,label:(topic==="all"?"Random topics":TOPICS[topic])+" · "+["Any difficulty","Easy","Medium","Hard"][diff]+(topped?" (topped up)":""),topicName:TOPICS[q.c],names,score,total,n,id:matches+"."+n+"."+deck[n],text:q.t,done,paused,left:Math.max(0,deadline-Date.now()),
+function state(i){const q=QS[deck[n]],o=1-i;return{type:"state",v:VER,streak:[...streak],info:done?info:null,pickMs:done?[...pickMs]:null,auto,topic,diff,picker:done&&n===total-1?chooser():null,history:done&&n===total-1?history:null,label:(topic==="all"?"Random topics":TOPICS[topic])+" · "+["Any difficulty","Easy","Medium","Hard"][diff]+(topped?" (topped up)":""),topicName:[q.c,...q.x].map(c=>TOPICS[c]).join(" / "),names,score,total,n,id:matches+"."+n+"."+deck[n],text:q.t,done,paused,left:Math.max(0,deadline-Date.now()),
  truth:done?q.a:null,mine:picks[i],other:names.length>1&&picks[o]!==null,theirs:done&&names.length>1?picks[o]:null,gain:done?lastGain:null,
  tally:mode==="solo"?null:store.get(tallyKey(),{w:[0,0],d:0}),best:mode==="solo"?store.get(bestKey(),null):null,you:i}}
 function sync(){if(conn&&conn.open&&mode==="host")conn.send(state(1));render(state(0))}
-function choose(i,v,id){if(done||paused||id!==state(i).id||picks[i]!==null)return;if(Date.now()>deadline+GRACE){reveal();return}
+function choose(i,v,id,ms){if(done||paused||id!==state(i).id||picks[i]!==null)return;if(Date.now()>deadline+GRACE){reveal();return}
+ let el=Math.max(0,Math.min(LIMIT,Date.now()-(deadline-LIMIT)));if(typeof ms==="number"&&isFinite(ms))el=Math.min(el,Math.max(ms,el-1500));pickMs[i]=el;
  picks[i]=!!v;if(picks.every(p=>p!==null))reveal();else sync()}
 // friend gone: freeze the match so nobody loses points while away
 function pause(){if(paused||!names)return;paused=true;stopTimers();render(state(0))}
@@ -1922,27 +801,27 @@ function word(v){const s=document.createElement("span");s.className=v?"T":"F";s.
 function render(s){view=s;$("setup").hidden=$("lobby").hidden=true;$("game").hidden=false;$("retry").hidden=true;$("menu").hidden=false;
  if(s.id!==seenKey){seenKey=s.id;lastTick=0}
  endsAt=Date.now()+s.left;const solo=s.names.length===1;
- [0,1].forEach(i=>{const e=$("s"+i);e.hidden=i>=s.names.length;if(e.hidden)return;e.textContent=s.names[i]+(i===s.you&&!solo?" (you)":"");const b=document.createElement("b");b.textContent=s.score[i];e.append(b)});
+ [0,1].forEach(i=>{const e=$("s"+i);e.hidden=i>=s.names.length;if(e.hidden)return;e.textContent=s.names[i]+(i===s.you&&!solo?" (you)":"");const b=document.createElement("b");b.textContent=s.score[i];e.append(b);if(s.streak[i]>=2){const f=document.createElement("small");f.textContent="🔥 "+s.streak[i]+" in a row";e.append(f)}});setFire(s.streak[s.you]>=3?Math.min(8,s.streak[s.you]-2):0);
  $("tally").textContent=solo?(s.best===null?"No best score yet":`Best score (${s.total} questions): ${s.best}`):`Matches won: ${s.names[0]} ${s.tally.w[0]} – ${s.tally.w[1]} ${s.names[1]} · Draws ${s.tally.d}`;
  $("info").textContent=`Question ${s.n+1} of ${s.total} · ${s.topicName}\n${s.label}`;$("info").style.whiteSpace="pre-line";$("q").textContent=s.text;
  const picked=s.mine!==null,last=s.n===s.total-1,other=solo?"":s.names[1-s.you],m=$("msg");
  $("yes").disabled=$("no").disabled=picked||s.done||s.paused;$("yes").className=s.mine===true?"mine":"";$("no").className=s.mine===false?"mine":"";
  $("q").className=s.done?(s.mine===s.truth?"good":"bad"):"";
- if(s.done){const g=s.gain[s.you];m.textContent="";m.append("The answer is ",word(s.truth),".\n",!picked?"⏰ Too slow: -1":g>0?"✅ Correct: +1":"❌ Wrong: 0");
-  if(!solo){m.append("\n"+other+(s.theirs===null?" ran out of time":" said "));if(s.theirs!==null)m.append(word(s.theirs))}
-  if(last){m.append("\n"+(solo?`Finished! Score: ${s.score[0]} of ${s.total}`:s.score[0]===s.score[1]?"Match drawn!":`🏆 ${s.names[s.score[0]>s.score[1]?0:1]} wins!`));if(!solo)m.append("\n"+(s.picker===s.you?"🎯 You pick the topic and difficulty for the next match.":`⏳ ${s.names[s.picker]} is picking the topic and difficulty for the next match…`))}
+ if(s.done){const g=s.gain[s.you];m.textContent="";const inf=s.info[s.you];m.append("The answer is ",word(s.truth),".\n",!picked?"⏰ Too slow: 0":g>0?`✅ +${g} (${(s.pickMs[s.you]/1000).toFixed(1)} s${inf.bonus?`, streak bonus +${inf.bonus}`:""})`:"❌ Wrong: 0");
+  if(!solo){m.append("\n"+other+(s.theirs===null?" ran out of time":" said "));if(s.theirs!==null)m.append(word(s.theirs),s.gain[1-s.you]>0?" (+"+s.gain[1-s.you]+")":" (0)")}
+  if(last){m.append("\n"+(solo?`Finished! Score: ${s.score[0]}`:s.score[0]===s.score[1]?"Match drawn!":`🏆 ${s.names[s.score[0]>s.score[1]?0:1]} wins!`));if(!solo)m.append("\n"+(s.picker===s.you?"🎯 You pick the topic and difficulty for the next match.":`⏳ ${s.names[s.picker]} is picking the topic and difficulty for the next match…`))}
   else m.append(s.auto?"\nNext question coming…":"\n⏸ Auto next is off.");
   if(flashed!==s.id){flashed=s.id;sfx(s.mine===s.truth?"win":"lose")}}
  else say(picked?`Locked in. Waiting for ${other}…`:s.other?`${other} has answered. Your move!`:"True or false?");
  if(s.paused)say("⏸ Friend disconnected. Match paused until they rejoin.");
  const boss=mode!=="guest",canPick=s.done&&last&&s.picker===s.you;$("hostctl").hidden=!(boss||canPick);$("re10").hidden=$("re20").hidden=$("again").hidden=!canPick;
- $("restart").hidden=!boss||(s.done&&last);$("auto").hidden=!boss;
+ $("restart").hidden=!boss||(s.done&&last);$("auto").hidden=!boss;$("resetTally").hidden=!boss;$("resetTally").dataset.solo=solo?"1":"";if(!armedReset)$("resetTally").textContent=solo?"Reset best score":"Reset match scores";
  $("auto").textContent="Auto next: "+(s.auto?"ON":"OFF");
  showHistory(s);
  $("next").hidden=!boss||!s.done||last||s.auto||s.paused;
  if(s.done&&last){if(wonId!==s.id){wonId=s.id;if(mode==="guest"){$("topic2").value=s.topic;$("diff2").value=String(s.diff)}winTimer=setTimeout(()=>showWin(view),SHOW)}}else{wonId="";hideWin()}
  tickClock()}
-let wonId="",winTimer=null;
+let wonId="",winTimer=null,armedReset=false;
 function showHistory(s){const box=$("hist");box.hidden=!s.history;if(!s.history)return;const ol=$("histlist");ol.textContent="";
  s.history.forEach(h=>{const li=document.createElement("li"),q=document.createElement("div");q.textContent=h.t;li.append(q,"Answer: ",word(h.a));
   s.names.forEach((name,i)=>{const d=document.createElement("div"),p=h.picks[i];d.append(name+": ");if(p===null)d.append("⏰ no answer");else d.append(word(p)," "+(p===h.a?"✅":"❌"));li.append(d)});ol.append(li)})}
@@ -1950,7 +829,7 @@ function hideWin(){clearTimeout(winTimer);$("win").hidden=true;$("confetti").tex
 function showWin(s){const solo=s.names.length===1,draw=!solo&&s.score[0]===s.score[1],w=solo||s.score[0]>s.score[1]?0:1,lost=!solo&&!draw&&w!==s.you;
  $("trophy").textContent=draw?"🤝":solo?"🎯":"🏆";
  $("wintitle").textContent=solo?"FINISHED!":draw?"IT'S A DRAW!":`${s.names[w].toUpperCase()} WINS!`;
- $("winsub").textContent=solo?`${s.score[0]} of ${s.total} points`:draw?"Nobody gets bragging rights.":lost?"Better luck next round.":"That's you! Victory!";
+ $("winsub").textContent=solo?`${s.score[0]} points`:draw?"Nobody gets bragging rights.":lost?"Better luck next round.":"That's you! Victory!";
  $("winscore").textContent=solo?"":`${s.names[0]} ${s.score[0]} – ${s.score[1]} ${s.names[1]}`;
  $("win").style.setProperty("--win",draw||solo?"#ffcf40":w===0?"var(--p1)":"var(--p2)");
  const box=$("confetti");box.textContent="";if(!draw)for(let i=0;i<90;i++){const c=document.createElement("i");c.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360} 90% 60%);animation-duration:${2+Math.random()*3}s;animation-delay:${-Math.random()*4}s`;box.append(c)}
@@ -1958,12 +837,13 @@ function showWin(s){const solo=s.names.length===1,draw=!solo&&s.score[0]===s.sco
  $("winpick").textContent=solo?"Tap Close to change the topic or difficulty first.":pickMe?(draw?"It's a draw, so you pick the next topic and difficulty. Tap Close to change them first.":"Winner's choice: you pick the next topic and difficulty. Tap Close to change them first."):`${s.names[s.picker]} picks the next topic and difficulty.`;$("win").hidden=false;sfx(draw?"draw":lost?"sad":"fanfare")}
 $("winclose").onclick=hideWin;$("winmenu").onclick=()=>{hideWin();toMenu()};$("winrematch").onclick=()=>askRematch(view?view.total:10);
 function tickClock(){if(!view||$("game").hidden)return;const ms=Math.max(0,endsAt-Date.now()),sec=Math.ceil(ms/1000),live=!view.done&&!view.paused,low=live&&sec<=3;
+ $("pot").textContent=live&&view.mine===null?"Worth now: "+(basePts(LIMIT-ms)+10*view.streak[view.you])+" pts":"";
  $("clock").textContent=live?"⏱ "+sec:view.paused?"⏸":"⏱ —";$("clock").className=$("fill").className=low?"low":"";$("fill").style.width=(live?Math.min(100,ms/LIMIT*100):0)+"%";
  if(!live)return;if(sec===0){$("yes").disabled=$("no").disabled=true;return}
  if(sec!==lastTick){lastTick=sec;if(view.mine===null)sfx(low?"urgent":"tick")}}
 setInterval(tickClock,100);
 function pick(v){if(!view||view.done||view.paused||view.mine!==null)return;sfx("tap");
- if(mode!=="guest")choose(0,v,view.id);else if(conn&&conn.open){conn.send({type:"pick",v,id:view.id});$("yes").disabled=$("no").disabled=true}else lost()}
+ if(mode!=="guest")choose(0,v,view.id);else if(conn&&conn.open){conn.send({type:"pick",v,id:view.id,ms:LIMIT-Math.max(0,endsAt-Date.now())});$("yes").disabled=$("no").disabled=true}else lost()}
 $("yes").onclick=()=>pick(true);$("no").onclick=()=>pick(false);
 // match controls (solo player or host)
 function restart(rounds){const wasPaused=paused;total=rounds;newMatch();if(wasPaused)pause();sync()}
@@ -1977,18 +857,30 @@ function askRematch(rounds){const s=view;if(!s||!s.done||s.n!==s.total-1||s.pick
 $("re10").onclick=()=>askRematch(10);$("re20").onclick=()=>askRematch(20);
 $("next").onclick=()=>{if(mode!=="guest")advance()};
 $("auto").onclick=()=>{auto=!auto;store.set("tfAuto",auto);if(auto)schedule();else clearTimeout(nextTimer);sync()};
-for(const suffix of["","2"]){const add=(id,v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;$(id+suffix).append(o)};
- add("topic","all",`Random: all topics (${QS.length})`);for(const[c,name]of Object.entries(TOPICS))add("topic",c,`${name} (${QS.filter(q=>q.c===c).length})`);
- ["Any","Easy","Medium","Hard"].forEach((t,i)=>add("diff",String(i),t))}
+function fillOpts(){for(const suffix of["","2"]){const ts=$("topic"+suffix),ds=$("diff"+suffix),tv=ts.value||"all",dv=ds.value||"0";ts.textContent=ds.textContent="";
+  const add=(sel,v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;sel.append(o)};
+  add(ts,"all",`Random: all topics (${QS.length})`);for(const[c,name]of Object.entries(TOPICS))add(ts,c,`${name} (${QS.filter(q=>inTopic(q,c)).length})`);ts.value=tv;
+  const pool=QS.filter(q=>inTopic(q,ts.value));add(ds,"0",`Any (${pool.length})`);["Easy","Medium","Hard"].forEach((t,i)=>add(ds,String(i+1),`${t} (${pool.filter(q=>q.d===i+1).length})`));ds.value=dv}}
+fillOpts();$("topic").onchange=$("topic2").onchange=fillOpts;
+// add your own questions (desktop only: the form is hidden on touch screens)
+Object.entries(TOPICS).forEach(([c,name])=>{const l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.value=c;i.style.cssText="min-height:0;width:auto;margin:0 4px 0 0";l.append(i,name);$("cqt").append(l)});
+$("cqadd").onclick=()=>{const t=$("cq").value.trim().replace(/\s+/g," ").replace(/\|/g,"/"),cs=[...document.querySelectorAll("#cqt input:checked")].map(x=>x.value),m=$("cqmsg");
+ if(t.length<8){m.textContent="Write the statement first.";return}if(!cs.length){m.textContent="Pick at least one topic.";return}
+ if(QS.some(q=>q.t.toLowerCase()===t.toLowerCase())){m.textContent="That question already exists.";return}
+ const line=$("cqa").value+"|"+cs.join("")+$("cqd").value+"|"+t;custom.push(line);store.set("tfCustom",custom);QS.push(parseQ(line));$("cq").value="";m.textContent=`Added. You have ${custom.length} of your own question${custom.length>1?"s":""}.`;fillOpts()};
+$("cqclear").onclick=()=>{if(!custom.length){$("cqmsg").textContent="Nothing to remove.";return}if(!confirm("Remove all "+custom.length+" of your own questions?"))return;custom=[];store.set("tfCustom",custom);for(let i=QS.length-1;i>=0;i--)if(QS[i].u)QS.splice(i,1);$("cqmsg").textContent="Removed.";fillOpts()};
 // two taps, so one stray tap can't wipe a match
 function twoTap(id,label,warn,fn){let armed=false,t;$(id).onclick=()=>{clearTimeout(t);if(!armed){armed=true;$(id).textContent=warn;t=setTimeout(()=>{armed=false;$(id).textContent=label},3000);return}armed=false;$(id).textContent=label;fn()}}
 twoTap("restart","Restart match","Tap again to restart",()=>restart(total));
+(()=>{let t;$("resetTally").onclick=()=>{const b=$("resetTally"),lbl=b.dataset.solo?"Reset best score":"Reset match scores";clearTimeout(t);
+ if(!armedReset){armedReset=true;b.textContent="Tap again to reset";t=setTimeout(()=>{armedReset=false;b.textContent=lbl},3000);return}
+ armedReset=false;b.textContent=lbl;if(mode==="solo")store.set(bestKey(),null);else if(names)store.set(tallyKey(),{w:[0,0],d:0});sync()}})();
 twoTap("menu","Main menu","Tap again to leave",toMenu);
 function toMenu(){stopTimers();const p=peer,c=conn;
  if(c&&c.open)c.send({type:"bye"});
- mode=peer=conn=names=view=null;seenKey=flashed=wonId="";paused=false;hideWin();$("hist").hidden=true;
+ mode=peer=conn=names=view=null;seenKey=flashed=wonId="";paused=false;setFire(0);hideWin();$("hist").hidden=true;
  if(p)setTimeout(()=>p.destroy(),200);
- $("game").hidden=$("lobby").hidden=$("hostctl").hidden=$("menu").hidden=$("retry").hidden=true;$("setup").hidden=false;say("")}
+ $("game").hidden=$("lobby").hidden=$("hostctl").hidden=$("menu").hidden=$("restart").hidden=$("retry").hidden=true;$("setup").hidden=false;say("")}
 function solo(rounds){toMenu();mode="solo";total=rounds;names=[HOST];readOpts("");copyOpts();newMatch();sync()}
 function ready(){if(typeof Peer==="undefined"){say("Couldn't load the connection library. Check your internet and refresh.");return false}return true}
 function host(rounds){if(!ready())return;toMenu();mode="host";total=rounds;readOpts("");copyOpts();
@@ -2001,7 +893,7 @@ function host(rounds){if(!ready())return;toMenu();mode="host";total=rounds;readO
     conn=c;lastHeard=Date.now();if(!names){names=[HOST,g];newMatch();sync()}else{names[1]=g;stopTimers();resume()}}
    else if(c===conn){lastHeard=Date.now();
     if(d.type==="bye"){conn=null;pause()}else if(paused)resume();
-    if(d.type==="pick")choose(1,d.v,d.id);
+    if(d.type==="pick")choose(1,d.v,d.id,d.ms);
     if(d.type==="rematch"&&done&&n===total-1&&chooser()===1){topic=TOPICS[d.topic]?d.topic:"all";diff=[0,1,2,3].includes(d.diff)?d.diff:0;copyOpts();restart(d.rounds===20?20:10)}}});
   c.on("close",()=>{if(c===conn&&p===peer)pause()})});
  p.on("disconnected",()=>{if(p===peer&&!p.destroyed)p.reconnect()});
@@ -2014,7 +906,7 @@ function connect(){if(peer)peer.destroy();conn=null;say("Connecting…");$("retr
  const timer=setTimeout(()=>{if(p===peer&&!(conn&&conn.open)){say("Couldn't connect. Check the code, or try Wi-Fi / mobile data.");$("retry").hidden=false}},15000);
  p.on("open",()=>{if(p!==peer)return;const c=conn=p.connect(PRE+code,{reliable:true});
   c.on("open",()=>{clearTimeout(timer);c.send({type:"hello",name:me})});
-  c.on("data",d=>{if(c!==conn||!d)return;if(d.type==="state")render(d);else if(d.type==="full")say("That room already has two players.");else if(d.type==="bye"){toMenu();say("Garin closed the room.")}});
+  c.on("data",d=>{if(c!==conn||!d)return;if(d.type==="state"){if(d.v!==VER){say("Your page is out of date. Refresh it to load the new version, then join again.");return}render(d)}else if(d.type==="full")say("That room already has two players.");else if(d.type==="bye"){toMenu();say("Garin closed the room.")}});
   c.on("close",()=>{if(c===conn)lost()})});
  p.on("error",e=>{if(p!==peer)return;clearTimeout(timer);say(e.type==="peer-unavailable"?"No room with that code. Is Garin's page still open?":"Connection problem ("+e.type+").");$("retry").hidden=false})}
 setInterval(()=>{if(mode==="guest"&&conn&&conn.open)conn.send({type:"ping"});
