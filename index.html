@@ -12,6 +12,7 @@ input{background:var(--tile);border:2px solid var(--line);padding:8px;width:100%
 #q{background:var(--tile);border-radius:14px;padding:20px 14px;min-height:22vh;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:700;margin:10px 0}
 .ans{display:flex;gap:10px}.ans button{flex:1;min-height:84px;margin:0;font-size:1.4rem;color:#fff;border:4px solid transparent}#yes{background:var(--yes)}#no{background:var(--no)}.ans .mine{opacity:1;border-color:var(--fg)}
 #msg{min-height:3.5em;font-weight:700;white-space:pre-line;margin:8px 0}#code{font-size:2rem;font-weight:800;letter-spacing:.2em}
+#clock{font-size:1.6rem;font-weight:800;margin:6px}#clock.low{color:var(--p1)}
 </style></head><body><main>
 <h1>TRUE OR FALSE</h1><button type="button" id="mute"></button>
 <section id="setup">
@@ -21,9 +22,9 @@ input{background:var(--tile);border:2px solid var(--line);padding:8px;width:100%
 </section>
 <section id="lobby" hidden><p>Room code</p><div id="code"></div><button class="wide" id="copy">Copy invite link</button><p id="link"></p></section>
 <section id="game" hidden><div class="scores"><div class="p" id="s0"></div><div class="p" id="s1"></div></div><div id="tally"></div><div id="info"></div>
-<div id="q"></div><div class="ans"><button id="yes">TRUE</button><button id="no">FALSE</button></div>
+<div id="clock"></div><div id="q"></div><div class="ans"><button id="yes">TRUE</button><button id="no">FALSE</button></div>
 <button id="dbl"></button><div id="after"></div>
-<div id="hostctl"><button id="next">Next question</button><button id="swap">New question</button><button id="wipe">Reset tally</button></div></section>
+<div id="hostctl"><button id="next">Next question</button><button id="re10">Rematch: 10</button><button id="re20">Rematch: 20</button><button id="swap">New question</button><br><button id="restart">Restart game</button><button id="wipe">Reset tally</button></div></section>
 <div id="msg" aria-live="polite"></div><button id="retry" hidden>Reconnect</button>
 </main>
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
@@ -108,7 +109,159 @@ F|A GPU is mainly a type of long-term storage.
 T|The first iPhone went on sale in 2007.
 F|A standard piano has 66 keys.
 T|A violin usually has four strings.
-F|Mixing blue and yellow paint usually makes purple.`.split("\n").map(l=>({a:l[0]==="T",t:l.slice(2)}));
+F|Mixing blue and yellow paint usually makes purple.
+T|A group of lions is called a pride.
+T|A group of wolves is called a pack.
+T|Owls cannot move their eyeballs in their sockets the way humans do.
+T|Giraffes have the same number of neck bones as humans.
+T|A shrimp's heart is located in its head region.
+T|Butterflies can taste with their feet.
+T|Polar bears have black skin under their fur.
+T|Male seahorses carry the young.
+T|Frogs absorb water through their skin.
+T|The ostrich is the largest living bird.
+T|The cheetah is the fastest land animal over short distances.
+T|Elephants cannot jump.
+T|Crocodiles are more closely related to birds than to lizards.
+T|Sloths can hold their breath longer than dolphins.
+T|The platypus lays eggs.
+T|Starfish do not have a brain.
+T|Flamingos get their pink colour from their food.
+T|A baby kangaroo is called a joey.
+T|Apples float in water.
+T|Cashews grow attached to a fruit called a cashew apple.
+T|Saffron comes from a crocus flower.
+T|Chocolate is made from cacao beans.
+T|Cucumbers are mostly water.
+T|Hummus is mainly made from chickpeas.
+T|Tofu is made from soybeans.
+T|Mozzarella was traditionally made from buffalo milk.
+T|Wasabi belongs to the same plant family as mustard.
+T|The Amazon rainforest spreads across more than one country.
+T|Greenland is the largest island that is not a continent.
+T|Lake Baikal is the deepest lake in the world.
+T|Istanbul lies on two continents.
+T|Vatican City is the smallest country in the world.
+T|Norway has a longer coastline than Germany.
+T|The Dead Sea shore is below sea level.
+T|Mount Etna is a volcano.
+T|The equator passes through Kenya.
+T|Oslo is the capital of Norway.
+T|The Nemunas river flows into the Curonian Lagoon.
+T|Lithuania shares a border with Poland.
+T|The Curonian Spit is shared by Lithuania and Russia.
+T|The litas was Lithuania's currency before the euro.
+T|Neptune takes more than 100 Earth years to orbit the Sun.
+T|Footprints on the Moon can last for a very long time.
+T|Jupiter is more massive than all the other planets combined.
+T|Mars is home to the volcano Olympus Mons.
+T|A light-year is a measure of distance.
+T|Pure water boils at a lower temperature high up in the mountains.
+T|Glass can be made from sand.
+T|Diamonds and graphite are both forms of carbon.
+T|Helium is lighter than air.
+T|The chemical symbol for iron is Fe.
+T|Humans have four basic blood groups in the ABO system.
+T|The femur is the longest bone in the human body.
+T|Fingernails grow faster than toenails.
+T|The smallest bones in the human body are in the ear.
+T|The Great Pyramid was once covered in smoother white casing stones.
+T|The ancient Olympic Games began in Greece.
+T|The Colosseum is in Rome.
+T|The Soviet Union dissolved in 1991.
+T|Oxford University is older than the Aztec capital Tenochtitlan.
+T|The Olympic flag has five rings.
+T|A golf hole-in-one means holing the ball with one stroke.
+T|In football, a goalkeeper may handle the ball inside their penalty area.
+T|A tennis score of zero is called "love".
+T|In chess, a knight can jump over other pieces.
+T|A bowling game has ten frames.
+T|A rugby union team has 15 players on the field.
+T|A standard deck has four kings.
+T|Opposite sides of a standard die add up to seven.
+T|A hexagon has six sides.
+T|The number 2 is the only even prime number.
+T|A right angle is 90 degrees.
+T|A kilobyte is smaller than a megabyte.
+T|USB stands for Universal Serial Bus.
+T|RAM loses its contents when the power is off.
+T|Bluetooth is named after a historical king.
+F|A group of fish is called a herd.
+F|Hippos are closely related to horses.
+F|Octopuses have bones.
+F|Whales breathe through gills.
+F|Ostriches bury their heads in the sand to hide.
+F|Chameleons can only change colour to match their background.
+F|All snakes are venomous.
+F|Bulls are enraged mainly by the colour red.
+F|A tarantula has six legs.
+F|Ants have lungs.
+F|The giant panda mostly eats fish.
+F|Hedgehogs can shoot their spines.
+F|Kangaroos can easily walk backwards.
+F|Frogs are reptiles.
+F|The koala is a species of bear.
+F|A shark's skeleton is made mostly of bone.
+F|Pineapples grow on tall trees.
+F|Potatoes originally come from Europe.
+F|White chocolate contains cocoa solids as its main ingredient.
+F|Vanilla comes from a tree bark.
+F|Rice is mainly grown from underground roots.
+F|Parmesan cheese originally comes from France.
+F|Croissants are a type of pasta.
+F|Guacamole is mainly made from peas.
+F|Mount Everest is located in the Alps.
+F|The Amazon river empties into the Pacific Ocean.
+F|The capital of Turkey is Istanbul.
+F|The capital of Brazil is Rio de Janeiro.
+F|Portugal shares a border with France.
+F|Iceland is part of the European Union.
+F|Greenland is covered mostly by forest.
+F|Africa is the smallest continent.
+F|Madagascar is in the Atlantic Ocean.
+F|The Danube flows into the Mediterranean Sea.
+F|Lithuania shares a land border with Finland.
+F|Klaipėda is the capital of Lithuania.
+F|Latvia lies south of Lithuania.
+F|Kaunas is on the Baltic Sea coast.
+F|Pluto is currently classed as a major planet.
+F|The Moon produces its own light.
+F|Mercury has thick clouds and heavy rain.
+F|The Milky Way is the only galaxy in the universe.
+F|Sound can travel through the vacuum of space.
+F|Mars appears red mainly because it is covered in lava.
+F|Pure water freezes at 10 degrees Celsius.
+F|The chemical symbol for silver is Si.
+F|Air is mostly oxygen.
+F|Steel is a pure chemical element.
+F|Humans normally have 30 pairs of chromosomes.
+F|The liver pumps blood around the body.
+F|Red blood cells mainly fight infections.
+F|Cracking your knuckles is proven to cause arthritis.
+F|Humans use only ten percent of their brains.
+F|Hair and nails keep growing after death.
+F|Napoleon was extremely short for a man of his time.
+F|Julius Caesar was the first Roman emperor.
+F|World War I began in 1939.
+F|The Great Fire of London happened in 1966.
+F|The pyramids of Giza are in Mexico.
+F|The Leaning Tower of Pisa is in Spain.
+F|The Olympic flag has seven rings.
+F|A football match normally has two halves of 30 minutes.
+F|Table tennis games are normally played to 21 points today.
+F|In chess, a pawn can move backwards.
+F|A baseball team has nine players on offence on the field at once.
+F|Ice hockey is played with a ball.
+F|A standard deck of cards has three suits.
+F|A triangle's angles add up to 360 degrees.
+F|The number 1 is a prime number.
+F|A heptagon has eight sides.
+F|Wi-Fi requires a cable between the device and the router.
+F|A CPU is the part that mainly supplies electricity to a PC.
+F|Android was originally created by Apple.
+F|An SSD stores data on spinning discs.
+F|One gigabyte is larger than one terabyte.
+F|A higher screen refresh rate means fewer images per second.`.split("\n").map(l=>({a:l[0]==="T",t:l.slice(2)}));
 const $=id=>document.getElementById(id),PRE="edv-tfduel-";
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let ac,muted=store.get("tfMute",false);
@@ -122,36 +275,48 @@ function myName(d){const v=$("name").value.trim();if(v){saved=[v,...saved.filter
 const say=t=>$("msg").textContent=t;
 let peer,conn,isHost=false,code="",me="",view=null,dbl=false,seenKey="",lastHeard=0;
 // host-only state
+const LIMIT=8000,GRACE=600;let deadline=0,qTimer=null,endsAt=0;
 let names,score,total,n,deck=[],spare=[],picks,done,lastGain,matches;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function newMatch(){if(spare.length<total+5)spare=shuffle([...QS.keys()]);deck=spare.splice(0,total);n=0;score=[0,0];resetQ();matches++}
-function resetQ(){picks=[null,null];done=false;lastGain=[0,0]}
+function resetQ(){picks=[null,null];done=false;lastGain=[0,0];clearTimeout(qTimer);deadline=Date.now()+LIMIT;qTimer=setTimeout(reveal,LIMIT+GRACE)}
+// no answer in time is always -1
+function reveal(){if(done)return;done=true;clearTimeout(qTimer);const a=QS[deck[n]].a;lastGain=picks.map(p=>!p?-1:p.v===a?(p.d?2:1):(p.d?-1:0));lastGain.forEach((g,k)=>score[k]+=g);
+ if(n===total-1){const t=store.get(tallyKey(),{w:[0,0],d:0});if(score[0]===score[1])t.d++;else t.w[score[0]>score[1]?0:1]++;store.set(tallyKey(),t)}
+ sync()}
 function tallyKey(){return "tfTally:"+names.map(x=>x.toLowerCase()).join("|")}
 // the answer is only included once both have picked
-function state(i){const q=QS[deck[n]];return{type:"state",names,score,total,n,id:matches+"."+n+"."+deck[n],text:q.t,done,truth:done?q.a:null,mine:picks[i]&&picks[i].v,other:!!picks[1-i],theirs:done?picks[1-i].v:null,gain:done?lastGain:null,tally:store.get(tallyKey(),{w:[0,0],d:0}),you:i}}
+function state(i){const q=QS[deck[n]];return{type:"state",left:Math.max(0,deadline-Date.now()),names,score,total,n,id:matches+"."+n+"."+deck[n],text:q.t,done,truth:done?q.a:null,mine:picks[i]&&picks[i].v,other:!!picks[1-i],theirs:done&&picks[1-i]?picks[1-i].v:null,gain:done?lastGain:null,tally:store.get(tallyKey(),{w:[0,0],d:0}),you:i}}
 function sync(){if(conn&&conn.open)conn.send(state(1));render(state(0))}
-function choose(i,v,d,id){if(done||id!==state(i).id||picks[i])return;picks[i]={v:!!v,d:!!d};
- if(picks[0]&&picks[1]){done=true;const a=QS[deck[n]].a;lastGain=picks.map(p=>p.v===a?(p.d?2:1):(p.d?-1:0));lastGain.forEach((g,k)=>score[k]+=g);
-  if(n===total-1){const t=store.get(tallyKey(),{w:[0,0],d:0});if(score[0]===score[1])t.d++;else t.w[score[0]>score[1]?0:1]++;store.set(tallyKey(),t)}}
- sync()}
+function choose(i,v,d,id){if(done||id!==state(i).id||picks[i])return;if(Date.now()>deadline+GRACE){reveal();return}
+ picks[i]={v:!!v,d:!!d};if(picks[0]&&picks[1])reveal();else sync()}
 function render(s){view=s;$("setup").hidden=$("lobby").hidden=true;$("game").hidden=false;$("retry").hidden=true;
  if(s.id!==seenKey){seenKey=s.id;dbl=false}
+ endsAt=Date.now()+s.left;
  [0,1].forEach(i=>{const e=$("s"+i);e.textContent=s.names[i]+(i===s.you?" (you)":"");const b=document.createElement("b");b.textContent=s.score[i];e.append(b)});
  $("tally").textContent=`Matches won: ${s.names[0]} ${s.tally.w[0]} – ${s.tally.w[1]} ${s.names[1]} · Draws ${s.tally.d}`;$("info").textContent=`Question ${s.n+1} of ${s.total}`;$("q").textContent=s.text;
  const picked=s.mine!==null;$("yes").disabled=$("no").disabled=picked||s.done;$("yes").className=s.mine===true?"mine":"";$("no").className=s.mine===false?"mine":"";
  $("dbl").textContent=dbl?"🔥 Double: ON (+2 / −1)":"Double: off";$("dbl").disabled=picked||s.done;
  const last=s.n===s.total-1,other=s.names[1-s.you];let t;
- if(s.done){const g=s.gain[s.you],word=v=>v?"TRUE":"FALSE";t=`The answer is ${word(s.truth)}.\nYou: ${g>0?"✅ +"+g:"❌ "+g}  ·  ${other} said ${word(s.theirs)}`;
+ if(s.done){const g=s.gain[s.you],word=v=>v?"TRUE":"FALSE",said=s.theirs===null?`${other} ran out of time`:`${other} said ${word(s.theirs)}`;t=`The answer is ${word(s.truth)}.\nYou: ${s.mine===null?"⏰ -1":g>0?"✅ +"+g:"❌ "+g}  ·  ${said}`;
+  if(last&&!isHost)t+="\nStay here: the host can start a rematch.";
   if(last)t+=s.score[0]===s.score[1]?"\nMatch drawn!":`\n🏆 ${s.names[s.score[0]>s.score[1]?0:1]} wins!`;
   if($("after").dataset.id!==s.id){$("after").dataset.id=s.id;sfx(g>0?"win":"lose")}}
  else t=picked?`Locked in. Waiting for ${other}…`:s.other?`${other} has answered. Your move!`:"True or false?";
- say(t);$("hostctl").hidden=!isHost;$("next").hidden=!s.done;$("next").textContent=last?"Play again":"Next question";$("swap").hidden=s.done||picked||s.other}
+ say(t);tickClock();$("hostctl").hidden=!isHost;$("next").hidden=!s.done||last;$("re10").hidden=$("re20").hidden=!(s.done&&last);$("swap").hidden=s.done||picked||s.other}
+function tickClock(){if(!view)return;const e=$("clock"),sec=Math.ceil(Math.max(0,endsAt-Date.now())/1000);
+ e.textContent=view.done?"⏱ —":"⏱ "+sec;e.className=!view.done&&sec<=3?"low":"";
+ if(!view.done&&sec===0)$("yes").disabled=$("no").disabled=$("dbl").disabled=true}
+setInterval(tickClock,200);
 function pick(v){if(!view||view.done||view.mine!==null)return;sfx("tap");
  if(isHost)choose(0,v,dbl,view.id);else if(conn&&conn.open){conn.send({type:"pick",v,d:dbl,id:view.id});$("yes").disabled=$("no").disabled=$("dbl").disabled=true}else lost()}
 $("yes").onclick=()=>pick(true);$("no").onclick=()=>pick(false);
 $("dbl").onclick=()=>{dbl=!dbl;sfx("tap");render(view)};
-$("next").onclick=()=>{if(!done)return;if(n===total-1)newMatch();else{n++;resetQ()}sync()};
-$("swap").onclick=()=>{if(done||picks[0]||picks[1])return;if(!spare.length)spare=shuffle([...QS.keys()].filter(i=>!deck.includes(i)));deck[n]=spare.shift();sync()};
+$("next").onclick=()=>{if(!done||n===total-1)return;n++;resetQ();sync()};
+function restart(rounds){total=rounds;newMatch();sync()}
+$("re10").onclick=()=>{if(done)restart(10)};$("re20").onclick=()=>{if(done)restart(20)};
+let sure=false;$("restart").onclick=()=>{const b=$("restart");if(!sure){sure=true;b.textContent="Tap again to restart";setTimeout(()=>{sure=false;b.textContent="Restart game"},3000);return}sure=false;b.textContent="Restart game";restart(total)};
+$("swap").onclick=()=>{if(done||picks[0]||picks[1])return;if(!spare.length)spare=shuffle([...QS.keys()].filter(i=>!deck.includes(i)));deck[n]=spare.shift();resetQ();sync()};
 let armed=false;$("wipe").onclick=()=>{const b=$("wipe");if(!armed){armed=true;b.textContent="Tap again to wipe";setTimeout(()=>{armed=false;b.textContent="Reset tally"},3000);return}armed=false;b.textContent="Reset tally";store.set(tallyKey(),{w:[0,0],d:0});sync()};
 function ready(){if(typeof Peer==="undefined"){say("Couldn't load the connection library. Check your internet and refresh.");return false}return true}
 function host(rounds){if(!ready())return;isHost=true;total=rounds;me=myName("Host");matches=0;names=null;
