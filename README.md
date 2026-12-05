@@ -1,1 +1,1 @@
-# duel-games
+# Trivial-Trivia
