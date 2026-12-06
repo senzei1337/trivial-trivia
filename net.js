@@ -47,7 +47,7 @@ function host(count) {
   });
   p.on("error", (e) => {
     if (p === peer)
-      say("Connection problem (" + e.type + "). If the room won't open, go to the main menu and try again.");
+      say("Connection problem (" + e.type + "). If the room won't open, press Leave match and try again.");
   });
 }
 

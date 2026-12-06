@@ -1,10 +1,11 @@
 // Menus, starting matches, first screen. Load this last.
 // ===== Menus and own questions =====
 let cfgMode = "";
-const invited = new URLSearchParams(location.search).has("room");
+let invited = new URLSearchParams(location.search).has("room");
 // the Trivial Trivia screen with the game boxes; invite links skip it
 let atHub = !invited;
 function showTitle() {
+  $("hubbtn").hidden = atHub; // already there
   if (atHub) {
     // one span per letter so style.css can animate them
     let i = 0;
@@ -38,10 +39,6 @@ function openGame(k) {
 }
 $("gtf").onclick = () => openGame("tf");
 $("ghl").onclick = () => openGame("hl");
-$("hubback").onclick = () => {
-  atHub = true;
-  showConfig("");
-};
 $("msolo").onclick = () => showConfig("solo");
 $("monline").onclick = () => showConfig("host");
 $("back").onclick = () => showConfig("");
@@ -96,7 +93,38 @@ twoTap("restart", "Restart", "Tap again to restart", () => restart(total));
     sync();
   };
 })();
-twoTap("menu", "Main menu", "Tap again to leave", toMenu);
+twoTap("menu", "Leave match", "Tap again to leave", toMenu);
+
+// ===== Mode selection: back to the Trivial Trivia screen from anywhere =====
+function toHub() {
+  // an invite link is used up once you leave it
+  if (invited) history.replaceState(null, "", location.pathname);
+  invited = false;
+  atHub = true;
+  toMenu();
+}
+// two taps only when it would drop a match or a room
+(() => {
+  const b = $("hubbtn"),
+    label = b.textContent;
+  let t;
+  const reset = () => {
+    clearTimeout(t);
+    t = null;
+    b.textContent = label;
+  };
+  b.onclick = () => {
+    const over = view && view.done && view.n === view.total - 1;
+    if (!t && mode && !over) {
+      b.textContent = "Tap again to leave";
+      t = setTimeout(reset, 3000);
+      return;
+    }
+    reset();
+    toHub();
+  };
+})();
+$("winhub").onclick = toHub;
 
 // ===== Starting solo and online matches =====
 function toMenu() {

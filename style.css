@@ -800,11 +800,12 @@ body:has(#hub:not([hidden])):has(#setup:not([hidden])) h1 {
 .boxes .f {
   fill: var(--bad);
 }
+/* swapped against the box art, so each word stands out from the glow behind it */
 .boxes .hi {
-  fill: var(--up);
+  fill: var(--down);
 }
 .boxes .lo {
-  fill: var(--down);
+  fill: var(--up);
 }
 .boxes .mark {
   fill: none;
@@ -1756,4 +1757,156 @@ body[data-kind="hl"]:has(#game:not([hidden])) h1 {
   width: 1.6rem;
   height: 1.6rem;
   accent-color: var(--yes);
+}
+/* ---- win screen themes (endfx.js): each mode's colours and background art ---- */
+#win {
+  background: #0b0a10;
+}
+#winbg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#win .card {
+  z-index: 1;
+  margin: auto;
+  border-color: transparent;
+}
+#confetti {
+  z-index: 2;
+}
+#win[data-theme="tf"] .card {
+  background:
+    linear-gradient(150deg, #143527 0%, #1b1925 48%, #3a1822 100%) padding-box,
+    linear-gradient(135deg, var(--good), var(--bad)) border-box;
+  box-shadow:
+    -14px -10px 45px #4fd68a66,
+    14px 10px 45px #ff6b7f66;
+}
+#win[data-theme="hl"] .card {
+  background:
+    linear-gradient(160deg, #38330f 0%, #1b1925 48%, #14214a 100%) padding-box,
+    linear-gradient(180deg, var(--up), var(--down)) border-box;
+  box-shadow:
+    0 -14px 45px #ffe43366,
+    0 14px 45px #4d7dff77;
+}
+#win[data-theme="tf"] #wintitle {
+  color: var(--good);
+}
+#win[data-theme="hl"] #wintitle {
+  color: var(--up);
+}
+#win[data-theme="hl"] #winsub {
+  color: #9db6ff;
+}
+#trophy {
+  height: min(7.5rem, 20vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: none;
+}
+#trophy.gg {
+  position: relative;
+  display: block;
+}
+.hlsym {
+  height: 100%;
+  overflow: visible;
+}
+.hlsym .bobu {
+  animation: bobu 0.9s ease-in-out infinite alternate;
+}
+.hlsym .bobd {
+  animation: bobd 0.9s ease-in-out infinite alternate;
+}
+@keyframes bobu {
+  to {
+    transform: translateY(-8px);
+  }
+}
+@keyframes bobd {
+  to {
+    transform: translateY(8px);
+  }
+}
+/* ---- rubber stamps ---- */
+#stamps {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+.stamp {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.stamp canvas,
+.stamptool {
+  position: absolute;
+  max-width: none;
+}
+.stamptool {
+  z-index: 1;
+  filter: drop-shadow(0 10px 8px #0009);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hlsym path {
+    animation: none !important;
+  }
+}
+/* ---- mode selection button: beside Full screen, and on the win screen which covers the top bar ---- */
+#top .r {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+#winhub {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 3;
+  min-width: 0;
+  min-height: 2.4rem;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+@media (max-width: 760px) {
+  #win {
+    padding-top: 3.6rem;
+    padding-bottom: 3.6rem;
+  }
+}
+/* ---- Restart + Leave match: centred at the top middle, identical size ---- */
+#topc {
+  justify-self: center;
+  justify-content: center;
+  align-items: flex-start;
+}
+#topc #restart,
+#topc #menu {
+  box-sizing: border-box;
+  width: 8.5rem;
+  min-width: 8.5rem;
+  text-align: center;
+}
+@media (min-width: 1150px) {
+  #topc #restart,
+  #topc #menu {
+    width: 10rem;
+    min-width: 10rem;
+  }
+}
+@media (max-width: 760px) {
+  #topc #restart,
+  #topc #menu {
+    width: 7.5rem;
+    min-width: 7.5rem;
+  }
 }

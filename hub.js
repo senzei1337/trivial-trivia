@@ -1247,7 +1247,7 @@
     c.setTransform(k, 0, 0, k, 0, 0);
     c.clearRect(0, 0, cv.width / k, units);
     c.save();
-    boost = cv.id === "modebg" ? 1.6 : 1;
+    boost = cv.id === "modebg" || cv.id === "winbg" ? 1.6 : 1;
     power = cv.id === "modebg" ? fire : 0;
     beat = cv.id === "modebg" ? pulse : 0;
     ART[art](c, t, cv.width / k, units);
@@ -1273,6 +1273,7 @@
     for (const cv of canvases) paint(cv, cv.dataset.art, 200, t);
     // atHub comes from menu.js, kind (the game being played) from match.js
     paint(bg, atHub ? "hub" : kind, 450, t);
+    paint(document.getElementById("winbg"), kind, 450, t); // skipped while the win screen is hidden
   }
   requestAnimationFrame(frame);
 })();

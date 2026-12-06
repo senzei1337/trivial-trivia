@@ -380,8 +380,10 @@ function render(s) {
     if (flashed !== s.id) {
       flashed = s.id;
       sfx(s.mine === s.truth ? "right" : "wrong");
+      if (kind === "tf") stampAnswer(s.truth);
     }
   } else {
+    clearStamps(); // a new question
     shownResult = "";
     const k = s.answered.filter((a, i) => a && i !== s.you).length,
       tot = s.online.filter(Boolean).length - 1;
@@ -494,7 +496,6 @@ function showWin(s) {
     draw = !solo && best.length > 1,
     w = best[0],
     lost = !solo && !best.includes(s.you);
-  $("trophy").textContent = draw ? "🤝" : solo ? "🎯" : "🏆";
   $("wintitle").textContent = solo ? "FINISHED!" : draw ? "IT'S A DRAW!" : `${s.names[w].toUpperCase()} WINS!`;
   $("winsub").textContent = solo
     ? `${s.score[0]} points`
@@ -518,13 +519,12 @@ function showWin(s) {
         d.textContent = `${1 + s.score.filter((v) => v > s.score[i]).length}. ${s.names[i]}${i === s.you ? " (you)" : ""}: ${s.score[i]}`;
         sc.append(d);
       });
-  $("win").style.setProperty("--win", draw || solo ? "#ffcf40" : COLORS[w]);
   const box = $("confetti");
   box.textContent = "";
   if (!draw)
     for (let i = 0; i < 90; i++) {
       const c = document.createElement("i");
-      c.style.cssText = `left:${Math.random() * 100}%;background:hsl(${Math.random() * 360} 90% 60%);animation-duration:${2 + Math.random() * 3}s;animation-delay:${-Math.random() * 4}s`;
+      c.style.cssText = `left:${Math.random() * 100}%;background:${INK[kind][i % 2]};animation-duration:${2 + Math.random() * 3}s;animation-delay:${-Math.random() * 4}s`;
       box.append(c);
     }
   const pickMe = s.picker === s.you;
@@ -537,6 +537,7 @@ function showWin(s) {
         : `Winner's choice: you pick the next ${G().pickWhat}. Tap Close to change first.`
       : `${s.names[s.picker]} picks the next ${G().pickWhat}.`;
   $("win").hidden = false;
+  winArt(solo ? "solo" : draw ? "draw" : "win");
   if (draw) sfx("draw");
   else if (lost) sfx("sad");
   else victory();
