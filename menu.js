@@ -117,6 +117,8 @@ function toMenu() {
   paused = false;
   setHeat(0);
   hideWin();
+  feedClear();
+  chatReset();
   $("resetTally").hidden = $("auto").hidden = true;
   document.body.classList.remove("crowd");
   if (p) setTimeout(() => p.destroy(), 200);

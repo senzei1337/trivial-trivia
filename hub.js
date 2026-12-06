@@ -34,8 +34,8 @@
       const good = css("--good"),
         bad = css("--bad");
       const r = Math.max(W, H) * 0.85;
-      // full screen in dark theme: sides swapped, so each title word contrasts with its side
-      const swap = boost > 1 && document.documentElement.dataset.theme === "dark";
+      // full screen: sides swapped, so each title word contrasts with its side
+      const swap = boost > 1;
       glow(c, 0, 0, r, swap ? bad : good);
       glow(c, W, H, r, swap ? good : bad);
       c.lineCap = c.lineJoin = "round";
@@ -64,7 +64,7 @@
         if (halo() > 0) {
           const alpha = c.globalAlpha;
           c.globalAlpha = halo();
-          c.strokeStyle = document.documentElement.dataset.theme === "dark" ? "#fff" : "#ffb300";
+          c.strokeStyle = "#fff";
           c.lineWidth = s / 3 + 2 + 3 * beat;
           c.stroke();
           c.globalAlpha = Math.min(1, alpha + 0.3 * beat);
@@ -129,7 +129,6 @@
 
   // ===== Main menu scene: night sky, moon, hills, house, trees, cats, and a witch =====
   const HOUSE_X = 0.53, // share of the screen width
-    isDark = () => document.documentElement.dataset.theme === "dark",
     // ground height of a hill at x
     ground = (x, W, base, amp, phase) => base + Math.sin((x / W) * 7 + phase) * amp,
     smooth = (p) => p * p * (3 - 2 * p),
@@ -457,9 +456,7 @@
   }
 
   ART.hub = (c, t, W, H) => {
-    const col = isDark()
-      ? { sky: "#2a2342", star: "#e8e4ff", moon: "#c9c3e4", crater: "#8e87b4", rim: "#eeeaff", far: "#221e35", mid: "#29243f", near: "#322b4b", tree: "#383157", trunk: "#17131f", leaf: "#231d36", pine: "#1d182d", house: "#120f1c", door: "#2b2440", smoke: "#a9a2c8", cat: "#0b0910", eye: "#ffe9a8", fly: "#ffe9a8" }
-      : { sky: "#e4def0", star: "#8d7fb8", moon: "#d6d0ea", crater: "#a89fca", rim: "#ffffff", far: "#ded8ea", mid: "#cfc7e0", near: "#bcb2d3", tree: "#b3a9cc", trunk: "#6f648f", leaf: "#897da9", pine: "#7a6e9c", house: "#625782", door: "#463d63", smoke: "#8d84ab", cat: "#2f2846", eye: "#fff3c4", fly: "#8d7fb8" };
+    const col = { sky: "#2a2342", star: "#e8e4ff", moon: "#c9c3e4", crater: "#8e87b4", rim: "#eeeaff", far: "#221e35", mid: "#29243f", near: "#322b4b", tree: "#383157", trunk: "#17131f", leaf: "#231d36", pine: "#1d182d", house: "#120f1c", door: "#2b2440", smoke: "#a9a2c8", cat: "#0b0910", eye: "#ffe9a8", fly: "#ffe9a8" };
     sky(c, t, W, H, col);
     moon(c, W, col);
     const hill = (color, base, amp, phase) => {
@@ -541,10 +538,9 @@
 
   // speed: 0 to 1, how far hair, cape, hat and lantern stream back
   function drawWitch(c, t, P, speed) {
-    const dark = isDark(),
-      ink = dark ? "#0b0910" : "#2a2142",
-      deep = dark ? "#171226" : "#3a2f58",
-      rim = dark ? "#9d86e0" : "#8b74cc",
+    const ink = "#0b0910",
+      deep = "#171226",
+      rim = "#9d86e0",
       gold = "#ffc94a",
       glowEye = "#ffe9a8",
       v = (still, fast) => still + (fast - still) * speed,
@@ -873,10 +869,9 @@
 
   // Mid-turn she swings round to face us. q: 1 heading right, 0 straight at us, -1 heading left.
   function drawWitchFront(c, t, q) {
-    const dark = isDark(),
-      ink = dark ? "#0b0910" : "#2a2142",
-      deep = dark ? "#171226" : "#3a2f58",
-      rim = dark ? "#9d86e0" : "#8b74cc",
+    const ink = "#0b0910",
+      deep = "#171226",
+      rim = "#9d86e0",
       gold = "#ffc94a",
       band = "#8d3f63",
       wave = Math.sin(t * 9) * 1.5,

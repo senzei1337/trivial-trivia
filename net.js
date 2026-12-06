@@ -29,6 +29,9 @@ function host(count) {
     if (p !== peer || started) return;
     $("code").textContent = code;
     $("link").textContent = location.href.split(/[?#]/)[0] + "?room=" + code;
+    $("link").hidden = true;
+    $("copy").classList.remove("copied");
+    $("copypw").classList.remove("copied");
     lobbyChanged();
   });
   p.on("connection", (c) => {
@@ -52,6 +55,7 @@ function host(count) {
 function showLobby(list, rounds, you, clock) {
   $("setup").hidden = $("game").hidden = true;
   $("lobby").hidden = false;
+  chatShow();
   const boss = mode === "host",
     ul = $("roster");
   ul.textContent = "";
@@ -69,13 +73,7 @@ function showLobby(list, rounds, you, clock) {
 // host: redraw the waiting room and tell everyone in it
 function lobbyChanged() {
   showLobby(names, total, 0, timed);
-  say(
-    names.length < 2
-      ? "Waiting for friends…"
-      : names.length === MAX
-        ? "Room is full. Press Start match when ready."
-        : "Press Start match when everyone is in.",
-  );
+  say(names.length === MAX ? "Room is full. Press Start match when ready." : "");
   conns.forEach((c, k) => {
     if (k && c && c.open) c.send({ type: "lobby", v: VER, kind, names, total, timed, code, you: k });
   });
@@ -113,6 +111,7 @@ function hostData(c, d) {
     return;
   }
   if (!online[k]) back(k);
+  if (d.type === "chat") hostChat(k, d.text);
   if (!started) return;
   if (d.type === "pick") choose(k, d.v, d.id, d.ms);
   if (d.type === "rematch" && done && n === total - 1 && chooser() === k) {
@@ -148,6 +147,7 @@ function hello(c, d) {
       online[k] = true;
       lobbyChanged();
     }
+    sendHistory(c, id);
     return;
   }
   if (started) {
@@ -166,6 +166,31 @@ function hello(c, d) {
   online.push(true);
   heard.push(Date.now());
   lobbyChanged();
+  sendHistory(c, id);
+}
+// ===== Chat transport (rules and drawing are in chat.js) =====
+function sendHistory(c, id) {
+  if (c.open) c.send({ type: "chatlog", all: chatHistory(id) });
+}
+// host: accept a message from seat k and pass it to everyone, the host included
+function hostChat(k, text) {
+  const m = chatTake(text, names[k], COLORS[k], k ? pids[k] : myId);
+  if (!m) return false;
+  conns.forEach((c, i) => {
+    if (i && c && c.open) c.send({ type: "chat", m: chatFor(m, pids[i]) });
+  });
+  chatAdd(chatFor(m, myId));
+  return true;
+}
+// true when the message was taken, so the input can be cleared
+function chatSend(text) {
+  if (mode === "host") return hostChat(0, text);
+  if (!conn || !conn.open) {
+    say("Not connected, message not sent.");
+    return false;
+  }
+  conn.send({ type: "chat", text });
+  return true;
 }
 function back(k) {
   online[k] = true;
@@ -201,19 +226,22 @@ function join() {
   if (!ready()) return;
   const r = $("room").value.trim().toUpperCase();
   if (r.length !== 5) {
-    say("Enter the 5-character room code.");
+    say("Enter the 5-character room password.");
     return;
   }
   const typed = $("name").value.trim();
-  if (typed) {
-    saved = [typed, ...saved.filter((x) => x !== typed)].slice(0, 6);
-    store.set("tfNames", saved);
+  if (!typed) {
+    say("Enter your name to join.");
+    $("name").focus();
+    return;
   }
+  saved = [typed, ...saved.filter((x) => x !== typed)].slice(0, 6);
+  store.set("tfNames", saved);
   toMenu();
   showConfig("host");
   code = r;
   mode = "guest";
-  me = typed || "Friend";
+  me = typed;
   connect();
 }
 function connect() {
@@ -225,7 +253,7 @@ function connect() {
   const p = (peer = new Peer());
   const timer = setTimeout(() => {
     if (p === peer && !(conn && conn.open)) {
-      say("Couldn't connect. Check the code, or try Wi-Fi / mobile data.");
+      say("Couldn't connect. Check the password, or try Wi-Fi / mobile data.");
       $("retry").hidden = false;
     }
   }, 15000);
@@ -253,7 +281,9 @@ function connect() {
         $("retry").hidden = true;
         showLobby(d.names, d.total, d.you, d.timed);
         say("Waiting for Garin to start the match…");
-      } else if (d.type === "rejoin") hi();
+      } else if (d.type === "chat") chatAdd(d.m);
+      else if (d.type === "chatlog") chatFill(d.all);
+      else if (d.type === "rejoin") hi();
       else if (d.type === "old") old();
       else if (d.type === "full") say(`That room is full (${MAX} players).`);
       else if (d.type === "busy") {
@@ -273,7 +303,7 @@ function connect() {
     clearTimeout(timer);
     say(
       e.type === "peer-unavailable"
-        ? "No room with that code. Is Garin's page still open?"
+        ? "No room with that password. Is Garin's page still open?"
         : "Connection problem (" + e.type + ").",
     );
     $("retry").hidden = false;
@@ -286,8 +316,19 @@ setInterval(() => {
 }, 3000);
 $("join").onclick = join;
 $("retry").onclick = connect;
+// lobby: the two copy buttons; a button turns grey once its text is on the clipboard
+function copyFrom(btn, text, done, failed) {
+  const fail = () => failed();
+  if (!navigator.clipboard) return fail();
+  navigator.clipboard.writeText(text).then(() => {
+    $(btn).classList.add("copied");
+    say(done);
+  }, fail);
+}
 $("copy").onclick = () =>
-  navigator.clipboard.writeText($("link").textContent).then(
-    () => say("Link copied!"),
-    () => say("Couldn't copy. Select the link above instead."),
-  );
+  copyFrom("copy", $("link").textContent, "Link copied!", () => {
+    $("link").hidden = false;
+    say("Couldn't copy. Select the link above instead.");
+  });
+$("copypw").onclick = () =>
+  copyFrom("copypw", code, "Password copied!", () => say("Couldn't copy. The password is " + code + "."));

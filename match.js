@@ -281,6 +281,7 @@ function render(s) {
     running = prev && prev.id === s.id && !prev.done && !prev.paused && !s.done && !s.paused;
   if (!running || Math.abs(end - endsAt) > 250) endsAt = end;
   const solo = s.names.length === 1;
+  if (!solo) chatShow();
   const many = s.names.length > 2,
     box = $("scores");
   box.textContent = "";
@@ -322,7 +323,10 @@ function render(s) {
     };
     if (solo) rec("rec", s.best === null ? "No best score" : "Best score " + s.best, `Best score, ${s.total} questions`);
     // big rooms show the match record only at the end
-    else if (!many || (s.done && s.n === s.total - 1)) rec("rec won", "🏆 " + s.tally.w[i], "Matches won");
+    else if (!many || (s.done && s.n === s.total - 1)) {
+      rec("rec won", "", "Matches won");
+      e.lastChild.innerHTML = `<span>${+s.tally.w[i] || 0}</span> <span>🏆</span>`;
+    }
     if (s.streak[i] >= 2) add("small", "🔥 " + s.streak[i] + (many ? "" : " in a row"));
     box.append(e);
   });
@@ -346,65 +350,59 @@ function render(s) {
     ([id, v]) =>
       ($(id).className = [s.mine === v ? "mine" : "", s.done && s.truth === v ? "right" : ""].join(" ").trim()),
   );
+  // wide screens: match messages scroll down the left side; narrow: they stay under the answers
+  const side = wideScreen.matches;
   if (s.done) {
-    const g = s.gain[s.you];
-    m.textContent = "";
-    const inf = s.info[s.you];
-    if (picked && g > 0)
-      m.append(
-        `✅ +${g}` +
-          (s.timed
-            ? ` (${(s.pickMs[s.you] / 1000).toFixed(1)} s${inf.bonus ? `, streak bonus +${inf.bonus}` : ""})`
-            : inf.bonus
-              ? ` (streak bonus +${inf.bonus})`
-              : ""),
-      );
-    if (two) {
-      const t = s.picks[1 - s.you];
-      m.append((m.textContent ? "\n" : "") + other + (t === null ? (s.timed ? " ran out of time" : " didn't answer") : " said "));
-      if (t !== null) m.append(word(t), s.gain[1 - s.you] > 0 ? " (+" + s.gain[1 - s.you] + ")" : " (0)");
-    }
+    const lines = s.names.map((name, i) => resultLine(name, s.picks[i], s.truth, s.gain[i], s.timed));
     if (last) {
-      m.append(
-        (m.textContent ? "\n" : "") +
-          (solo
-            ? `Finished! Score: ${s.score[0]}`
-            : leaders(s.score).length > 1
-              ? "Match drawn!"
-              : `🏆 ${s.names[leaders(s.score)[0]]} wins!`),
-      );
+      lines.push([
+        solo
+          ? `Finished! Score: ${s.score[0]}`
+          : leaders(s.score).length > 1
+            ? "Match drawn!"
+            : `🏆 ${s.names[leaders(s.score)[0]]} wins!`,
+      ]);
       if (!solo)
-        m.append(
-          "\n" +
-            (s.picker === s.you
-              ? `🎯 You pick the ${G().pickWhat} for the next match.`
-              : `⏳ ${s.names[s.picker]} is picking the ${G().pickWhat} for the next match…`),
-        );
-    } else if (s.auto) m.append((m.textContent ? "\n" : "") + "Next question coming…");
+        lines.push([
+          s.picker === s.you
+            ? `🎯 You pick the ${G().pickWhat} for the next match.`
+            : `⏳ ${s.names[s.picker]} is picking the ${G().pickWhat} for the next match…`,
+        ]);
+    }
+    m.textContent = "";
+    if (!side)
+      lines.forEach((parts, i) => {
+        if (i) m.append("\n");
+        m.append(...parts.map((x) => (x.cloneNode ? x.cloneNode(true) : x)));
+      });
+    else if (shownResult !== s.id) lines.forEach(feedAdd);
+    shownResult = s.id;
     if (flashed !== s.id) {
       flashed = s.id;
-      sfx(s.mine === s.truth ? "win" : "lose");
+      sfx(s.mine === s.truth ? "right" : "wrong");
     }
   } else {
+    shownResult = "";
     const k = s.answered.filter((a, i) => a && i !== s.you).length,
       tot = s.online.filter(Boolean).length - 1;
-    say(
-      solo
+    const status = solo
+      ? picked
+        ? "Locked in."
+        : ""
+      : two
         ? picked
-          ? "Locked in."
-          : ""
-        : two
-          ? picked
-            ? `Locked in. Waiting for ${other}…`
-            : k
-              ? `${other} has answered. Your move!`
-              : ""
-          : picked
-            ? `Locked in. Waiting for the others (${k}/${tot} answered)…`
-            : k
-              ? `${k} of ${tot} others answered. Your move!`
-              : "",
-    );
+          ? `Locked in. Waiting for ${other}…`
+          : k
+            ? `${other} has answered. Your move!`
+            : ""
+        : picked
+          ? `Locked in. Waiting for the others (${k}/${tot} answered)…`
+          : k
+            ? `${k} of ${tot} others answered. Your move!`
+            : "";
+    say(side ? "" : status);
+    if (side && status && shownStatus !== s.id + status) feedAdd([status]);
+    shownStatus = s.id + status;
   }
   if (s.paused) say("⏸ Everyone else disconnected. Match paused until someone rejoins.");
   const boss = mode !== "guest",
@@ -436,6 +434,50 @@ function render(s) {
     hideWin();
   }
   tickClock();
+}
+// ===== Match messages =====
+let shownResult = "",
+  shownStatus = "",
+  feedFree = 0; // when the top of the feed is clear for the next line
+function resultLine(name, pick, truth, gain, timed) {
+  if (pick === null) return [name + (timed ? " ran out of time" : " didn't answer")];
+  const w = document.createElement("span");
+  w.className = pick === truth ? "T" : "F";
+  w.textContent = pick === truth ? "correctly" : "incorrectly";
+  return [name + " answered ", w, gain > 0 ? " +" + gain : ""];
+}
+// one line: starts level with the name boxes, drifts down, fades after 3 s, gone at the bottom of the question box
+const FEEDTIME = 5000;
+function feedAdd(parts) {
+  const top = $("scores").getBoundingClientRect().top,
+    bottom = $("q").getBoundingClientRect().bottom,
+    space = $("scores").getBoundingClientRect().left,
+    line = document.createElement("div");
+  line.append(...parts);
+  line.style.width = Math.max(150, space - 24) + "px";
+  line.style.left = space / 2 + "px";
+  line.style.top = top + "px";
+  line.style.opacity = 0; // stays unseen while waiting its turn
+  $("feed").append(line);
+  const travel = Math.max(0, bottom - top - line.offsetHeight),
+    delay = Math.max(0, feedFree - Date.now()),
+    still = matchMedia("(prefers-reduced-motion: reduce)").matches,
+    at = (y) => `translate(-50%, ${still ? 0 : y}px)`;
+  // the next line waits until this one has moved out of its way
+  feedFree = Date.now() + delay + (travel ? ((line.offsetHeight + 6) / travel) * FEEDTIME : 0);
+  line.animate(
+    [
+      { transform: at(0), opacity: 1 },
+      { transform: at(travel * 0.6), opacity: 1, offset: 0.6 },
+      { transform: at(travel), opacity: 0 },
+    ],
+    { duration: FEEDTIME, delay, fill: "forwards" },
+  ).onfinish = () => line.remove();
+}
+function feedClear() {
+  $("feed").textContent = "";
+  shownResult = shownStatus = "";
+  feedFree = 0;
 }
 let wonId = "",
   winTimer = null,

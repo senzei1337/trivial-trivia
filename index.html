@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark light"><title>Trivial Trivia</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Trivial Trivia</title>
 <link rel="stylesheet" href="style.css"></head><body><div class="wrap"><main>
 <h1 id="title"><span class="T">TRUE</span> OR <span class="F">FALSE</span></h1>
-<div id="top"><div class="l"><div class="vols"><div class="vol"><button type="button" id="mute" class="util"></button><input type="range" id="sfxvol" min="0" max="100" step="5" aria-label="Sound volume"></div><div class="vol" id="musicbox"><button type="button" id="music" class="util"></button><input type="range" id="musicvol" min="0" max="100" step="5" aria-label="Music volume"></div></div></div><div id="topc"><button id="restart" class="util" type="button" hidden>Restart</button><button id="menu" class="util" type="button" hidden>Main menu</button></div><div class="r"><button type="button" id="theme" class="util"></button><button type="button" id="full" class="util">⛶ Full screen</button></div></div>
+<div id="top"><div class="l"><div class="vols"><div class="vol"><button type="button" id="mute" class="util"></button><input type="range" id="sfxvol" min="0" max="100" step="5" aria-label="Sound volume"></div><div class="vol" id="musicbox"><button type="button" id="music" class="util"></button><input type="range" id="musicvol" min="0" max="100" step="5" aria-label="Music volume"></div></div></div><div id="topc"><button id="restart" class="util" type="button" hidden>Restart</button><button id="menu" class="util" type="button" hidden>Main menu</button><button id="chattop" class="util" type="button" aria-controls="chat" hidden>💬 Chat<b></b></button></div><div class="r"><button type="button" id="full" class="util">⛶ Full screen</button></div></div>
 <section id="setup">
 <div id="hub" hidden><h2>Game Mode</h2><div class="boxes">
 <button type="button" id="gtf" aria-label="True or False"><canvas data-art="tf" aria-hidden="true"></canvas><svg viewBox="0 0 200 200" aria-hidden="true">
@@ -27,22 +27,26 @@
 <div class="opts"><label>Category <select id="cqc"><option value="">Choose…</option></select></label><label>Answer <select id="cqa"><option value="T">True</option><option value="F">False</option></select></label></div>
 <div class="opts"><button type="button" id="cqadd">Add question</button><button type="button" id="cqclear">Remove my questions</button></div><div id="cqmsg" aria-live="polite"></div></details></div>
 <div id="config" hidden><h2 id="cfgtitle"></h2><div id="hostopts"><p id="topicp"><label for="topic">Category</label></p><select id="topic"></select>
-<p>Number of questions</p><div id="lens"></div>
-<label id="timedrow"><input type="checkbox" id="timed" checked> Timer</label>
+<p>Number of questions</p><div id="lenrow"><div id="lens"></div>
+<label id="timedrow"><input type="checkbox" id="timed" checked> Timer</label></div>
 </div>
 <div id="joinbox"><div class="pair"><input id="name" placeholder="Your name" maxlength="14" autocomplete="off" aria-label="Your name">
-<input id="room" placeholder="Room code" maxlength="5" autocomplete="off" autocapitalize="characters" aria-label="Room code"></div><div id="picks"></div></div>
+<input id="room" placeholder="Room password" maxlength="5" autocomplete="off" autocapitalize="characters" aria-label="Room password"></div><div id="picks"></div></div>
 <div class="pair" id="actions"><button type="button" id="go"></button><button type="button" id="join">Join room</button></div>
 <button type="button" class="wide" id="back">Back</button></div>
 </section>
-<section id="lobby" hidden><p>Room code</p><div id="code"></div><div id="invite"><button class="wide" id="copy">Copy invite link</button><p id="link"></p></div><p id="count"></p><ul id="roster"></ul><button class="wide" id="start">Start match</button></section>
+<section id="lobby" hidden><p id="count"></p><div id="invite"><div class="pair"><button type="button" id="copy">Generate link</button><button type="button" id="copypw">Copy password<b id="code"></b></button></div><p id="link" hidden></p></div><ul id="roster"></ul><button class="wide" id="start">Start match</button></section>
 <section id="game" hidden><div id="info"></div>
 <div id="clock"></div><div id="pot"></div><div id="bar"><div id="fill"></div></div><div class="scores" id="scores"></div><div id="q"></div><div class="ans"><button id="yes">TRUE</button><button id="no">FALSE</button></div></section>
 <div id="msg" aria-live="polite"></div><button id="retry" hidden>Reconnect</button>
 <div id="hostctl" hidden><button id="next" class="wide" hidden>Next question ▶</button><div id="again" class="opts"><label id="topic2label">Category <select id="topic2"></select></label><label>Questions <select id="len2"></select></label></div><button id="re">Play again</button><br><div id="prefs"><button type="button" id="resetTally" class="util" hidden></button><button type="button" id="auto" class="util" hidden></button></div></div>
 </main></div>
-<canvas id="modebg" aria-hidden="true"></canvas><div id="win" hidden role="dialog" aria-modal="true" aria-labelledby="wintitle"><div id="confetti"></div><div class="card"><div id="trophy"></div><h2 id="wintitle"></h2><p id="winsub"></p><div id="winscore"></div><p id="winpick"></p>
+<canvas id="modebg" aria-hidden="true"></canvas><div id="feed" aria-live="polite"></div><div id="win" hidden role="dialog" aria-modal="true" aria-labelledby="wintitle"><div id="confetti"></div><div class="card"><div id="trophy"></div><h2 id="wintitle"></h2><p id="winsub"></p><div id="winscore"></div><p id="winpick"></p>
 <button id="winrematch">Play again</button><button id="winclose">Close</button><button id="winmenu">Main menu</button></div></div>
+<aside id="chat" aria-label="Room chat" hidden><button type="button" id="chatpill">💬 Chat<b></b></button>
+<div id="chatpanel"><div id="chathead"><span>💬 Chat</span><button type="button" id="chatmin" aria-label="Minimise chat" title="Minimise">—</button></div>
+<ul id="chatlist" aria-live="polite"></ul>
+<form id="chatform"><input id="chatinput" placeholder="Message" autocomplete="off" aria-label="Message" enterkeyhint="send"><button type="submit">Send</button></form></div></aside>
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script src="questions.js"></script>
 <script src="common.js"></script>
@@ -50,6 +54,7 @@
 <script src="hl-data.js"></script>
 <script src="mode-hl.js"></script>
 <script src="match.js"></script>
+<script src="chat.js"></script>
 <script src="net.js"></script>
 <script src="menu.js"></script>
 <script src="hub.js"></script>

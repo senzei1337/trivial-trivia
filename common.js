@@ -1,4 +1,4 @@
-// Shared by every mode: saved data, sound, music, theme, full screen, random, streak heat.
+// Shared by every mode: saved data, sound, music, full screen, random, streak heat.
 const $ = (id) => document.getElementById(id),
   PRE = "edv-tfduel-",
   HOST = "Garin",
@@ -7,10 +7,10 @@ const $ = (id) => document.getElementById(id),
   GRACE = 600,
   SHOW = 3000,
   SHOWFIX = 7000,
-  VER = 8,
+  VER = 9,
   MAX = 8,
   LENGTHS = [10, 20, 30, 40, 50],
-  COLORS = ["#ff7385", "#52b8d8", "#7ddb6a", "#ffcf40", "#b78cff", "#ff9f43", "#ff7ad9", "#4fe0c0"],
+  COLORS = ["#ff7385", "#4fd68a", "#52b8d8", "#ffcf40", "#b78cff", "#ff9f43", "#ff7ad9", "#4fe0c0"],
   MUSIC = "https://commons.wikimedia.org/wiki/Special:FilePath/Happy_Happy_HardPopCoreTastic.ogg";
 const store = {
   get(k, d) {
@@ -27,7 +27,7 @@ const store = {
   },
 };
 
-// ===== Sound, theme, music, full screen =====
+// ===== Sound, music, full screen =====
 // sound: browsers only allow audio after a tap, so unlock it on the first one
 let ac,
   muted = store.get("tfMute", false);
@@ -48,16 +48,49 @@ function unlock() {
 addEventListener("pointerdown", unlock);
 const SFX = {
   tap: [520],
+  chat: [740, 988],
   tick: [880],
   urgent: [1320],
-  win: [523, 659, 784],
-  lose: [330, 220],
   sad: [392, 370, 349, 262],
   draw: [440, 554, 440, 554, 659],
 };
+// answer sounds: a bright two-note chime (right) and a low double buzzer (wrong).
+// The two levels were measured to sound equally loud; change them together.
+const CHIME = 0.16,
+  BUZZ = 0.12;
+function answerSound(ctx, ok, loud) {
+  const t0 = ctx.currentTime;
+  const tone = (type, freq, at, len, peak, out) => {
+    const o = ctx.createOscillator(),
+      g = ctx.createGain(),
+      t = t0 + at;
+    o.type = type;
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.exponentialRampToValueAtTime(peak * loud, t + 0.012);
+    // the buzzer holds its level, the chime rings out
+    if (!ok) g.gain.setValueAtTime(peak * loud, t + len - 0.03);
+    g.gain.exponentialRampToValueAtTime(0.001, t + len);
+    o.connect(g);
+    g.connect(out);
+    o.start(t);
+    o.stop(t + len);
+  };
+  if (ok) {
+    tone("sine", 659, 0, 0.14, CHIME, ctx.destination);
+    tone("sine", 988, 0.11, 0.38, CHIME, ctx.destination);
+  } else {
+    const soft = ctx.createBiquadFilter();
+    soft.type = "lowpass";
+    soft.frequency.value = 1500;
+    soft.connect(ctx.destination);
+    [0, 0.2].forEach((at, i) => [140, 147].forEach((f) => tone("sawtooth", f, at, i ? 0.28 : 0.15, BUZZ, soft)));
+  }
+}
 function sfx(n) {
   if (muted || !sfxVol || !ac) return;
   try {
+    if (n === "right" || n === "wrong") return answerSound(ac, n === "right", gainOf(sfxVol));
     SFX[n].forEach((f, i) => {
       const o = ac.createOscillator(),
         g = ac.createGain(),
@@ -150,17 +183,6 @@ $("sfxvol").oninput = () => {
 $("sfxvol").onchange = () => {
   unlock();
   sfx("tap");
-};
-let theme = store.get("tfTheme", "dark");
-function showTheme() {
-  document.documentElement.dataset.theme = theme;
-  $("theme").textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
-}
-showTheme();
-$("theme").onclick = () => {
-  theme = theme === "dark" ? "light" : "dark";
-  store.set("tfTheme", theme);
-  showTheme();
 };
 // music: public-domain (CC0) track from Wikimedia Commons, streamed from there
 let musicOn = store.get("tfMusic", true),
